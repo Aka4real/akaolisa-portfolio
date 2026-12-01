@@ -10,6 +10,14 @@ import {
 } from "@/lib/gemini";
 import { getAdminAuthConfigStatus } from "@/lib/admin/auth";
 import {
+  isCalendlyApiTokenConfigured,
+  resolveEffectiveCalendlyUrl,
+} from "@/lib/scheduling/calendly";
+import {
+  computeScheduleRelayCounts,
+  getScheduleRelayStore,
+} from "@/lib/scheduling/store";
+import {
   getAiRuntimeOverride,
   getStorageStatus,
   getTelemetryStore,
@@ -84,6 +92,12 @@ const PROBE_TARGETS: ProbeSpec[] = [
   },
   { id: "contact", label: "Contact Workbench", path: "/contact", category: "page" },
   { id: "api_chat", label: "AI Chat Status API", path: "/api/chat", category: "api" },
+  {
+    id: "api_schedule",
+    label: "Schedule Availability API",
+    path: "/api/schedule/availability?days=3",
+    category: "api",
+  },
   {
     id: "api_resume",
     label: "Resume PDF Stream API",
@@ -161,6 +175,13 @@ export async function buildIntegrationsChecklist(
   const auth = getAdminAuthConfigStatus();
   const resendConfigured = Boolean((process.env.RESEND_API_KEY ?? "").trim());
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "").trim();
+  const scheduleStore = await getScheduleRelayStore();
+  const calendlyInfo = resolveEffectiveCalendlyUrl(scheduleStore);
+  const calendlyApiConfigured = isCalendlyApiTokenConfigured();
+  const scheduleCounts = computeScheduleRelayCounts(
+    scheduleStore,
+    Boolean(calendlyInfo.url)
+  );
 
   return [
     {
@@ -179,6 +200,23 @@ export async function buildIntegrationsChecklist(
           ? `Live (${effectiveGemini.primaryModel} · ${getGeminiKeyFingerprint()})`
           : "Deterministic Grounded Index Fallback",
       detail: `Chain: ${[effectiveGemini.primaryModel, ...effectiveGemini.fallbackModels].join(" → ")} · Thinking: ${effectiveGemini.thinkingLevel} · Max Tokens: ${effectiveGemini.maxOutputTokens}`,
+    },
+    {
+      id: "schedule_calendly",
+      name: "Schedule Book & Calendly Concierge",
+      envKey: "NEXT_PUBLIC_CALENDLY_URL",
+      configured: Boolean(calendlyInfo.url),
+      status: !scheduleStore.schedule.acceptingBookings
+        ? "warning"
+        : calendlyInfo.url
+          ? "active"
+          : "fallback",
+      summary: !scheduleStore.schedule.acceptingBookings
+        ? "Bookings Paused (Private Relay Active)"
+        : calendlyInfo.url
+          ? `Hybrid Active (${calendlyInfo.source === "admin" ? "Admin URL" : calendlyInfo.source === "env" ? "Env URL" : "API URL"}${calendlyApiConfigured ? " + Live Busy Sync" : ""})`
+          : "Built-in Admin Schedule Book Active",
+      detail: `${scheduleCounts.pendingBookings} pending holds · ${scheduleCounts.unreadRelays} unread AI relays · ${scheduleCounts.confirmedUpcoming} confirmed upcoming`,
     },
     {
       id: "storage",
@@ -208,7 +246,7 @@ export async function buildIntegrationsChecklist(
         : "Graceful Mailto + Admin Inbox Capture",
       detail: resendConfigured
         ? `Delivering to ${process.env.CONTACT_TO_EMAIL || PROFILE.email}`
-        : "Inquiries are still captured in Admin Inquiries Inbox and provide one-click mailto fallback.",
+        : "Inquiries & Private Relays are captured in Admin and provide one-click mailto fallback.",
     },
     {
       id: "admin_auth",

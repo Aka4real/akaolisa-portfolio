@@ -21,6 +21,7 @@ import {
 import {
   ArrowCounterClockwise,
   ArrowRight,
+  ArrowUpRight,
   PaperPlaneRight,
   Sparkle,
   TerminalWindow,
@@ -32,7 +33,11 @@ import {
   type ChatResponsePayload,
   type SuggestedLink,
 } from "@/lib/knowledge";
-import { getClientTelemetryIds } from "@/lib/telemetry/client";
+import type { AiInteractiveCard } from "@/lib/scheduling/types";
+import {
+  getClientTelemetryIds,
+  trackTelemetryEvent,
+} from "@/lib/telemetry/client";
 import {
   EASE_DRAWER,
   EASE_OUT_EXPO,
@@ -41,6 +46,7 @@ import {
   projectVelocity,
   rubberband,
 } from "@/components/ui/MotionPrimitives";
+import { AssistantInteractiveCards } from "./AssistantInteractiveCards";
 
 interface AiAssistantDrawerProps {
   open: boolean;
@@ -52,6 +58,7 @@ interface ChatMessage {
   role: "user" | "assistant";
   content: string;
   links?: SuggestedLink[];
+  cards?: AiInteractiveCard[];
   mode?: "gemini" | "grounded-index";
   model?: string;
   isSystemError?: boolean;
@@ -71,18 +78,18 @@ const WELCOME_MESSAGE: ChatMessage = {
   id: "welcome",
   role: "assistant",
   content:
-    "Ask anything about Akaolisa Enwedo's full-stack architecture, DevOps & cloud infrastructure experience, OXAKALABS & G-Gravitator case studies, AI/Quant stack, B.MLS clinical background, or remote contract availability. All answers are strictly grounded in his verified dossier.",
+    "Ask anything about Akaolisa Enwedo's full-stack architecture, DevOps & cloud experience, OXAKALABS & G-Gravitator case studies, or B.MLS background. I can also check his live Schedule Book, arrange an interview slot, or relay a private message straight to him.",
   links: [
+    { label: "Book a Call / Interview", href: "/contact?mode=book" },
     { label: "View Selected Work", href: "/work" },
-    { label: "Experience & Clinical Lab", href: "/experience" },
   ],
 };
 
 const QUICK_PROMPTS = [
+  "Is Akaolisa available for an interview this week?",
+  "Relay a private project or hiring request to Akaolisa",
   "What is Akaolisa's DevOps & cloud infrastructure stack?",
-  "What is Akaolisa's AI & multi-agent stack?",
   "Walk me through G-Gravitator, Fortress Fleet AI, and Koridor Engine OS",
-  "Is he available for remote freelance contracts?",
 ];
 
 const useIsomorphicLayoutEffect =
@@ -214,8 +221,10 @@ interface AiAssistantDrawerSheetProps {
   geminiEnabled: boolean;
   displayModelLabel: string;
   statusLabel: string;
+  visitorTimezone: string;
   onReset: () => void;
   onSubmitQuestion: (question: string) => void;
+  onCardSubmitted: (summaryText: string) => void;
 }
 
 function AiAssistantDrawerSheet({
@@ -227,8 +236,10 @@ function AiAssistantDrawerSheet({
   geminiEnabled,
   displayModelLabel,
   statusLabel,
+  visitorTimezone,
   onReset,
   onSubmitQuestion,
+  onCardSubmitted,
 }: AiAssistantDrawerSheetProps) {
   const prefersReduced = useReducedMotion();
   const [isPresent, safeToRemove] = usePresence();
@@ -807,24 +818,73 @@ function AiAssistantDrawerSheet({
                 ) : (
                   <p className="whitespace-pre-wrap">{msg.content}</p>
                 )}
+                {msg.role === "assistant" &&
+                  msg.cards &&
+                  msg.cards.length > 0 && (
+                    <AssistantInteractiveCards
+                      cards={msg.cards}
+                      visitorTimezone={visitorTimezone}
+                      conversationSnippet={messages
+                        .filter(
+                          (m) => m.id !== WELCOME_MESSAGE.id && !m.isSystemError
+                        )
+                        .slice(-6)
+                        .map((m) => ({ role: m.role, content: m.content }))}
+                      onCardSubmitted={onCardSubmitted}
+                    />
+                  )}
                 {msg.links && msg.links.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-1.5 border-t border-[var(--border-hairline)] pt-2.5">
-                    {msg.links.map((item) => (
-                      <Link
-                        key={item.href + item.label}
-                        href={item.href}
-                        onClick={() => animateToClose()}
-                        className="btn-press group inline-flex items-center gap-1 rounded-[var(--radius-xs)] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--accent-deep)] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
-                      >
-                        {item.label}
-                        <ArrowRight
-                          size={11}
-                          weight="bold"
-                          className="hover-nudge-x"
-                          aria-hidden="true"
-                        />
-                      </Link>
-                    ))}
+                    {msg.links.map((item) => {
+                      const isExternal =
+                        Boolean(item.external) ||
+                        /^https?:\/\//i.test(item.href);
+                      if (isExternal) {
+                        return (
+                          <a
+                            key={item.href + item.label}
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => {
+                              if (item.href.toLowerCase().includes("calendly")) {
+                                trackTelemetryEvent({
+                                  type: "calendly_click",
+                                  severity: "success",
+                                  label: "Clicked Calendly link in AI Drawer",
+                                  source: "ai_drawer",
+                                });
+                              }
+                            }}
+                            className="btn-press group inline-flex items-center gap-1 rounded-[var(--radius-xs)] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--accent-deep)] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
+                          >
+                            {item.label}
+                            <ArrowUpRight
+                              size={11}
+                              weight="bold"
+                              className="hover-nudge-ne"
+                              aria-hidden="true"
+                            />
+                          </a>
+                        );
+                      }
+                      return (
+                        <Link
+                          key={item.href + item.label}
+                          href={item.href}
+                          onClick={() => animateToClose()}
+                          className="btn-press group inline-flex items-center gap-1 rounded-[var(--radius-xs)] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--accent-deep)] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
+                        >
+                          {item.label}
+                          <ArrowRight
+                            size={11}
+                            weight="bold"
+                            className="hover-nudge-x"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      );
+                    })}
                   </div>
                 )}
               </motion.div>
@@ -929,7 +989,7 @@ function AiAssistantDrawerSheet({
               value={input}
               maxLength={4000}
               onChange={(e) => onInputChange(e.target.value)}
-              placeholder="Ask about stack, projects, B.MLS, availability..."
+              placeholder="Ask about projects, check availability, or relay a request..."
               className="flex-1 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition-[border-color,box-shadow] duration-150 focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-ring)] focus:outline-none"
             />
             <button
@@ -943,13 +1003,23 @@ function AiAssistantDrawerSheet({
           </div>
           <p className="mt-2 font-mono text-[11px] text-[var(--ink-muted)]">
             {geminiEnabled
-              ? `Grounded in verified dossier · Multi-turn ${displayModelLabel}`
-              : "Zero fabricated claims · Deterministic Grounded Dossier Index"}
+              ? `Grounded dossier + live schedule concierge · ${displayModelLabel}`
+              : "Live Schedule Book + Deterministic Grounded Dossier Index"}
           </p>
         </form>
       </motion.aside>
     </div>
   );
+}
+
+function detectBrowserTimezone(): string {
+  try {
+    return (
+      Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Lagos"
+    );
+  } catch {
+    return "Africa/Lagos";
+  }
 }
 
 export function AiAssistantDrawer({ open, onClose }: AiAssistantDrawerProps) {
@@ -962,7 +1032,12 @@ export function AiAssistantDrawer({ open, onClose }: AiAssistantDrawerProps) {
     "grounded-index"
   );
   const [activeModel, setActiveModel] = useState<string | null>(null);
+  const [visitorTimezone, setVisitorTimezone] = useState<string>("Africa/Lagos");
   const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_MESSAGE]);
+
+  useEffect(() => {
+    setVisitorTimezone(detectBrowserTimezone());
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -1009,6 +1084,17 @@ export function AiAssistantDrawer({ open, onClose }: AiAssistantDrawerProps) {
     }
   }
 
+  function handleCardSubmitted(summaryText: string) {
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: `sys-${Date.now()}`,
+        role: "assistant",
+        content: summaryText,
+      },
+    ]);
+  }
+
   async function submitQuestion(rawQuestion: string) {
     const trimmed = rawQuestion.trim();
     if (!trimmed || loading) return;
@@ -1036,7 +1122,13 @@ export function AiAssistantDrawer({ open, onClose }: AiAssistantDrawerProps) {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: trimmed, history, visitorId, sessionId }),
+        body: JSON.stringify({
+          query: trimmed,
+          history,
+          visitorId,
+          sessionId,
+          visitorTimezone,
+        }),
       });
 
       if (!res.ok) {
@@ -1059,6 +1151,7 @@ export function AiAssistantDrawer({ open, onClose }: AiAssistantDrawerProps) {
           role: "assistant",
           content: data.answer,
           links: data.links,
+          cards: data.cards,
           mode: data.mode,
           model: data.model,
         },
@@ -1104,8 +1197,10 @@ export function AiAssistantDrawer({ open, onClose }: AiAssistantDrawerProps) {
           geminiEnabled={geminiEnabled}
           displayModelLabel={displayModelLabel}
           statusLabel={statusLabel}
+          visitorTimezone={visitorTimezone}
           onReset={resetConversation}
           onSubmitQuestion={submitQuestion}
+          onCardSubmitted={handleCardSubmitted}
         />
       )}
     </AnimatePresence>

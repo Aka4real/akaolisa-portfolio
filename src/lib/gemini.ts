@@ -29,6 +29,21 @@ export interface GeminiGenerationResult {
   };
 }
 
+export interface GeminiFunctionDeclaration {
+  name: string;
+  description: string;
+  parameters?: {
+    type: "OBJECT";
+    properties: Record<string, unknown>;
+    required?: string[];
+  };
+}
+
+export type GeminiToolExecutor = (
+  name: string,
+  args: Record<string, unknown>
+) => Promise<Record<string, unknown>>;
+
 export interface GeminiRoutedGenerationResult {
   result: GeminiGenerationResult | null;
   configuredPrimary: string;
@@ -39,17 +54,27 @@ export interface GeminiRoutedGenerationResult {
   totalLatencyMs: number;
   overrideActive: boolean;
   forcedGroundedIndex: boolean;
+  toolsExecuted?: string[];
   errorSummary?: string;
 }
 
 interface GeminiContentPart {
   text?: string;
   thought?: boolean;
+  thoughtSignature?: string;
+  functionCall?: {
+    name: string;
+    args?: Record<string, unknown>;
+  };
+  functionResponse?: {
+    name: string;
+    response: Record<string, unknown>;
+  };
 }
 
 interface GeminiContentMessage {
   role: "user" | "model";
-  parts: Array<{ text: string }>;
+  parts: GeminiContentPart[];
 }
 
 interface GeminiApiResponse {
@@ -313,16 +338,56 @@ function extractVisibleText(data: GeminiApiResponse): string {
     .trim();
 }
 
+function extractFunctionCalls(
+  data: GeminiApiResponse
+): Array<{ name: string; args: Record<string, unknown> }> {
+  const parts = data.candidates?.[0]?.content?.parts;
+  if (!Array.isArray(parts)) return [];
+  const calls: Array<{ name: string; args: Record<string, unknown> }> = [];
+  for (const part of parts) {
+    if (part.functionCall && typeof part.functionCall.name === "string") {
+      calls.push({
+        name: part.functionCall.name,
+        args:
+          part.functionCall.args && typeof part.functionCall.args === "object"
+            ? part.functionCall.args
+            : {},
+      });
+    }
+  }
+  return calls;
+}
+
+function mergeUsageMetadata(
+  acc: GeminiGenerationResult["usage"],
+  next?: GeminiApiResponse["usageMetadata"]
+): GeminiGenerationResult["usage"] {
+  if (!next) return acc;
+  return {
+    promptTokenCount: (acc?.promptTokenCount ?? 0) + (next.promptTokenCount ?? 0),
+    candidatesTokenCount:
+      (acc?.candidatesTokenCount ?? 0) + (next.candidatesTokenCount ?? 0),
+    thoughtsTokenCount:
+      (acc?.thoughtsTokenCount ?? 0) + (next.thoughtsTokenCount ?? 0),
+    totalTokenCount: (acc?.totalTokenCount ?? 0) + (next.totalTokenCount ?? 0),
+  };
+}
+
+const MAX_TOOL_ROUNDS = 3;
+
 export async function generateGeminiAnswerWithTrace(params: {
   systemPrompt: string;
   query: string;
   history?: ChatHistoryTurn[];
   override?: AiRuntimeOverride | null;
+  tools?: GeminiFunctionDeclaration[];
+  executeTool?: GeminiToolExecutor;
 }): Promise<GeminiRoutedGenerationResult> {
   const config = applyGeminiOverride(getGeminiConfig(), params.override);
   const modelChain = [config.primaryModel, ...config.fallbackModels];
   const startedAt = Date.now();
   const attempts: GeminiAttemptTrace[] = [];
+  const toolsExecuted: string[] = [];
 
   if (config.forceGroundedIndex) {
     return {
@@ -335,6 +400,7 @@ export async function generateGeminiAnswerWithTrace(params: {
       totalLatencyMs: Date.now() - startedAt,
       overrideActive: Boolean(config.overrideActive),
       forcedGroundedIndex: true,
+      toolsExecuted,
       errorSummary: "Admin runtime override forces Grounded Dossier Index",
     };
   }
@@ -350,11 +416,15 @@ export async function generateGeminiAnswerWithTrace(params: {
       totalLatencyMs: Date.now() - startedAt,
       overrideActive: Boolean(config.overrideActive),
       forcedGroundedIndex: false,
+      toolsExecuted,
       errorSummary: "GEMINI_API_KEY not configured",
     };
   }
 
-  const contents = buildConversationContents(params.history, params.query);
+  const baseContents = buildConversationContents(params.history, params.query);
+  const hasTools = Boolean(
+    params.tools && params.tools.length > 0 && params.executeTool
+  );
   let lastErrorSummary = "";
 
   for (let i = 0; i < modelChain.length; i++) {
@@ -375,17 +445,6 @@ export async function generateGeminiAnswerWithTrace(params: {
       break;
     }
 
-    const isLastModel = i === modelChain.length - 1;
-    const reserveForLater = isLastModel ? 0 : FINAL_FALLBACK_RESERVE_MS;
-    const maxAllowedThisAttempt = Math.max(
-      MIN_ATTEMPT_TIMEOUT_MS,
-      remainingBudget - reserveForLater
-    );
-    const attemptTimeoutMs = Math.min(
-      i === 0 ? PRIMARY_ATTEMPT_TIMEOUT_MS : FALLBACK_ATTEMPT_TIMEOUT_MS,
-      maxAllowedThisAttempt
-    );
-
     const thinkingConfigApplied = supportsThinkingLevelConfig(model);
     const generationConfig: Record<string, unknown> = {
       maxOutputTokens: config.maxOutputTokens,
@@ -397,151 +456,270 @@ export async function generateGeminiAnswerWithTrace(params: {
       };
     }
 
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), attemptTimeoutMs);
+    let useToolsForModel = hasTools;
+    let workingContents: GeminiContentMessage[] = baseContents.map((m) => ({
+      role: m.role,
+      parts: m.parts.map((p) => ({ ...p })),
+    }));
+    let cumulativeUsage: GeminiGenerationResult["usage"] = undefined;
+    let retriedWithoutTools = false;
+    let modelAborted = false;
 
-    try {
-      const endpoint = `${GEMINI_API_BASE}/${encodeURIComponent(
-        model
-      )}:generateContent`;
+    for (let round = 0; round < MAX_TOOL_ROUNDS; round++) {
+      const roundElapsed = Date.now() - startedAt;
+      const roundRemaining = TOTAL_UPSTREAM_BUDGET_MS - roundElapsed;
+      if (roundRemaining < MIN_ATTEMPT_TIMEOUT_MS) {
+        lastErrorSummary = `${model}: Upstream time budget exhausted`;
+        attempts.push({
+          model,
+          status: "timeout",
+          errorMessage: "Upstream time budget exhausted during tool loop",
+          latencyMs: Date.now() - attemptStart,
+          thinkingConfigApplied,
+          startedAt: attemptStart,
+        });
+        modelAborted = true;
+        break;
+      }
 
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": config.apiKey,
-        },
-        signal: controller.signal,
-        body: JSON.stringify({
+      const isLastModel = i === modelChain.length - 1;
+      const reserveForLater = isLastModel ? 0 : FINAL_FALLBACK_RESERVE_MS;
+      const maxAllowedThisCall = Math.max(
+        MIN_ATTEMPT_TIMEOUT_MS,
+        roundRemaining - reserveForLater
+      );
+      const attemptTimeoutMs = Math.min(
+        i === 0 ? PRIMARY_ATTEMPT_TIMEOUT_MS : FALLBACK_ATTEMPT_TIMEOUT_MS,
+        maxAllowedThisCall
+      );
+
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), attemptTimeoutMs);
+
+      try {
+        const endpoint = `${GEMINI_API_BASE}/${encodeURIComponent(
+          model
+        )}:generateContent`;
+
+        const requestBody: Record<string, unknown> = {
           system_instruction: {
             parts: [{ text: params.systemPrompt }],
           },
-          contents,
+          contents: workingContents,
           generationConfig,
-        }),
-      });
+        };
 
-      clearTimeout(timeout);
-      const attemptLatency = Date.now() - attemptStart;
-
-      if (!res.ok) {
-        let errorStatus = "";
-        let errorMessage = "";
-        try {
-          const errJson = (await res.json()) as GeminiApiResponse;
-          errorStatus = errJson.error?.status ?? "";
-          errorMessage = errJson.error?.message ?? "";
-        } catch {
-          // Ignore unreadable error bodies
+        if (useToolsForModel && params.tools && params.tools.length > 0) {
+          requestBody.tools = [{ functionDeclarations: params.tools }];
         }
 
-        const isAuthErr = res.status === 401 || res.status === 403;
-        lastErrorSummary = `${model} (${res.status} ${errorStatus}): ${errorMessage.slice(0, 120)}`;
-
-        attempts.push({
-          model,
-          status: isAuthErr ? "auth_error" : "http_error",
-          httpStatus: res.status,
-          errorStatus: errorStatus || undefined,
-          errorMessage: errorMessage.slice(0, 200) || `HTTP ${res.status}`,
-          latencyMs: attemptLatency,
-          thinkingConfigApplied,
-          startedAt: attemptStart,
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": config.apiKey,
+          },
+          signal: controller.signal,
+          body: JSON.stringify(requestBody),
         });
 
-        console.warn(
-          `[gemini] ${model} failed (${res.status} ${errorStatus}): ${errorMessage.slice(
-            0,
-            140
-          )}`
-        );
+        clearTimeout(timeout);
 
-        // Auth/permission failures apply to every model under the same key.
-        if (isAuthErr) {
+        if (!res.ok) {
+          let errorStatus = "";
+          let errorMessage = "";
+          try {
+            const errJson = (await res.json()) as GeminiApiResponse;
+            errorStatus = errJson.error?.status ?? "";
+            errorMessage = errJson.error?.message ?? "";
+          } catch {
+            // Ignore unreadable error bodies
+          }
+
+          // If a model rejects tool declarations with HTTP 400, gracefully retry once without tools
+          if (
+            res.status === 400 &&
+            useToolsForModel &&
+            !retriedWithoutTools &&
+            round === 0
+          ) {
+            retriedWithoutTools = true;
+            useToolsForModel = false;
+            workingContents = baseContents.map((m) => ({
+              role: m.role,
+              parts: m.parts.map((p) => ({ ...p })),
+            }));
+            round -= 1;
+            continue;
+          }
+
+          const attemptLatency = Date.now() - attemptStart;
+          const isAuthErr = res.status === 401 || res.status === 403;
+          lastErrorSummary = `${model} (${res.status} ${errorStatus}): ${errorMessage.slice(0, 120)}`;
+
+          attempts.push({
+            model,
+            status: isAuthErr ? "auth_error" : "http_error",
+            httpStatus: res.status,
+            errorStatus: errorStatus || undefined,
+            errorMessage: errorMessage.slice(0, 200) || `HTTP ${res.status}`,
+            latencyMs: attemptLatency,
+            thinkingConfigApplied,
+            startedAt: attemptStart,
+          });
+
+          console.warn(
+            `[gemini] ${model} failed (${res.status} ${errorStatus}): ${errorMessage.slice(
+              0,
+              140
+            )}`
+          );
+
+          // Auth/permission failures apply to every model under the same key.
+          if (isAuthErr) {
+            return {
+              result: null,
+              configuredPrimary: config.primaryModel,
+              modelChain,
+              attempts,
+              wasFailover: true,
+              failoverDepth: i + 1,
+              totalLatencyMs: Date.now() - startedAt,
+              overrideActive: Boolean(config.overrideActive),
+              forcedGroundedIndex: false,
+              toolsExecuted,
+              errorSummary: lastErrorSummary,
+            };
+          }
+          modelAborted = true;
+          break;
+        }
+
+        const data = (await res.json()) as GeminiApiResponse;
+        cumulativeUsage = mergeUsageMetadata(cumulativeUsage, data.usageMetadata);
+        const functionCalls = extractFunctionCalls(data);
+
+        if (
+          functionCalls.length > 0 &&
+          useToolsForModel &&
+          params.executeTool &&
+          round < MAX_TOOL_ROUNDS - 1
+        ) {
+          const candidateParts = data.candidates?.[0]?.content?.parts ?? [];
+          workingContents.push({
+            role: "model",
+            parts: candidateParts,
+          });
+
+          const responseParts: GeminiContentPart[] = [];
+          for (const call of functionCalls) {
+            toolsExecuted.push(call.name);
+            let toolOutput: Record<string, unknown>;
+            try {
+              toolOutput = await params.executeTool(call.name, call.args);
+            } catch (err) {
+              toolOutput = {
+                ok: false,
+                error:
+                  err instanceof Error
+                    ? err.message
+                    : "Tool execution encountered an error.",
+              };
+            }
+            responseParts.push({
+              functionResponse: {
+                name: call.name,
+                response: toolOutput,
+              },
+            });
+          }
+
+          workingContents.push({
+            role: "user",
+            parts: responseParts,
+          });
+          continue;
+        }
+
+        const text = extractVisibleText(data);
+        const attemptLatency = Date.now() - attemptStart;
+        if (text.length > 0) {
+          const resolvedModel = normalizeModelId(data.modelVersion || model);
+          attempts.push({
+            model,
+            status: "success",
+            httpStatus: res.status,
+            latencyMs: attemptLatency,
+            thinkingConfigApplied,
+            startedAt: attemptStart,
+          });
+
           return {
-            result: null,
+            result: {
+              text,
+              model: resolvedModel,
+              finishReason: data.candidates?.[0]?.finishReason,
+              usage: cumulativeUsage ?? data.usageMetadata,
+            },
             configuredPrimary: config.primaryModel,
             modelChain,
             attempts,
-            wasFailover: true,
-            failoverDepth: i + 1,
+            wasFailover: i > 0,
+            failoverDepth: i,
             totalLatencyMs: Date.now() - startedAt,
             overrideActive: Boolean(config.overrideActive),
             forcedGroundedIndex: false,
-            errorSummary: lastErrorSummary,
+            toolsExecuted,
           };
         }
-        continue;
-      }
 
-      const data = (await res.json()) as GeminiApiResponse;
-      const text = extractVisibleText(data);
-      if (text.length > 0) {
-        const resolvedModel = normalizeModelId(data.modelVersion || model);
+        const emptyReason = `Empty visible text (finishReason=${
+          data.candidates?.[0]?.finishReason ?? "unknown"
+        })`;
+        lastErrorSummary = `${model}: ${emptyReason}`;
         attempts.push({
           model,
-          status: "success",
+          status: "empty",
           httpStatus: res.status,
+          errorMessage: emptyReason,
           latencyMs: attemptLatency,
           thinkingConfigApplied,
           startedAt: attemptStart,
         });
 
-        return {
-          result: {
-            text,
-            model: resolvedModel,
-            finishReason: data.candidates?.[0]?.finishReason,
-            usage: data.usageMetadata,
-          },
-          configuredPrimary: config.primaryModel,
-          modelChain,
-          attempts,
-          wasFailover: i > 0,
-          failoverDepth: i,
-          totalLatencyMs: Date.now() - startedAt,
-          overrideActive: Boolean(config.overrideActive),
-          forcedGroundedIndex: false,
-        };
+        console.warn(`[gemini] ${model} returned ${emptyReason}`);
+        modelAborted = true;
+        break;
+      } catch (err) {
+        clearTimeout(timeout);
+        const attemptLatency = Date.now() - attemptStart;
+        const isAbort =
+          err instanceof Error &&
+          (err.name === "AbortError" ||
+            err.message.toLowerCase().includes("abort"));
+        const reason =
+          err instanceof Error ? err.message : "unknown network error";
+        lastErrorSummary = `${model}: ${isAbort ? `timeout (${attemptTimeoutMs}ms)` : reason}`;
+
+        attempts.push({
+          model,
+          status: isAbort ? "timeout" : "network_error",
+          errorMessage: isAbort
+            ? `Request timed out after ${attemptTimeoutMs}ms`
+            : reason.slice(0, 200),
+          latencyMs: attemptLatency,
+          thinkingConfigApplied,
+          startedAt: attemptStart,
+        });
+
+        console.warn(`[gemini] ${model} request error: ${reason}`);
+        modelAborted = true;
+        break;
       }
+    }
 
-      const emptyReason = `Empty visible text (finishReason=${
-        data.candidates?.[0]?.finishReason ?? "unknown"
-      })`;
-      lastErrorSummary = `${model}: ${emptyReason}`;
-      attempts.push({
-        model,
-        status: "empty",
-        httpStatus: res.status,
-        errorMessage: emptyReason,
-        latencyMs: attemptLatency,
-        thinkingConfigApplied,
-        startedAt: attemptStart,
-      });
-
-      console.warn(`[gemini] ${model} returned ${emptyReason}`);
-    } catch (err) {
-      clearTimeout(timeout);
-      const attemptLatency = Date.now() - attemptStart;
-      const isAbort =
-        err instanceof Error &&
-        (err.name === "AbortError" || err.message.toLowerCase().includes("abort"));
-      const reason =
-        err instanceof Error ? err.message : "unknown network error";
-      lastErrorSummary = `${model}: ${isAbort ? `timeout (${attemptTimeoutMs}ms)` : reason}`;
-
-      attempts.push({
-        model,
-        status: isAbort ? "timeout" : "network_error",
-        errorMessage: isAbort
-          ? `Request timed out after ${attemptTimeoutMs}ms`
-          : reason.slice(0, 200),
-        latencyMs: attemptLatency,
-        thinkingConfigApplied,
-        startedAt: attemptStart,
-      });
-
-      console.warn(`[gemini] ${model} request error: ${reason}`);
+    if (!modelAborted) {
+      lastErrorSummary = `${model}: Tool loop exited without visible text`;
     }
   }
 
@@ -555,6 +733,7 @@ export async function generateGeminiAnswerWithTrace(params: {
     totalLatencyMs: Date.now() - startedAt,
     overrideActive: Boolean(config.overrideActive),
     forcedGroundedIndex: false,
+    toolsExecuted,
     errorSummary: lastErrorSummary || "All Gemini models failed",
   };
 }
@@ -564,6 +743,8 @@ export async function generateGeminiAnswer(params: {
   query: string;
   history?: ChatHistoryTurn[];
   override?: AiRuntimeOverride | null;
+  tools?: GeminiFunctionDeclaration[];
+  executeTool?: GeminiToolExecutor;
 }): Promise<GeminiGenerationResult | null> {
   const traced = await generateGeminiAnswerWithTrace(params);
   return traced.result;

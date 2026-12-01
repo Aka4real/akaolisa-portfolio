@@ -2,11 +2,13 @@
 
 import {
   ArrowRight,
+  CalendarCheck,
   Cpu,
   DownloadSimple,
   Eye,
   FilePdf,
   Heartbeat,
+  LockKey,
   Pulse,
   Sparkle,
   UsersThree,
@@ -44,9 +46,41 @@ export function OverviewView({
   probingHealth,
 }: OverviewViewProps) {
   const { kpis, activeVisitors, aiRouting, resumeAnalytics, health } = data;
+  const attentionCount =
+    kpis.schedulePendingBookings + kpis.scheduleUnreadRelays;
 
   return (
     <div className="space-y-6">
+      {/* Actionable Schedule & Private AI Relay Strip */}
+      {attentionCount > 0 && (
+        <button
+          type="button"
+          onClick={() => onNavigateTab("schedule")}
+          className="btn-press flex w-full flex-wrap items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3 text-left transition-colors hover:border-[var(--accent)]"
+        >
+          <div className="flex flex-wrap items-center gap-3 text-xs">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--accent)] text-white">
+              <LockKey size={15} weight="bold" />
+            </span>
+            <div>
+              <p className="font-semibold text-[var(--ink-primary)]">
+                Private Relay &amp; Schedule Attention Required
+              </p>
+              <p className="font-mono text-[11px] text-[var(--accent-deep)]">
+                {kpis.schedulePendingBookings} pending interview hold(s) ·{" "}
+                {kpis.scheduleUnreadRelays} unread AI private relay(s) ·{" "}
+                {kpis.scheduleConfirmedUpcoming} confirmed upcoming
+              </p>
+            </div>
+          </div>
+          <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[var(--accent-deep)]">
+            <CalendarCheck size={14} weight="bold" />
+            <span>Open Schedule &amp; Relay</span>
+            <ArrowRight size={13} weight="bold" />
+          </span>
+        </button>
+      )}
+
       {/* Primary KPI Strip */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <KpiInstrumentCard

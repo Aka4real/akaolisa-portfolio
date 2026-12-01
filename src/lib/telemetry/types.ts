@@ -13,6 +13,10 @@ export type TelemetryEventType =
   | "contact_submit"
   | "email_copy"
   | "whatsapp_click"
+  | "calendly_click"
+  | "schedule_availability_check"
+  | "interview_requested"
+  | "ai_relay_sent"
   | "outbound_click"
   | "project_interaction"
   | "web_vitals"
@@ -483,6 +487,10 @@ export interface AdminDashboardSnapshot {
     aiTotalTokens: number;
     contactInquiriesTotal: number;
     contactUnreadCount: number;
+    scheduleUnreadRelays: number;
+    schedulePendingBookings: number;
+    scheduleConfirmedUpcoming: number;
+    scheduleAcceptingBookings: boolean;
     errorCount: number;
     notFoundCount: number;
     errorRatePct: number;

@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import {
-  answerFromGroundedIndex,
   buildGroundedSystemPrompt,
   suggestLinksForConversation,
   type ChatHistoryTurn,
@@ -14,6 +13,14 @@ import {
   MAX_HISTORY_TURNS,
   MAX_QUERY_CHARS,
 } from "@/lib/gemini";
+import {
+  augmentConciergeResponse,
+  CONCIERGE_TOOL_DECLARATIONS,
+  executeConciergeTool,
+  prepareConciergeRuntime,
+  resolveDeterministicConciergeResponse,
+} from "@/lib/scheduling/concierge";
+import type { AiInteractiveCard } from "@/lib/scheduling/types";
 import { extractClientIp, parseUserAgent } from "@/lib/telemetry/ip";
 import {
   getAiRuntimeOverride,
@@ -32,6 +39,7 @@ interface ChatRequestBody {
   history?: unknown;
   visitorId?: string;
   sessionId?: string;
+  visitorTimezone?: string;
 }
 
 function sanitizeHistory(raw: unknown): ChatHistoryTurn[] {
@@ -109,14 +117,17 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            "Please enter a question about Akaolisa's background, stack, or projects.",
+            "Please enter a question about Akaolisa's background, stack, availability, or projects.",
         },
         { status: 400 }
       );
     }
 
     const history = sanitizeHistory(body.history);
-    const override = await getAiRuntimeOverride();
+    const [override, conciergeRuntime] = await Promise.all([
+      getAiRuntimeOverride(),
+      prepareConciergeRuntime(body.visitorTimezone),
+    ]);
     const effective = applyGeminiOverride(getGeminiConfig(), override);
     const visitorId =
       typeof body.visitorId === "string" && body.visitorId.trim()
@@ -131,19 +142,56 @@ export async function POST(request: Request) {
     const geo = await resolveGeoWithCache(ip, request.headers);
 
     if (isGeminiConfigured() && !effective.forceGroundedIndex) {
+      const emittedCards: AiInteractiveCard[] = [];
+
+      const systemPrompt = buildGroundedSystemPrompt({
+        nowIso: conciergeRuntime.nowIso,
+        lagosDateTimeLabel: conciergeRuntime.lagosDateTimeLabel,
+        visitorTimezone: conciergeRuntime.visitorTimezone,
+        acceptingBookings: conciergeRuntime.store.schedule.acceptingBookings,
+        calendlyUrl: conciergeRuntime.calendlyUrl,
+        meetingTypesSummary: conciergeRuntime.meetingTypesSummary,
+      });
+
       const traced = await generateGeminiAnswerWithTrace({
-        systemPrompt: buildGroundedSystemPrompt(),
+        systemPrompt,
         query,
         history,
         override,
+        tools: CONCIERGE_TOOL_DECLARATIONS,
+        executeTool: (toolName, toolArgs) =>
+          executeConciergeTool(toolName, toolArgs, {
+            ip,
+            geo,
+            device,
+            visitorId,
+            sessionId,
+            visitorTimezone: conciergeRuntime.visitorTimezone,
+            history,
+            currentQuery: query,
+            isProbe,
+            emittedCards,
+          }),
       });
 
       if (traced.result) {
+        const baseLinks = suggestLinksForConversation(query, traced.result.text);
+        const augmented = augmentConciergeResponse({
+          query,
+          answer: traced.result.text,
+          store: conciergeRuntime.store,
+          visitorTimezone: conciergeRuntime.visitorTimezone,
+          calendlyUrl: conciergeRuntime.calendlyUrl,
+          emittedCards,
+          links: baseLinks,
+        });
+
         const payload: ChatResponsePayload = {
           answer: traced.result.text,
           mode: "gemini",
           model: traced.result.model,
-          links: suggestLinksForConversation(query, traced.result.text),
+          links: augmented.links,
+          cards: augmented.cards.length > 0 ? augmented.cards : undefined,
         };
 
         if (!isProbe) {
@@ -179,13 +227,14 @@ export async function POST(request: Request) {
               device,
               statusCode: 200,
               latencyMs: traced.totalLatencyMs,
-              label: `AI query routed to ${traced.result.model}${traced.wasFailover ? " (failover)" : ""}`,
+              label: `AI query routed to ${traced.result.model}${traced.wasFailover ? " (failover)" : ""}${traced.toolsExecuted && traced.toolsExecuted.length > 0 ? ` · tools: ${traced.toolsExecuted.join(",")}` : ""}`,
               source: traced.result.model,
               meta: {
                 mode: "gemini",
                 model: traced.result.model,
                 configuredPrimary: traced.configuredPrimary,
                 wasFailover: traced.wasFailover,
+                toolsExecuted: traced.toolsExecuted ?? [],
                 totalTokens: traced.result.usage?.totalTokenCount ?? 0,
                 queryPreview: query.slice(0, 140),
               },
@@ -196,8 +245,13 @@ export async function POST(request: Request) {
         return NextResponse.json(payload);
       }
 
-      // Gemini configured but all models failed -> log failover to grounded-index
-      const groundedFallback = answerFromGroundedIndex(query);
+      // Gemini configured but all models failed -> log failover to grounded concierge fallback
+      const groundedFallback = resolveDeterministicConciergeResponse({
+        query,
+        store: conciergeRuntime.store,
+        visitorTimezone: conciergeRuntime.visitorTimezone,
+        calendlyUrl: conciergeRuntime.calendlyUrl,
+      });
       const totalLatencyMs = Date.now() - startedAt;
 
       if (!isProbe) {
@@ -248,7 +302,12 @@ export async function POST(request: Request) {
       return NextResponse.json(groundedFallback);
     }
 
-    const groundedFallback = answerFromGroundedIndex(query);
+    const groundedFallback = resolveDeterministicConciergeResponse({
+      query,
+      store: conciergeRuntime.store,
+      visitorTimezone: conciergeRuntime.visitorTimezone,
+      calendlyUrl: conciergeRuntime.calendlyUrl,
+    });
     const totalLatencyMs = Date.now() - startedAt;
 
     if (!isProbe) {

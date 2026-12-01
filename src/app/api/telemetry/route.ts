@@ -28,6 +28,7 @@ const ALLOWED_CLIENT_EVENTS = new Set<TelemetryEventType>([
   "assistant_open",
   "email_copy",
   "whatsapp_click",
+  "calendly_click",
   "outbound_click",
   "project_interaction",
   "web_vitals",

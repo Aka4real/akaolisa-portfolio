@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
+  CalendarCheck,
   CaretDown,
   Check,
   CheckCircle,
@@ -16,6 +17,7 @@ import {
   WhatsappLogo,
 } from "@phosphor-icons/react";
 import { PROFILE, SERVICE_PILLARS } from "@/data/profile";
+import type { PublicAvailabilityPayload } from "@/lib/scheduling/types";
 import {
   buildTrackedResumeUrl,
   getClientTelemetryIds,
@@ -25,6 +27,7 @@ import {
   BlurCrossfade,
   EASE_OUT_EXPO,
 } from "@/components/ui/MotionPrimitives";
+import { CalendlyBookingPanel } from "./CalendlyBookingPanel";
 
 const SCOPE_OPTIONS = [
   "Full-Stack SaaS Build",
@@ -92,6 +95,14 @@ export function ContactForm() {
   const prefersReduced = useReducedMotion();
   const searchParams = useSearchParams();
   const initialTrackParam = searchParams.get("track");
+  const initialModeParam = searchParams.get("mode");
+
+  const [workbenchMode, setWorkbenchMode] = useState<"brief" | "book">(
+    initialModeParam === "book" ? "book" : "brief"
+  );
+  const [availability, setAvailability] =
+    useState<PublicAvailabilityPayload | null>(null);
+  const [availabilityLoading, setAvailabilityLoading] = useState(true);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -128,6 +139,43 @@ export function ContactForm() {
   const messageInputRef = useRef<HTMLTextAreaElement>(null);
 
   const track = trackOverride ?? resolveTrackLabel(initialTrackParam);
+
+  const fetchAvailability = useCallback(async (durationMinutes?: number) => {
+    setAvailabilityLoading(true);
+    try {
+      let tz = "Africa/Lagos";
+      try {
+        tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Lagos";
+      } catch {
+        // fallback to Africa/Lagos
+      }
+      const params = new URLSearchParams({ days: "14", tz });
+      if (durationMinutes) {
+        params.set("duration", String(durationMinutes));
+      }
+      const res = await fetch(`/api/schedule/availability?${params.toString()}`, {
+        cache: "no-store",
+      });
+      if (res.ok) {
+        const data = (await res.json()) as PublicAvailabilityPayload;
+        setAvailability(data);
+      }
+    } catch {
+      // keep existing availability state
+    } finally {
+      setAvailabilityLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchAvailability();
+  }, [fetchAvailability]);
+
+  useEffect(() => {
+    if (initialModeParam === "book") {
+      setWorkbenchMode("book");
+    }
+  }, [initialModeParam]);
 
   useEffect(() => {
     return () => {
@@ -485,6 +533,76 @@ export function ContactForm() {
           <span className="sr-only" aria-live="polite">
             {copiedWhatsapp ? "WhatsApp number copied to clipboard." : ""}
           </span>
+
+          {/* Calendly & Live Interview Scheduling Channel */}
+          <div className="surface-elevated flex min-w-0 items-center justify-between gap-3 rounded-[var(--radius-md)] px-4 py-3.5">
+            <div className="flex min-w-0 flex-1 items-center gap-3">
+              <span
+                aria-hidden="true"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--accent-soft)] text-[var(--accent-deep)]"
+              >
+                <CalendarCheck size={18} weight="bold" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--ink-muted)]">
+                  <span>
+                    {availability?.calendlyUrl
+                      ? "Calendly · Schedule a Call"
+                      : "Schedule Book · Interviews"}
+                  </span>
+                  {availability?.acceptingBookings && (
+                    <span className="inline-flex h-1.5 w-1.5 rounded-full bg-[var(--status-positive)]" />
+                  )}
+                </div>
+                <div className="mt-0.5 truncate font-mono text-xs font-medium text-[var(--ink-primary)]">
+                  {availability?.nextAvailableSlot
+                    ? `Next: ${availability.nextAvailableSlot.fullLabelUtcPlus1}`
+                    : availability?.calendlyUrl
+                      ? "Instant calendar booking"
+                      : availability && !availability.acceptingBookings
+                        ? "Calendar paused · Brief open"
+                        : "30-min interview & discovery slots"}
+                </div>
+              </div>
+            </div>
+
+            {availability?.calendlyUrl ? (
+              <div className="flex shrink-0 items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setWorkbenchMode("book")}
+                  className="btn-press inline-flex h-8 items-center justify-center rounded-[var(--radius-xs)] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 font-mono text-[11px] font-medium text-[var(--accent-deep)] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
+                >
+                  Book
+                </button>
+                <a
+                  href={availability.calendlyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open Calendly in new tab"
+                  onClick={() =>
+                    trackTelemetryEvent({
+                      type: "calendly_click",
+                      severity: "success",
+                      label: "Clicked Calendly external icon on Contact page",
+                      source: "contact_channel",
+                    })
+                  }
+                  className="btn-press inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--accent-deep)]"
+                >
+                  <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
+                </a>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setWorkbenchMode("book")}
+                className="btn-press inline-flex h-8 w-[80px] shrink-0 items-center justify-center rounded-[var(--radius-xs)] border border-[var(--accent-border)] bg-[var(--accent-soft)] font-mono text-[11px] font-medium text-[var(--accent-deep)] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
+              >
+                Book
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Studio, GitHub & Resume Links */}
@@ -538,18 +656,66 @@ export function ContactForm() {
         </div>
       </aside>
 
-      {/* Right Column: Structured Project Brief Workbench */}
+      {/* Right Column: Structured Project Brief & Live Scheduling Workbench */}
       <div className="surface-elevated min-w-0 rounded-[var(--radius-lg)] p-6 sm:p-8 lg:col-span-7">
-        <div className="border-b border-[var(--border-hairline)] pb-5">
-          <h2 className="text-xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">
-            Outline your scope, timeline, or role
-          </h2>
-          <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">
-            Share key technical goals and target dates. Responses ship directly
-            from {PROFILE.utcOffsetLabel}.
-          </p>
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-hairline)] pb-5">
+          <div>
+            <h2 className="text-xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">
+              {workbenchMode === "book"
+                ? "Book a Call or Technical Interview"
+                : "Outline your scope, timeline, or role"}
+            </h2>
+            <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">
+              {workbenchMode === "book"
+                ? `Check real-time openings in ${PROFILE.utcOffsetLabel} (${PROFILE.timeZone}) via ${availability?.calendlyUrl ? "Calendly or direct hold" : "the live Schedule Book"}.`
+                : `Share key technical goals and target dates. Responses ship directly from ${PROFILE.utcOffsetLabel}.`}
+            </p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Contact workbench mode"
+            className="inline-flex rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-1"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={workbenchMode === "brief"}
+              onClick={() => setWorkbenchMode("brief")}
+              className={`btn-press inline-flex items-center gap-1.5 rounded-[7px] px-3 py-1.5 font-mono text-[11px] font-medium transition-colors ${
+                workbenchMode === "brief"
+                  ? "bg-[var(--bg-inverse)] text-[var(--ink-inverse)]"
+                  : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              }`}
+            >
+              <PaperPlaneTilt size={12} weight="bold" aria-hidden="true" />
+              <span>Send Project Brief</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={workbenchMode === "book"}
+              onClick={() => setWorkbenchMode("book")}
+              className={`btn-press inline-flex items-center gap-1.5 rounded-[7px] px-3 py-1.5 font-mono text-[11px] font-medium transition-colors ${
+                workbenchMode === "book"
+                  ? "bg-[var(--bg-inverse)] text-[var(--ink-inverse)]"
+                  : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              }`}
+            >
+              <CalendarCheck size={12} weight="bold" aria-hidden="true" />
+              <span>Book a Call / Interview</span>
+            </button>
+          </div>
         </div>
 
+        {workbenchMode === "book" ? (
+          <CalendlyBookingPanel
+            availability={availability}
+            loading={availabilityLoading}
+            onRefreshAvailability={fetchAvailability}
+            onSwitchToBrief={() => setWorkbenchMode("brief")}
+          />
+        ) : (
         <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
           {/* Honeypot field */}
           <div className="hidden" aria-hidden="true">
@@ -958,6 +1124,7 @@ export function ContactForm() {
             </button>
           </div>
         </form>
+        )}
       </div>
     </div>
   );

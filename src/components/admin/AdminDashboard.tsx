@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   ArrowsClockwise,
   ArrowSquareOut,
+  CalendarCheck,
   ChartBar,
   EnvelopeSimple,
   FilePdf,
@@ -17,6 +18,7 @@ import {
   WarningCircle,
 } from "@phosphor-icons/react";
 import { PROFILE } from "@/data/profile";
+import type { AdminScheduleRelaySnapshot } from "@/lib/scheduling/types";
 import type {
   AdminDashboardSnapshot,
   TimeRangeKey,
@@ -35,10 +37,15 @@ import { TrafficAndRumView } from "./views/TrafficAndRumView";
 import { LogsAndErrorsView } from "./views/LogsAndErrorsView";
 import { HealthAndInfraView } from "./views/HealthAndInfraView";
 import { InquiriesAndOpsView } from "./views/InquiriesAndOpsView";
+import {
+  ScheduleAndRelayView,
+  type AdminScheduleActionResponse,
+} from "./views/ScheduleAndRelayView";
 import { formatDateTime } from "./adminFormat";
 
 type AdminTabId =
   | "overview"
+  | "schedule"
   | "ips"
   | "resume"
   | "ai"
@@ -69,6 +76,9 @@ export function AdminDashboard() {
   const [authLoading, setAuthLoading] = useState(true);
 
   const [snapshot, setSnapshot] = useState<AdminDashboardSnapshot | null>(null);
+  const [scheduleSnapshot, setScheduleSnapshot] =
+    useState<AdminScheduleRelaySnapshot | null>(null);
+  const [scheduleLoading, setScheduleLoading] = useState(false);
   const [fetching, setFetching] = useState(false);
   const [fetchError, setFetchError] = useState<string | null>(null);
 
@@ -117,6 +127,28 @@ export function AdminDashboard() {
     loadAuthStatus();
   }, [loadAuthStatus]);
 
+  const fetchScheduleSnapshot = useCallback(
+    async (opts?: { fresh?: boolean; silent?: boolean }) => {
+      if (!authStatus?.authenticated) return;
+      if (!opts?.silent) setScheduleLoading(true);
+      try {
+        const url = opts?.fresh
+          ? "/api/admin/schedule?fresh=1"
+          : "/api/admin/schedule";
+        const res = await fetch(url, { cache: "no-store" });
+        if (res.ok) {
+          const data = (await res.json()) as AdminScheduleRelaySnapshot;
+          setScheduleSnapshot(data);
+        }
+      } catch {
+        // Keep last schedule snapshot on transient failure
+      } finally {
+        if (!opts?.silent) setScheduleLoading(false);
+      }
+    },
+    [authStatus?.authenticated]
+  );
+
   const fetchSnapshot = useCallback(
     async (opts?: { fresh?: boolean; silent?: boolean }) => {
       if (!authStatus?.authenticated) return;
@@ -130,9 +162,12 @@ export function AdminDashboard() {
         });
         if (opts?.fresh) params.set("fresh", "1");
 
-        const res = await fetch(`/api/admin/overview?${params.toString()}`, {
-          cache: "no-store",
-        });
+        const [res] = await Promise.all([
+          fetch(`/api/admin/overview?${params.toString()}`, {
+            cache: "no-store",
+          }),
+          fetchScheduleSnapshot({ fresh: opts?.fresh, silent: opts?.silent }),
+        ]);
 
         if (res.status === 401 || res.status === 503) {
           await loadAuthStatus();
@@ -154,7 +189,14 @@ export function AdminDashboard() {
         if (!opts?.silent) setFetching(false);
       }
     },
-    [authStatus?.authenticated, range, traffic, excludeOwner, loadAuthStatus]
+    [
+      authStatus?.authenticated,
+      range,
+      traffic,
+      excludeOwner,
+      loadAuthStatus,
+      fetchScheduleSnapshot,
+    ]
   );
 
   // Initial & filter-driven load
@@ -175,11 +217,12 @@ export function AdminDashboard() {
     return () => window.clearInterval(id);
   }, [authStatus?.authenticated, pollIntervalMs, fetchSnapshot]);
 
-  // Keyboard shortcuts (R = refresh, 1-8 = switch workspace)
+  // Keyboard shortcuts (R = refresh, 1-9 = switch workspace)
   useEffect(() => {
     if (!authStatus?.authenticated) return;
     const tabOrder: AdminTabId[] = [
       "overview",
+      "schedule",
       "ips",
       "resume",
       "ai",
@@ -204,7 +247,7 @@ export function AdminDashboard() {
       if (e.key.toLowerCase() === "r") {
         e.preventDefault();
         fetchSnapshot({ fresh: true });
-        showToast("Telemetry synced", "info");
+        showToast("Telemetry & schedule synced", "info");
         return;
       }
 
@@ -270,9 +313,44 @@ export function AdminDashboard() {
     [fetchSnapshot, showToast]
   );
 
+  const runScheduleAction = useCallback(
+    async (
+      payload: Record<string, unknown>,
+      successMsg: string
+    ): Promise<AdminScheduleActionResponse | null> => {
+      try {
+        const res = await fetch("/api/admin/schedule", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const body = (await res
+          .json()
+          .catch(() => ({}))) as AdminScheduleActionResponse;
+        if (!res.ok) {
+          throw new Error(body.error || "Schedule action failed");
+        }
+        if (body.snapshot) {
+          setScheduleSnapshot(body.snapshot);
+        }
+        await fetchSnapshot({ fresh: true, silent: true });
+        showToast(successMsg, "success");
+        return body;
+      } catch (err) {
+        showToast(
+          err instanceof Error ? err.message : "Schedule action failed",
+          "error"
+        );
+        return null;
+      }
+    },
+    [fetchSnapshot, showToast]
+  );
+
   async function handleSignOut() {
     await fetch("/api/admin/auth", { method: "DELETE" });
     setSnapshot(null);
+    setScheduleSnapshot(null);
     await loadAuthStatus();
   }
 
@@ -306,6 +384,29 @@ export function AdminDashboard() {
       icon: Pulse,
       badge: snapshot?.kpis.activeNow ? `${snapshot.kpis.activeNow} live` : undefined,
       badgeTone: "positive",
+    },
+    {
+      id: "schedule",
+      label: "Schedule & Relay",
+      icon: CalendarCheck,
+      badge: (() => {
+        const pending =
+          scheduleSnapshot?.counts.pendingBookings ??
+          snapshot?.kpis.schedulePendingBookings ??
+          0;
+        const unread =
+          scheduleSnapshot?.counts.unreadRelays ??
+          snapshot?.kpis.scheduleUnreadRelays ??
+          0;
+        const total = pending + unread;
+        return total > 0 ? total : undefined;
+      })(),
+      badgeTone:
+        (scheduleSnapshot?.counts.pendingBookings ??
+          snapshot?.kpis.schedulePendingBookings ??
+          0) > 0
+          ? "warning"
+          : "accent",
     },
     {
       id: "ips",
@@ -653,6 +754,14 @@ export function AdminDashboard() {
                   onNavigateTab={(t) => setActiveTab(t as AdminTabId)}
                   onRunHealthProbe={runHealthProbe}
                   probingHealth={probingHealth}
+                />
+              )}
+              {activeTab === "schedule" && (
+                <ScheduleAndRelayView
+                  data={scheduleSnapshot}
+                  loading={scheduleLoading}
+                  onSelectIp={setSelectedIp}
+                  onScheduleAction={runScheduleAction}
                 />
               )}
               {activeTab === "ips" && (

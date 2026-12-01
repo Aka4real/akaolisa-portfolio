@@ -5,6 +5,11 @@ import {
   getGeminiKeyFingerprint,
 } from "@/lib/gemini";
 import { formatGeminiModelLabel } from "@/lib/knowledge";
+import { resolveEffectiveCalendlyUrl } from "@/lib/scheduling/calendly";
+import {
+  computeScheduleRelayCounts,
+  getScheduleRelayStore,
+} from "@/lib/scheduling/store";
 import { buildFastHealthSnapshot } from "./health";
 import { isSuspiciousProbePath } from "./ip";
 import {
@@ -1268,7 +1273,15 @@ export async function buildAdminDashboardSnapshot(params: {
       ? Math.round((errorEvents.length / filteredEvents.length) * 1000) / 10
       : 0;
 
-  const health = await buildFastHealthSnapshot(errorRatePct);
+  const [health, scheduleStore] = await Promise.all([
+    buildFastHealthSnapshot(errorRatePct),
+    getScheduleRelayStore({ forceRemote: params.forceRemote }),
+  ]);
+  const calendlyInfo = resolveEffectiveCalendlyUrl(scheduleStore);
+  const scheduleCounts = computeScheduleRelayCounts(
+    scheduleStore,
+    Boolean(calendlyInfo.url)
+  );
   const authCfg = getAdminAuthConfigStatus();
   const allAnnotations = Object.values(store.ipAnnotations);
 
@@ -1308,6 +1321,10 @@ export async function buildAdminDashboardSnapshot(params: {
       contactUnreadCount: filteredInquiries.filter(
         (i) => !i.reviewed && i.status !== "honeypot_blocked"
       ).length,
+      scheduleUnreadRelays: scheduleCounts.unreadRelays,
+      schedulePendingBookings: scheduleCounts.pendingBookings,
+      scheduleConfirmedUpcoming: scheduleCounts.confirmedUpcoming,
+      scheduleAcceptingBookings: scheduleCounts.acceptingBookings,
       errorCount: errorEvents.length,
       notFoundCount: notFoundEvents.length,
       errorRatePct,

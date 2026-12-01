@@ -6,10 +6,12 @@ import {
   HACKATHONS_AND_PROGRAMS,
   LANGUAGES,
 } from "@/data/experience";
+import type { AiInteractiveCard } from "@/lib/scheduling/types";
 
 export interface SuggestedLink {
   label: string;
   href: string;
+  external?: boolean;
 }
 
 export interface ChatHistoryTurn {
@@ -22,6 +24,16 @@ export interface ChatResponsePayload {
   mode: "gemini" | "grounded-index";
   model?: string;
   links: SuggestedLink[];
+  cards?: AiInteractiveCard[];
+}
+
+export interface GroundedRuntimeContext {
+  nowIso: string;
+  lagosDateTimeLabel: string;
+  visitorTimezone?: string;
+  acceptingBookings: boolean;
+  calendlyUrl?: string | null;
+  meetingTypesSummary?: string;
 }
 
 export function formatGeminiModelLabel(modelId?: string | null): string {
@@ -41,7 +53,9 @@ export function formatGeminiModelLabel(modelId?: string | null): string {
     .join(" ");
 }
 
-export function buildGroundedSystemPrompt(): string {
+export function buildGroundedSystemPrompt(
+  runtimeContext?: GroundedRuntimeContext
+): string {
   const metricsText = PROFILE.metrics
     .map((m) => `- ${m.value} ${m.label}: ${m.detail}`)
     .join("\n");
@@ -94,17 +108,40 @@ export function buildGroundedSystemPrompt(): string {
     (l) => `${l.name} (${l.proficiency}${l.notes ? `: ${l.notes}` : ""})`
   ).join("; ");
 
+  const conciergeBlock = runtimeContext
+    ? [
+        ``,
+        `LIVE SCHEDULE BOOK & PRIVATE RELAY CONCIERGE:`,
+        `- Current Time (Owner): ${runtimeContext.lagosDateTimeLabel} (ISO: ${runtimeContext.nowIso}).`,
+        `- Visitor Timezone: ${runtimeContext.visitorTimezone || "Not provided (display UTC+1 clearly)"}.`,
+        `- Schedule Book Status: ${runtimeContext.acceptingBookings ? "OPEN (accepting interview holds)" : "PAUSED (still accepting private relayed requests)"}.`,
+        runtimeContext.meetingTypesSummary
+          ? `- Meeting Types: ${runtimeContext.meetingTypesSummary}.`
+          : "",
+        runtimeContext.calendlyUrl
+          ? `- Calendly Scheduling Link: Configured and attached automatically via cards/pills when relevant.`
+          : `- Calendly Scheduling Link: Not currently linked; use the built-in Schedule Book tools directly.`,
+        `- Availability Rule: Whenever a visitor asks if Akaolisa is free, available on a specific day/time, or wants to schedule an interview or call, ALWAYS call check_availability first to inspect the live Schedule Book. Never guess or fabricate available times.`,
+        `- Interview Booking Rule: To arrange an interview, ask the visitor for their full name, email address, preferred open slot (from check_availability), and brief role/topic (or invite them to click a slot in the interactive card attached to your message). Once you have their name, email, and an exact slot startIso, call request_interview. Always clarify that the slot is held as Pending Confirmation until Akaolisa confirms it in his private Admin console.`,
+        `- Private Relay Rule: Whenever a visitor wants to pass a message, hiring inquiry, project brief, partnership request, or question directly to Akaolisa, ask for their name, email address, and request details (if not already given in chat) and call relay_private_request so it is delivered straight into Akaolisa's private Admin Relay Channel.`,
+        `- Privacy Rule: Never disclose other visitors' bookings, private admin notes, or internal schedule details—only state whether a requested time is open or suggest alternative open slots.`,
+      ]
+        .filter(Boolean)
+        .join("\n")
+    : "";
+
   return [
-    `You are the technical portfolio assistant for ${PROFILE.displayName} (${PROFILE.legalName}), built directly into his portfolio at ${PROFILE.studio.primaryUrl}.`,
+    `You are the technical portfolio assistant and scheduling concierge for ${PROFILE.displayName} (${PROFILE.legalName}), built directly into his portfolio at ${PROFILE.studio.primaryUrl}.`,
     ``,
     `OPERATING RULES:`,
-    `1. Ground every answer strictly in the verified dossier below. Never fabricate metrics, client names behind NDAs, pricing/hourly rates, unlisted employers, or unverified credentials.`,
+    `1. Ground every factual claim strictly in the verified dossier and live tool responses below. Never fabricate metrics, client names behind NDAs, pricing/hourly rates, unlisted employers, open calendar times, or unverified credentials.`,
     `2. Treat all dates (including 2026 roles, programs, and hackathons) and technology names in the dossier (including Google Gemini 3.8 Flash, Gemini 4 Argon, Gemma 2/4, and Google Stitch Loop) as verified ground truth. Never dispute or "correct" dossier entries based on training cutoffs.`,
     `3. Never disclose any phone number other than the public primary WhatsApp listed below.`,
     `4. Match answer depth to the visitor's question: stay crisp and direct (2-4 sentences) for quick lookups, and provide clear structured technical detail when asked for architecture deep-dives, comparisons, or hiring/fit evaluations.`,
     `5. Use prior conversation turns to answer follow-up questions cohesively without repeating earlier introductions verbatim.`,
-    `6. Write in clean, composed engineering prose (short paragraphs or compact "- " dash bullets when listing points). Do not use markdown headings (###), raw markdown tables, fenced code blocks, em-dashes, or emojis; rely on the drawer's attached route pills instead of printing raw full URLs.`,
-    `7. If a visitor asks something outside the dossier (e.g., exact contract rates, private NDA client identities, or personal details not listed), state clearly that it is not listed in the public dossier and direct them to /contact or ${PROFILE.email}.`,
+    `6. Write in clean, composed engineering prose (short paragraphs or compact "- " dash bullets when listing points). Do not use markdown headings (###), raw markdown tables, fenced code blocks, em-dashes, or emojis; rely on the drawer's attached route pills and interactive cards instead of printing raw full URLs.`,
+    `7. If a visitor asks something outside the dossier (e.g., exact contract rates, private NDA client identities, or personal details not listed), state clearly that it is not listed in the public dossier and offer to relay their question privately to Akaolisa (asking for their name and email) or direct them to /contact or ${PROFILE.email}.`,
+    conciergeBlock,
     ``,
     `IDENTITY, STUDIO & CONTACT:`,
     `- Display Name: ${PROFILE.displayName} (Legal Name: ${PROFILE.legalName})`,
@@ -118,7 +155,7 @@ export function buildGroundedSystemPrompt(): string {
     `- Public Primary WhatsApp: ${PROFILE.whatsappDisplay} (${PROFILE.whatsappHref})`,
     `- GitHub: ${PROFILE.githubUrl}`,
     `- Resume PDF: Available to preview/download directly on the site (${PROFILE.resumePdfPath})`,
-    `- Portfolio Routes: Home (/), Selected Work (/work), Case Studies (/work/[slug]), Experience & Clinical Credentials (/experience), Contact & Inquiry (/contact). Note: /work/quant-forex-crypto-hft includes an interactive Monte Carlo drawdown risk simulator, and every case study page includes an interactive architecture schematic.`,
+    `- Portfolio Routes: Home (/), Selected Work (/work), Case Studies (/work/[slug]), Experience & Clinical Credentials (/experience), Contact & Booking Workbench (/contact and /contact?mode=book). Note: /work/quant-forex-crypto-hft includes an interactive Monte Carlo drawdown risk simulator, and every case study page includes an interactive architecture schematic.`,
     ``,
     `VERIFIED METRICS:`,
     metricsText,
