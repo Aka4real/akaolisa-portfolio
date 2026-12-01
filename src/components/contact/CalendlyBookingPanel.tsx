@@ -46,10 +46,10 @@ export function CalendlyBookingPanel({
   onSwitchToBrief,
 }: CalendlyBookingPanelProps) {
   const hasCalendly = Boolean(availability?.calendlyEmbedUrl);
-  const [subMode, setSubMode] = useState<"calendly" | "native">(
-    hasCalendly ? "calendly" : "native"
-  );
-  const effectiveMode = hasCalendly ? subMode : "native";
+  const [subMode, setSubMode] = useState<"calendly" | "native" | null>(null);
+  const effectiveMode: "calendly" | "native" = hasCalendly
+    ? (subMode ?? "calendly")
+    : "native";
 
   const [selectedMeetingTypeId, setSelectedMeetingTypeId] = useState<string>(
     availability?.meetingTypes[0]?.id ?? "technical-interview"
@@ -176,6 +176,20 @@ export function CalendlyBookingPanel({
     );
   }
 
+  const iframeSrc = (() => {
+    if (!availability?.calendlyEmbedUrl) return null;
+    try {
+      const parsed = new URL(availability.calendlyEmbedUrl);
+      if (typeof window !== "undefined" && window.location.hostname) {
+        parsed.searchParams.set("embed_domain", window.location.hostname);
+      }
+      parsed.searchParams.set("embed_type", "Inline");
+      return parsed.toString();
+    } catch {
+      return availability.calendlyEmbedUrl;
+    }
+  })();
+
   return (
     <div className="mt-6 space-y-5">
       {/* Sub-mode switcher when Calendly URL is configured */}
@@ -229,12 +243,12 @@ export function CalendlyBookingPanel({
       )}
 
       {/* Mode 1: Inline Calendly Embed */}
-      {effectiveMode === "calendly" && availability?.calendlyEmbedUrl ? (
+      {effectiveMode === "calendly" && iframeSrc ? (
         <div className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
           <iframe
             title="Schedule a Call with Akaolisa Enwedo on Calendly"
-            src={availability.calendlyEmbedUrl}
-            className="h-[660px] w-full border-0"
+            src={iframeSrc}
+            className="h-[700px] w-full border-0"
             loading="lazy"
           />
         </div>

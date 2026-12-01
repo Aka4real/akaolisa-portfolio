@@ -63,6 +63,15 @@ export function buildCalendlyEmbedUrl(baseUrl: string | null): string | null {
   if (!clean) return null;
   try {
     const parsed = new URL(clean);
+    const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "").trim();
+    if (siteUrl) {
+      try {
+        parsed.searchParams.set("embed_domain", new URL(siteUrl).hostname);
+      } catch {
+        // ignore invalid NEXT_PUBLIC_SITE_URL
+      }
+    }
+    parsed.searchParams.set("embed_type", "Inline");
     parsed.searchParams.set("hide_gdpr_banner", "1");
     parsed.searchParams.set("background_color", "ffffff");
     parsed.searchParams.set("text_color", "0f141e");

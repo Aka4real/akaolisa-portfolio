@@ -112,6 +112,14 @@ export async function GET(request: Request) {
 
   const url = new URL(request.url);
   const forceRemote = url.searchParams.get("fresh") === "1";
+
+  if (isCalendlyApiTokenConfigured()) {
+    await Promise.race([
+      syncCalendlyBusyTimes({ force: false }),
+      new Promise((resolve) => setTimeout(resolve, 2000)),
+    ]);
+  }
+
   const snapshot = await buildAdminScheduleSnapshot(forceRemote);
   return NextResponse.json(snapshot, { headers: NO_STORE_HEADERS });
 }
