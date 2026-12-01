@@ -34,21 +34,21 @@ export function ResumeAnalyticsView({
   const currentlyViewingResume = activeVisitors.filter((v) => v.isViewingResume);
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-5 sm:space-y-6">
       {/* Live "Viewing Resume Right Now" Banner */}
       <section
-        className={`rounded-[var(--radius-md)] border p-4 ${
+        className={`min-w-0 rounded-[var(--radius-md)] border p-4 ${
           currentlyViewingResume.length > 0
             ? "border-[var(--status-positive-border)] bg-[var(--status-positive-bg)]"
             : "border-[var(--border-hairline)] bg-[var(--bg-surface)]"
         }`}
       >
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--accent-border)] bg-[var(--bg-surface)] text-[var(--accent)]">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="flex min-w-0 items-start gap-3 sm:items-center">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--accent-border)] bg-[var(--bg-surface)] text-[var(--accent)]">
               <FilePdf size={18} weight="bold" />
             </span>
-            <div>
+            <div className="min-w-0">
               <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
                 {currentlyViewingResume.length > 0
                   ? `${currentlyViewingResume.length} Visitor${currentlyViewingResume.length === 1 ? "" : "s"} Actively Viewing Your Resume Right Now`
@@ -62,7 +62,7 @@ export function ResumeAnalyticsView({
 
           <a
             href="/api/admin/export?type=resume_csv"
-            className="btn-press inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-[11px] font-medium text-[var(--ink-primary)] hover:border-[var(--accent)] hover:text-[var(--accent-deep)]"
+            className="btn-press inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 font-mono text-[11px] font-medium text-[var(--ink-primary)] hover:border-[var(--accent)] hover:text-[var(--accent-deep)] sm:w-auto sm:py-1.5"
           >
             <DownloadSimple size={13} weight="bold" />
             Export Resume CSV
@@ -76,10 +76,12 @@ export function ResumeAnalyticsView({
                 key={v.sessionId}
                 type="button"
                 onClick={() => onSelectIp(v.ip)}
-                className="btn-press inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--status-positive-border)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs text-[var(--ink-primary)]"
+                className="btn-press inline-flex max-w-full flex-wrap items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--status-positive-border)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs text-[var(--ink-primary)]"
               >
-                <span className="h-2 w-2 rounded-full bg-[var(--status-positive)]" />
-                <strong className="text-[var(--accent-deep)]">{v.ip}</strong>
+                <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--status-positive)]" />
+                <strong className="break-all text-[var(--accent-deep)]">
+                  {v.ip}
+                </strong>
                 <span className="text-[var(--ink-muted)]">
                   {countryFlag(v.geo.country)} {v.geo.city}
                 </span>
@@ -93,7 +95,7 @@ export function ResumeAnalyticsView({
       </section>
 
       {/* KPI Strip */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
         <KpiInstrumentCard
           label="Total Resume Views"
           value={kpis.resumeViews}
@@ -124,7 +126,7 @@ export function ResumeAnalyticsView({
 
       {/* Conversion Funnel + Source Breakdowns */}
       <div className="grid gap-5 lg:grid-cols-12">
-        <section className="surface-elevated rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5 lg:col-span-5">
+        <section className="surface-elevated min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5 lg:col-span-5">
           <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
             Resume Engagement Funnel
           </h3>
@@ -134,12 +136,12 @@ export function ResumeAnalyticsView({
 
           <div className="mt-5 space-y-4">
             {resumeAnalytics.funnel.map((step, i) => (
-              <div key={step.stage}>
+              <div key={step.stage} className="min-w-0">
                 <div className="flex items-baseline justify-between gap-2 text-xs">
-                  <span className="font-medium text-[var(--ink-primary)]">
+                  <span className="min-w-0 truncate font-medium text-[var(--ink-primary)]">
                     {step.stage}
                   </span>
-                  <span className="font-mono font-semibold tabular-nums text-[var(--ink-primary)]">
+                  <span className="shrink-0 font-mono font-semibold tabular-nums text-[var(--ink-primary)]">
                     {formatNumber(step.count)}{" "}
                     <span className="font-normal text-[var(--ink-muted)]">
                       ({step.pctOfVisitors}%)
@@ -170,7 +172,7 @@ export function ResumeAnalyticsView({
           </div>
         </section>
 
-        <section className="surface-elevated rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5 lg:col-span-3">
+        <section className="surface-elevated min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5 lg:col-span-3">
           <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
             Downloads by Source
           </h3>
@@ -184,7 +186,7 @@ export function ResumeAnalyticsView({
           />
         </section>
 
-        <section className="surface-elevated rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5 lg:col-span-4">
+        <section className="surface-elevated min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5 lg:col-span-4">
           <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
             Resume Views by Channel
           </h3>
@@ -200,23 +202,100 @@ export function ResumeAnalyticsView({
       </div>
 
       {/* Top Resume-Engaged IPs */}
-      <section className="surface-elevated rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5">
-        <div className="mb-3 flex items-center justify-between">
-          <div>
+      <section className="surface-elevated min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="min-w-0">
             <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
               IPs That Viewed or Downloaded Your Resume
             </h3>
             <p className="font-mono text-[11px] text-[var(--ink-muted)]">
-              Ranked by downloads, views, and live viewing status · Click any row for complete IP timeline
+              Ranked by downloads, views, and live status · Tap any item for complete IP timeline
             </p>
           </div>
-          <span className="font-mono text-[11px] tabular-nums text-[var(--ink-muted)]">
+          <span className="shrink-0 font-mono text-[11px] tabular-nums text-[var(--ink-muted)]">
             {resumeAnalytics.topResumeIps.length} IP
             {resumeAnalytics.topResumeIps.length === 1 ? "" : "s"}
           </span>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile Resume IP Cards (< md) */}
+        <div className="space-y-2.5 md:hidden">
+          {resumeAnalytics.topResumeIps.length === 0 ? (
+            <p className="py-8 text-center font-mono text-xs text-[var(--ink-muted)]">
+              No resume views or downloads logged in this window yet.
+            </p>
+          ) : (
+            resumeAnalytics.topResumeIps.map((p) => (
+              <button
+                key={p.ip}
+                type="button"
+                onClick={() => onSelectIp(p.ip)}
+                className="btn-press block w-full rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 text-left text-xs hover:border-[var(--accent-border)]"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5 font-mono font-semibold tabular-nums text-[var(--accent-deep)]">
+                      {p.isViewingResumeNow && (
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--status-positive)]" />
+                      )}
+                      <span className="break-all">{p.ip}</span>
+                    </div>
+                    <p className="mt-0.5 truncate text-[11px] text-[var(--ink-primary)]">
+                      {countryFlag(p.geo.country)} {p.geo.city},{" "}
+                      {p.geo.countryName}
+                    </p>
+                  </div>
+                  <span className="shrink-0 font-mono text-[10.5px] tabular-nums text-[var(--ink-muted)]">
+                    {formatRelativeTime(p.lastSeenAt)}
+                  </span>
+                </div>
+
+                <div className="mt-2.5 grid grid-cols-4 gap-1.5 rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 p-2 text-center font-mono tabular-nums">
+                  <div>
+                    <span className="block text-[9px] uppercase text-[var(--ink-muted)]">
+                      Visits
+                    </span>
+                    <span className="text-[11px] text-[var(--ink-secondary)]">
+                      {p.visitCount}×
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block text-[9px] uppercase text-[var(--ink-muted)]">
+                      Views
+                    </span>
+                    <span className="text-[11px] font-semibold text-[var(--ink-primary)]">
+                      {p.resumeViews}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block text-[9px] uppercase text-[var(--ink-muted)]">
+                      DL
+                    </span>
+                    <span className="text-[11px] font-semibold text-[var(--status-positive)]">
+                      {p.resumeDownloads}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block text-[9px] uppercase text-[var(--ink-muted)]">
+                      Dwell
+                    </span>
+                    <span className="text-[11px] text-[var(--ink-secondary)]">
+                      {formatDurationMs(p.resumeViewDurationMs)}
+                    </span>
+                  </div>
+                </div>
+
+                <p className="mt-1.5 truncate font-mono text-[10px] text-[var(--ink-muted)]">
+                  Referrer: {p.topReferrer}
+                  {p.resumeNewTabs > 0 ? ` · ${p.resumeNewTabs} new tab` : ""}
+                </p>
+              </button>
+            ))
+          )}
+        </div>
+
+        {/* Tablet / Desktop Resume IPs Table (>= md) */}
+        <div className="hidden overflow-x-auto md:block">
           <table className="w-full min-w-[760px] text-left text-xs">
             <thead>
               <tr className="border-b border-[var(--border-hairline)] font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
@@ -291,7 +370,7 @@ export function ResumeAnalyticsView({
       </section>
 
       {/* Chronological Resume Access Log */}
-      <section className="surface-elevated rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5">
+      <section className="surface-elevated min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5">
         <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
           Chronological Resume Access Audit Log
         </h3>
@@ -299,7 +378,54 @@ export function ResumeAnalyticsView({
           Every preview open, dwell duration, new-tab open, direct URL hit, and PDF download
         </p>
 
-        <div className="max-h-[380px] overflow-auto">
+        {/* Mobile Resume Audit Cards (< md) */}
+        <div className="max-h-[420px] space-y-2 overflow-y-auto md:hidden">
+          {resumeAnalytics.recentResumeEvents.length === 0 ? (
+            <p className="py-8 text-center font-mono text-xs text-[var(--ink-muted)]">
+              No resume events logged yet.
+            </p>
+          ) : (
+            resumeAnalytics.recentResumeEvents.map((ev) => (
+              <button
+                key={ev.id}
+                type="button"
+                onClick={() => onSelectIp(ev.ip)}
+                className="btn-press block w-full rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 text-left text-xs hover:border-[var(--accent-border)]"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`rounded border px-2 py-0.5 font-mono text-[10px] font-medium ${getSeverityStyle(ev.severity)}`}
+                  >
+                    {formatEventTypeLabel(ev.type)}
+                  </span>
+                  <span className="shrink-0 font-mono text-[10px] tabular-nums text-[var(--ink-muted)]">
+                    {formatDateTime(ev.timestamp)}
+                  </span>
+                </div>
+                <div className="mt-1.5 flex items-center justify-between gap-2">
+                  <span className="truncate font-mono text-xs font-semibold tabular-nums text-[var(--accent-deep)]">
+                    {ev.ip}
+                  </span>
+                  <span className="truncate text-[11px] text-[var(--ink-secondary)]">
+                    {countryFlag(ev.geo.country)} {ev.geo.city}, {ev.geo.country}
+                  </span>
+                </div>
+                <div className="mt-1 flex items-center justify-between gap-2 font-mono text-[10px] text-[var(--ink-muted)]">
+                  <span className="truncate">
+                    {ev.source || "—"}
+                    {ev.durationMs ? ` · ${formatDurationMs(ev.durationMs)}` : ""}
+                  </span>
+                  <span className="shrink-0">
+                    {ev.device.browser}/{ev.device.os}
+                  </span>
+                </div>
+              </button>
+            ))
+          )}
+        </div>
+
+        {/* Tablet / Desktop Resume Audit Table (>= md) */}
+        <div className="hidden max-h-[380px] overflow-auto md:block">
           <table className="w-full min-w-[740px] text-left text-xs">
             <thead className="sticky top-0 bg-[var(--bg-surface)]">
               <tr className="border-b border-[var(--border-hairline)] font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">

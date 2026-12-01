@@ -168,12 +168,12 @@ export function IpForensicDrawer({
         aria-hidden="true"
       />
 
-      <aside className="relative z-10 flex h-full w-full max-w-2xl flex-col border-l border-[var(--border-hairline)] bg-[var(--bg-canvas)] shadow-[var(--shadow-float)]">
+      <aside className="relative z-10 flex h-dvh w-full max-w-full flex-col overflow-x-clip border-l border-[var(--border-hairline)] bg-[var(--bg-canvas)] shadow-[var(--shadow-float)] sm:max-w-2xl">
         {/* Header */}
-        <div className="chrome-surface flex items-start justify-between gap-3 border-b border-[var(--border-hairline)] px-5 py-4">
+        <div className="chrome-surface flex items-start justify-between gap-3 border-b border-[var(--border-hairline)] px-4 py-3.5 sm:px-5 sm:py-4">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-base font-semibold tabular-nums text-[var(--ink-primary)]">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <span className="break-all font-mono text-sm font-semibold tabular-nums text-[var(--ink-primary)] sm:text-base">
                 {ip}
               </span>
               <button
@@ -207,7 +207,7 @@ export function IpForensicDrawer({
             </div>
 
             {dossier && (
-              <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-[var(--ink-muted)]">
+              <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 break-words font-mono text-[11px] text-[var(--ink-muted)]">
                 <span>
                   {countryFlag(dossier.profile.geo.country)}{" "}
                   {dossier.profile.geo.city}, {dossier.profile.geo.countryName}
@@ -227,14 +227,14 @@ export function IpForensicDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close IP dossier"
-            className="btn-press inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+            className="btn-press inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] sm:h-8 sm:w-8"
           >
             <X size={16} weight="bold" />
           </button>
         </div>
 
         {/* Scrollable Body */}
-        <div className="flex-1 space-y-5 overflow-y-auto p-5">
+        <div className="flex-1 space-y-5 overflow-y-auto p-4 sm:p-5">
           {loading && (
             <div className="py-12 text-center font-mono text-xs text-[var(--ink-muted)]">
               Loading forensic telemetry for {ip}...
@@ -251,7 +251,7 @@ export function IpForensicDrawer({
             <>
               {/* Metrics Grid */}
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3">
+                <div className="min-w-0 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3">
                   <span className="font-mono text-[10px] uppercase text-[var(--ink-muted)]">
                     Visits / Views
                   </span>
@@ -263,7 +263,7 @@ export function IpForensicDrawer({
                   </p>
                 </div>
 
-                <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3">
+                <div className="min-w-0 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3">
                   <span className="font-mono text-[10px] uppercase text-[var(--ink-muted)]">
                     Resume Activity
                   </span>
@@ -278,7 +278,7 @@ export function IpForensicDrawer({
                   )}
                 </div>
 
-                <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3">
+                <div className="min-w-0 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3">
                   <span className="font-mono text-[10px] uppercase text-[var(--ink-muted)]">
                     AI &amp; Contact
                   </span>
@@ -288,7 +288,7 @@ export function IpForensicDrawer({
                   </p>
                 </div>
 
-                <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3">
+                <div className="min-w-0 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3">
                   <span className="font-mono text-[10px] uppercase text-[var(--ink-muted)]">
                     Active Dwell
                   </span>
@@ -302,33 +302,33 @@ export function IpForensicDrawer({
               </div>
 
               {/* Footprint Metadata */}
-              <div className="rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+              <div className="min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 sm:p-4">
                 <div className="grid gap-2 text-xs sm:grid-cols-2">
-                  <div className="flex items-center gap-2 text-[var(--ink-secondary)]">
+                  <div className="flex min-w-0 items-center gap-2 text-[var(--ink-secondary)]">
                     <GlobeHemisphereWest size={14} className="shrink-0 text-[var(--ink-muted)]" />
-                    <span>
+                    <span className="min-w-0 truncate">
                       First seen:{" "}
                       <strong className="font-mono text-[11px] text-[var(--ink-primary)]">
                         {formatDateTime(dossier.profile.firstSeenAt)}
                       </strong>
                     </span>
                   </div>
-                  <div className="flex items-center gap-2 text-[var(--ink-secondary)]">
+                  <div className="flex min-w-0 items-center gap-2 text-[var(--ink-secondary)]">
                     <GlobeHemisphereWest size={14} className="shrink-0 text-[var(--ink-muted)]" />
-                    <span>
+                    <span className="min-w-0 truncate">
                       Last seen:{" "}
                       <strong className="font-mono text-[11px] text-[var(--ink-primary)]">
                         {formatRelativeTime(dossier.profile.lastSeenAt)}
                       </strong>
                     </span>
                   </div>
-                  <div className="text-[var(--ink-secondary)]">
+                  <div className="min-w-0 break-all text-[var(--ink-secondary)]">
                     Landing:{" "}
                     <code className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--ink-primary)]">
                       {dossier.profile.landingPage}
                     </code>
                   </div>
-                  <div className="text-[var(--ink-secondary)]">
+                  <div className="min-w-0 break-all text-[var(--ink-secondary)]">
                     Referrer:{" "}
                     <strong className="font-medium text-[var(--ink-primary)]">
                       {dossier.profile.topReferrer}
@@ -336,14 +336,14 @@ export function IpForensicDrawer({
                   </div>
                 </div>
                 {dossier.profile.device.userAgent && (
-                  <p className="mt-2.5 border-t border-[var(--border-hairline)] pt-2 font-mono text-[10.5px] leading-relaxed break-all text-[var(--ink-muted)]">
+                  <p className="mt-2.5 break-all border-t border-[var(--border-hairline)] pt-2 font-mono text-[10.5px] leading-relaxed text-[var(--ink-muted)]">
                     UA: {dossier.profile.device.userAgent}
                   </p>
                 )}
               </div>
 
               {/* Annotation & Access Control */}
-              <div className="rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
+              <div className="min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 sm:p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--ink-secondary)]">
                     IP Classification &amp; Access Control
@@ -352,7 +352,7 @@ export function IpForensicDrawer({
                     type="button"
                     disabled={saving}
                     onClick={() => handleSaveAnnotation(!blocked)}
-                    className={`btn-press inline-flex items-center gap-1.5 rounded-[var(--radius-xs)] border px-2.5 py-1 font-mono text-[11px] font-medium ${
+                    className={`btn-press inline-flex items-center gap-1.5 rounded-[var(--radius-xs)] border px-2.5 py-1.5 font-mono text-[11px] font-medium sm:py-1 ${
                       blocked
                         ? "border-[var(--status-positive-border)] bg-[var(--status-positive-bg)] text-[var(--status-positive)]"
                         : "border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] text-[var(--status-danger)]"
@@ -373,14 +373,14 @@ export function IpForensicDrawer({
                 </div>
 
                 <div className="mt-3 grid gap-3 sm:grid-cols-3">
-                  <div>
+                  <div className="min-w-0">
                     <label className="mb-1 block font-mono text-[10px] uppercase text-[var(--ink-muted)]">
                       Tag
                     </label>
                     <select
                       value={tag}
                       onChange={(e) => setTag(e.target.value as IpTag)}
-                      className="w-full rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--ink-primary)]"
+                      className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs text-[var(--ink-primary)] sm:py-1.5"
                     >
                       {TAG_OPTIONS.map((opt) => (
                         <option key={opt} value={opt}>
@@ -389,23 +389,23 @@ export function IpForensicDrawer({
                       ))}
                     </select>
                   </div>
-                  <div className="sm:col-span-2">
+                  <div className="min-w-0 sm:col-span-2">
                     <label className="mb-1 block font-mono text-[10px] uppercase text-[var(--ink-muted)]">
                       Admin Note
                     </label>
-                    <div className="flex gap-2">
+                    <div className="flex flex-col gap-2 sm:flex-row">
                       <input
                         type="text"
                         value={note}
                         onChange={(e) => setNote(e.target.value)}
                         placeholder="e.g., Recruiter from Stripe London, Home office IP..."
-                        className="flex-1 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--ink-primary)]"
+                        className="w-full min-w-0 flex-1 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs text-[var(--ink-primary)] sm:py-1.5"
                       />
                       <button
                         type="button"
                         disabled={saving}
                         onClick={() => handleSaveAnnotation()}
-                        className="btn-press rounded-[var(--radius-xs)] bg-[var(--bg-inverse)] px-3 py-1.5 text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] disabled:opacity-50"
+                        className="btn-press w-full shrink-0 rounded-[var(--radius-xs)] bg-[var(--bg-inverse)] px-3 py-2 text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] disabled:opacity-50 sm:w-auto sm:py-1.5"
                       >
                         {savedNotice ? "Saved" : "Save"}
                       </button>
@@ -423,17 +423,17 @@ export function IpForensicDrawer({
                   {dossier.profile.pagesVisited.map((pg) => (
                     <span
                       key={pg.path}
-                      className="inline-flex items-center gap-1.5 rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-primary)]"
+                      className="inline-flex max-w-full items-center gap-1.5 rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-primary)]"
                     >
-                      {pg.path}
-                      <span className="text-[var(--accent)]">{pg.count}×</span>
+                      <span className="truncate">{pg.path}</span>
+                      <span className="shrink-0 text-[var(--accent)]">{pg.count}×</span>
                     </span>
                   ))}
                 </div>
               )}
 
               {/* Sub-Tabs */}
-              <div className="flex items-center gap-1 border-b border-[var(--border-hairline)] pb-2">
+              <div className="flex items-center gap-1 overflow-x-auto whitespace-nowrap border-b border-[var(--border-hairline)] pb-2">
                 {(
                   [
                     {
@@ -454,7 +454,7 @@ export function IpForensicDrawer({
                     key={t.id}
                     type="button"
                     onClick={() => setActiveTab(t.id)}
-                    className={`rounded-[var(--radius-xs)] px-3 py-1.5 font-mono text-[11px] font-medium transition-colors ${
+                    className={`shrink-0 rounded-[var(--radius-xs)] px-3 py-1.5 font-mono text-[11px] font-medium transition-colors ${
                       activeTab === t.id
                         ? "bg-[var(--bg-inverse)] text-[var(--ink-inverse)]"
                         : "text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)]"
@@ -471,25 +471,25 @@ export function IpForensicDrawer({
                   {dossier.events.map((ev) => (
                     <div
                       key={ev.id}
-                      className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-xs"
+                      className="min-w-0 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-xs"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
+                        <div className="flex min-w-0 flex-wrap items-center gap-2">
                           <span
-                            className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-medium ${getSeverityStyle(ev.severity)}`}
+                            className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-medium ${getSeverityStyle(ev.severity)}`}
                           >
                             {formatEventTypeLabel(ev.type)}
                           </span>
-                          <code className="font-mono text-[11px] text-[var(--ink-primary)]">
+                          <code className="break-all font-mono text-[11px] text-[var(--ink-primary)]">
                             {ev.path}
                           </code>
                         </div>
-                        <span className="font-mono text-[10.5px] tabular-nums text-[var(--ink-muted)]">
+                        <span className="shrink-0 font-mono text-[10.5px] tabular-nums text-[var(--ink-muted)]">
                           {formatDateTime(ev.timestamp)}
                         </span>
                       </div>
                       {ev.label && (
-                        <p className="mt-1 text-[12px] text-[var(--ink-secondary)]">
+                        <p className="mt-1 break-words text-[12px] text-[var(--ink-secondary)]">
                           {ev.label}
                         </p>
                       )}
@@ -512,7 +512,7 @@ export function IpForensicDrawer({
                   {dossier.sessions.map((s) => (
                     <div
                       key={s.sessionId}
-                      className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 text-xs"
+                      className="min-w-0 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 text-xs"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-mono text-[11px] font-semibold text-[var(--ink-primary)]">
@@ -545,7 +545,7 @@ export function IpForensicDrawer({
                         )}
                       </div>
                       {s.pages.length > 0 && (
-                        <p className="mt-2 font-mono text-[10.5px] text-[var(--ink-muted)]">
+                        <p className="mt-2 break-all font-mono text-[10.5px] text-[var(--ink-muted)]">
                           Path flow: {s.pages.join(" → ")}
                         </p>
                       )}
@@ -564,14 +564,14 @@ export function IpForensicDrawer({
                     dossier.aiLogs.map((ai) => (
                       <div
                         key={ai.id}
-                        className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 text-xs"
+                        className="min-w-0 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 text-xs"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[var(--accent-deep)]">
+                          <span className="inline-flex items-center gap-1.5 break-all font-mono text-[11px] font-semibold text-[var(--accent-deep)]">
                             {ai.mode === "gemini" ? (
-                              <Sparkle size={12} weight="bold" />
+                              <Sparkle size={12} weight="bold" className="shrink-0" />
                             ) : (
-                              <Robot size={12} weight="bold" />
+                              <Robot size={12} weight="bold" className="shrink-0" />
                             )}
                             {ai.resolvedModel}
                             {ai.wasFailover ? " (failover)" : ""}
@@ -580,10 +580,10 @@ export function IpForensicDrawer({
                             {ai.latencyMs}ms · {formatDateTime(ai.timestamp)}
                           </span>
                         </div>
-                        <p className="mt-2 font-medium text-[var(--ink-primary)]">
+                        <p className="mt-2 break-words font-medium text-[var(--ink-primary)]">
                           Q: {ai.query}
                         </p>
-                        <p className="mt-1 line-clamp-3 text-[var(--ink-secondary)]">
+                        <p className="mt-1 line-clamp-3 break-words text-[var(--ink-secondary)]">
                           A: {ai.answerPreview}
                         </p>
                       </div>

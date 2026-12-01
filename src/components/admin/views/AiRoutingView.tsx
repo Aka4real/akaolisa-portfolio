@@ -150,18 +150,18 @@ export function AiRoutingView({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-5 sm:space-y-6">
       {/* Hero Active Model Status Banner */}
-      <section className="surface-elevated rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[var(--accent-deep)]">
+      <section className="surface-elevated min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+          <div className="min-w-0 space-y-1.5">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[var(--accent-deep)]">
                 <Sparkle size={12} weight="bold" />
                 Actively Routed AI Model
               </span>
               {aiRouting.isCurrentlyFailedOver && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[var(--status-warning)]">
+                <span className="inline-flex items-center gap-1 rounded-full border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] px-2.5 py-0.5 font-mono text-[10px] sm:text-[10.5px] font-semibold text-[var(--status-warning)]">
                   <WarningCircle size={12} weight="bold" />
                   Failover Active
                 </span>
@@ -173,24 +173,24 @@ export function AiRoutingView({
               )}
             </div>
 
-            <h2 className="font-display text-2xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)]">
+            <h2 className="break-words font-display text-xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-2xl">
               {aiRouting.activeRoutedModelLabel}
             </h2>
-            <p className="font-mono text-xs text-[var(--ink-muted)]">
+            <p className="break-words font-mono text-[11px] leading-relaxed text-[var(--ink-muted)] sm:text-xs">
               Model ID:{" "}
-              <strong className="text-[var(--ink-primary)]">
+              <strong className="inline-block break-words text-[var(--ink-primary)]">
                 {aiRouting.activeRoutedModel}
               </strong>{" "}
               · Configured Primary:{" "}
-              <strong className="text-[var(--ink-primary)]">
+              <strong className="inline-block break-words text-[var(--ink-primary)]">
                 {aiRouting.effectivePrimaryModel}
               </strong>{" "}
               · Thinking: {aiRouting.effectiveThinkingLevel} · Max Output:{" "}
               {formatNumber(aiRouting.effectiveMaxOutputTokens)} tokens
             </p>
-            <p className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-[var(--ink-muted)]">
-              <span className="inline-flex items-center gap-1">
-                <Key size={12} />
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-[var(--ink-muted)]">
+              <span className="inline-flex items-center gap-1 break-all">
+                <Key size={12} className="shrink-0" />
                 GEMINI_API_KEY:{" "}
                 <strong className="text-[var(--ink-primary)]">
                   {aiRouting.geminiConfigured
@@ -206,12 +206,12 @@ export function AiRoutingView({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center lg:shrink-0">
             <button
               type="button"
               disabled={probingGemini}
               onClick={onRunGeminiProbe}
-              className="btn-press inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-3.5 py-2 text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] disabled:opacity-50"
+              className="btn-press inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-3.5 py-2.5 text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] disabled:opacity-50 sm:w-auto sm:py-2"
             >
               <ArrowsClockwise
                 size={14}
@@ -224,7 +224,7 @@ export function AiRoutingView({
             </button>
             <a
               href="/api/admin/export?type=ai_csv"
-              className="btn-press inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 font-mono text-[11px] font-medium text-[var(--ink-primary)]"
+              className="btn-press inline-flex w-full items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2.5 font-mono text-[11px] font-medium text-[var(--ink-primary)] sm:w-auto sm:py-2"
             >
               <DownloadSimple size={13} weight="bold" />
               Export CSV
@@ -247,7 +247,7 @@ export function AiRoutingView({
       </section>
 
       {/* AI KPI Strip */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
         <KpiInstrumentCard
           label="Total AI Queries"
           value={kpis.aiTotalQueries}
@@ -277,13 +277,13 @@ export function AiRoutingView({
 
       {/* Live Gemini Probe Results (if probed) */}
       {health.geminiProbes && health.geminiProbes.length > 0 && (
-        <section className="surface-elevated rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5">
-          <div className="mb-3 flex items-center justify-between">
-            <div>
+        <section className="surface-elevated min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <div className="min-w-0">
               <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
                 Live Google Gemini API Reachability Probe
               </h3>
-              <p className="font-mono text-[11px] text-[var(--ink-muted)]">
+              <p className="break-words font-mono text-[11px] text-[var(--ink-muted)]">
                 Last probed{" "}
                 {health.geminiProbeAt
                   ? formatDateTime(health.geminiProbeAt)
@@ -297,14 +297,14 @@ export function AiRoutingView({
             {health.geminiProbes.map((probe) => (
               <div
                 key={probe.model}
-                className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 p-3.5"
+                className="min-w-0 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 p-3.5"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-semibold text-[var(--ink-primary)]">
+                  <span className="min-w-0 truncate font-mono text-xs font-semibold text-[var(--ink-primary)]">
                     {probe.model}
                   </span>
                   <span
-                    className={`rounded-full border px-2 py-0.5 font-mono text-[9.5px] font-semibold uppercase ${
+                    className={`shrink-0 rounded-full border px-2 py-0.5 font-mono text-[9.5px] font-semibold uppercase ${
                       probe.status === "reachable"
                         ? "border-[var(--status-positive-border)] bg-[var(--status-positive-bg)] text-[var(--status-positive)]"
                         : probe.status === "degraded" ||
@@ -321,7 +321,7 @@ export function AiRoutingView({
                   {probe.httpStatus ? ` · HTTP ${probe.httpStatus}` : ""}
                 </p>
                 {probe.displayName && (
-                  <p className="mt-1 text-[11px] text-[var(--ink-secondary)]">
+                  <p className="mt-1 break-words text-[11px] text-[var(--ink-secondary)]">
                     {probe.displayName}
                     {probe.inputTokenLimit
                       ? ` (${formatNumber(probe.inputTokenLimit)} in / ${formatNumber(probe.outputTokenLimit ?? 0)} out)`
@@ -329,7 +329,7 @@ export function AiRoutingView({
                   </p>
                 )}
                 {probe.error && (
-                  <p className="mt-1.5 font-mono text-[10.5px] text-[var(--status-danger)]">
+                  <p className="mt-1.5 break-words font-mono text-[10.5px] text-[var(--status-danger)]">
                     {probe.error}
                   </p>
                 )}
@@ -341,15 +341,95 @@ export function AiRoutingView({
 
       {/* Per-Model Telemetry Matrix + Runtime Override Controls */}
       <div className="grid gap-5 xl:grid-cols-12">
-        <section className="surface-elevated rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5 xl:col-span-7">
+        <section className="surface-elevated min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5 xl:col-span-7">
           <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
             Per-Model Routing &amp; Token Telemetry Matrix
           </h3>
-          <p className="mt-0.5 mb-3 font-mono text-[11px] text-[var(--ink-muted)]">
+          <p className="mt-0.5 mb-3.5 font-mono text-[11px] text-[var(--ink-muted)]">
             Exact success rates, latencies, and token breakdown for each candidate model
           </p>
 
-          <div className="overflow-x-auto">
+          {/* Mobile Card Matrix (< md) */}
+          <div className="space-y-2.5 md:hidden">
+            {aiRouting.models.map((m) => (
+              <div
+                key={m.model}
+                className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 text-xs"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="font-semibold text-[var(--ink-primary)]">
+                      {m.displayLabel}
+                    </p>
+                    <p className="break-all font-mono text-[10px] text-[var(--ink-muted)]">
+                      {m.model}
+                    </p>
+                  </div>
+                  <span className="shrink-0 rounded-[var(--radius-xs)] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[10.5px] font-semibold tabular-nums text-[var(--accent-deep)]">
+                    {formatNumber(m.requestsServed)} ({m.trafficSharePct}%)
+                  </span>
+                </div>
+
+                <div className="mt-2.5 grid grid-cols-3 gap-2 rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 p-2 font-mono text-[10.5px] tabular-nums">
+                  <div>
+                    <span className="block text-[9.5px] uppercase text-[var(--ink-muted)]">
+                      Success
+                    </span>
+                    <span
+                      className={
+                        m.successRate >= 90
+                          ? "font-semibold text-[var(--status-positive)]"
+                          : m.successRate >= 60
+                            ? "font-semibold text-[var(--status-warning)]"
+                            : "font-semibold text-[var(--status-danger)]"
+                      }
+                    >
+                      {m.successRate}%
+                    </span>
+                    <span className="block text-[9.5px] text-[var(--ink-muted)]">
+                      {m.failures} err
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block text-[9.5px] uppercase text-[var(--ink-muted)]">
+                      Avg / P95
+                    </span>
+                    <span className="text-[var(--ink-primary)]">
+                      {m.avgLatencyMs > 0
+                        ? `${m.avgLatencyMs}/${m.p95LatencyMs}ms`
+                        : "—"}
+                    </span>
+                  </div>
+                  <div className="text-right">
+                    <span className="block text-[9.5px] uppercase text-[var(--ink-muted)]">
+                      Last Used
+                    </span>
+                    <span className="text-[var(--ink-secondary)]">
+                      {formatRelativeTime(m.lastServedAt)}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="mt-2 flex items-center justify-between gap-2 font-mono text-[10px] tabular-nums text-[var(--ink-muted)]">
+                  <span>Tokens (In/Out/Thk)</span>
+                  <span className="text-[var(--ink-secondary)]">
+                    {m.totalTokens > 0
+                      ? `${formatNumber(m.promptTokens)} / ${formatNumber(m.outputTokens)} / ${formatNumber(m.thoughtTokens)}`
+                      : "—"}
+                  </span>
+                </div>
+
+                {m.lastErrorMessage && (
+                  <p className="mt-2 break-words rounded-[var(--radius-xs)] border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)]/60 px-2 py-1 font-mono text-[10px] leading-snug text-[var(--status-danger)]">
+                    Last err: {m.lastErrorMessage}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* Tablet / Desktop Matrix Table (>= md) */}
+          <div className="hidden overflow-x-auto md:block">
             <table className="w-full min-w-[600px] text-left text-xs">
               <thead>
                 <tr className="border-b border-[var(--border-hairline)] font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
@@ -420,15 +500,15 @@ export function AiRoutingView({
         </section>
 
         {/* Runtime Routing Override Controls */}
-        <section className="surface-elevated rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5 xl:col-span-5">
-          <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
-            <div className="flex items-center gap-2">
+        <section className="surface-elevated min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5 xl:col-span-5">
+          <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
+            <div className="flex min-w-0 items-center gap-2">
               <SlidersHorizontal
                 size={15}
                 weight="bold"
-                className="text-[var(--accent)]"
+                className="shrink-0 text-[var(--accent)]"
               />
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
                   Live Runtime Routing Override
                 </h3>
@@ -442,7 +522,7 @@ export function AiRoutingView({
                 type="button"
                 disabled={savingOverride}
                 onClick={resetOverride}
-                className="btn-press rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-[10.5px] text-[var(--ink-primary)] hover:border-[var(--status-danger-border)] hover:text-[var(--status-danger)]"
+                className="btn-press shrink-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-[10.5px] text-[var(--ink-primary)] hover:border-[var(--status-danger-border)] hover:text-[var(--status-danger)]"
               >
                 Reset to Env
               </button>
@@ -450,7 +530,7 @@ export function AiRoutingView({
           </div>
 
           <div className="mt-4 space-y-3.5 text-xs">
-            <div>
+            <div className="min-w-0">
               <label className="mb-1 block font-mono text-[10.5px] uppercase text-[var(--ink-muted)]">
                 Primary Gemini Model ID
               </label>
@@ -459,7 +539,7 @@ export function AiRoutingView({
                 value={primaryInput}
                 onChange={(e) => setPrimaryInput(e.target.value)}
                 list="gemini-model-presets"
-                className="w-full rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs text-[var(--ink-primary)]"
+                className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 font-mono text-xs text-[var(--ink-primary)] sm:py-1.5"
               />
               <datalist id="gemini-model-presets">
                 {PRESET_MODELS.map((m) => (
@@ -468,7 +548,7 @@ export function AiRoutingView({
               </datalist>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label className="mb-1 block font-mono text-[10.5px] uppercase text-[var(--ink-muted)]">
                 Fallback Models (comma-separated, leave blank for primary-only)
               </label>
@@ -477,12 +557,12 @@ export function AiRoutingView({
                 value={fallbacksInput}
                 onChange={(e) => setFallbacksInput(e.target.value)}
                 placeholder="e.g. gemini-3-flash-preview, gemini-3.5-flash-lite"
-                className="w-full rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs text-[var(--ink-primary)]"
+                className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 font-mono text-xs text-[var(--ink-primary)] sm:py-1.5"
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="min-w-0">
                 <label className="mb-1 block font-mono text-[10.5px] uppercase text-[var(--ink-muted)]">
                   Thinking Level
                 </label>
@@ -491,14 +571,14 @@ export function AiRoutingView({
                   onChange={(e) =>
                     setThinkingInput(e.target.value as GeminiThinkingLevel)
                   }
-                  className="w-full rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-xs text-[var(--ink-primary)]"
+                  className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 font-mono text-xs text-[var(--ink-primary)] sm:py-1.5"
                 >
                   <option value="LOW">LOW (Fastest)</option>
                   <option value="MEDIUM">MEDIUM</option>
                   <option value="HIGH">HIGH (Deepest)</option>
                 </select>
               </div>
-              <div>
+              <div className="min-w-0">
                 <label className="mb-1 block font-mono text-[10.5px] uppercase text-[var(--ink-muted)]">
                   Max Output Tokens
                 </label>
@@ -509,17 +589,17 @@ export function AiRoutingView({
                   step={256}
                   value={maxTokensInput}
                   onChange={(e) => setMaxTokensInput(Number(e.target.value))}
-                  className="w-full rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-xs tabular-nums text-[var(--ink-primary)]"
+                  className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 font-mono text-xs tabular-nums text-[var(--ink-primary)] sm:py-1.5"
                 />
               </div>
             </div>
 
-            <label className="flex cursor-pointer items-center justify-between rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/70 px-3 py-2.5">
-              <div>
+            <label className="flex cursor-pointer items-center justify-between gap-3 rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/70 px-3 py-2.5">
+              <div className="min-w-0">
                 <span className="block font-medium text-[var(--ink-primary)]">
                   Force Grounded Dossier Index
                 </span>
-                <span className="font-mono text-[10px] text-[var(--ink-muted)]">
+                <span className="block font-mono text-[10px] leading-snug text-[var(--ink-muted)]">
                   Bypass Gemini API completely (zero upstream cost/quota)
                 </span>
               </div>
@@ -527,7 +607,7 @@ export function AiRoutingView({
                 type="checkbox"
                 checked={forceGroundedInput}
                 onChange={(e) => setForceGroundedInput(e.target.checked)}
-                className="h-4 w-4 accent-[var(--accent)]"
+                className="h-4 w-4 shrink-0 accent-[var(--accent)]"
               />
             </label>
 
@@ -535,7 +615,7 @@ export function AiRoutingView({
               type="button"
               disabled={savingOverride}
               onClick={applyOverride}
-              className="btn-press w-full rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-4 py-2 text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] disabled:opacity-50"
+              className="btn-press w-full rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-4 py-2.5 text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] disabled:opacity-50 sm:py-2"
             >
               {savingOverride
                 ? "Applying Routing Policy..."
@@ -546,17 +626,17 @@ export function AiRoutingView({
       </div>
 
       {/* AI Conversation & Failover Trace Explorer */}
-      <section className="surface-elevated rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5">
-        <div className="mb-3 flex items-center justify-between">
-          <div>
+      <section className="surface-elevated min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="min-w-0">
             <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
               AI Assistant Query &amp; Failover Trace Log
             </h3>
             <p className="font-mono text-[11px] text-[var(--ink-muted)]">
-              Click any entry to inspect step-by-step model attempt trace and response preview
+              Tap any entry to inspect step-by-step model attempt trace and response preview
             </p>
           </div>
-          <span className="font-mono text-[11px] tabular-nums text-[var(--ink-muted)]">
+          <span className="shrink-0 font-mono text-[11px] tabular-nums text-[var(--ink-muted)]">
             {aiRouting.recentLogs.length} queries
           </span>
         </div>
@@ -572,19 +652,19 @@ export function AiRoutingView({
               return (
                 <div
                   key={log.id}
-                  className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+                  className="min-w-0 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
                 >
                   <button
                     type="button"
                     onClick={() =>
                       setExpandedLogId(expanded ? null : log.id)
                     }
-                    className="flex w-full flex-wrap items-center justify-between gap-2 px-4 py-3 text-left text-xs hover:bg-[var(--bg-subtle)]/50"
+                    className="flex w-full flex-col gap-2 px-3.5 py-3 text-left text-xs hover:bg-[var(--bg-subtle)]/50 sm:flex-row sm:items-center sm:justify-between sm:px-4"
                   >
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                         <span
-                          className={`rounded border px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                          className={`max-w-full truncate rounded border px-2 py-0.5 font-mono text-[10px] font-semibold ${
                             log.mode === "gemini"
                               ? log.wasFailover
                                 ? "border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] text-[var(--status-warning)]"
@@ -595,20 +675,20 @@ export function AiRoutingView({
                           {log.resolvedModel}
                           {log.wasFailover ? " (FAILOVER)" : ""}
                         </span>
-                        <span className="truncate font-medium text-[var(--ink-primary)]">
+                        <span className="line-clamp-2 break-words font-medium text-[var(--ink-primary)] sm:line-clamp-1 sm:truncate">
                           {log.query}
                         </span>
                       </div>
-                      <p className="mt-1 font-mono text-[10.5px] text-[var(--ink-muted)]">
+                      <p className="mt-1 break-words font-mono text-[10.5px] text-[var(--ink-muted)]">
                         {log.ip} ({countryFlag(log.geo.country)} {log.geo.city}) ·{" "}
                         {formatDateTime(log.timestamp)}
                       </p>
                     </div>
 
-                    <div className="shrink-0 text-right font-mono text-[11px] tabular-nums text-[var(--ink-secondary)]">
+                    <div className="flex shrink-0 items-center justify-between border-t border-[var(--border-hairline)] pt-1.5 font-mono text-[11px] tabular-nums text-[var(--ink-secondary)] sm:block sm:border-t-0 sm:pt-0 sm:text-right">
                       <span>{log.latencyMs}ms</span>
                       {log.usage?.totalTokenCount ? (
-                        <span className="ml-2 text-[var(--ink-muted)]">
+                        <span className="text-[var(--ink-muted)] sm:ml-2">
                           {formatNumber(log.usage.totalTokenCount)} tok
                         </span>
                       ) : null}
@@ -616,7 +696,7 @@ export function AiRoutingView({
                   </button>
 
                   {expanded && (
-                    <div className="space-y-3 border-t border-[var(--border-hairline)] bg-[var(--bg-subtle)]/40 px-4 py-3 text-xs">
+                    <div className="space-y-3 border-t border-[var(--border-hairline)] bg-[var(--bg-subtle)]/40 px-3.5 py-3 text-xs sm:px-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <button
                           type="button"
@@ -637,14 +717,14 @@ export function AiRoutingView({
                           <p className="mb-1.5 font-mono text-[10px] uppercase text-[var(--ink-muted)]">
                             Upstream Model Attempt Chain
                           </p>
-                          <div className="flex flex-wrap items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                             {log.attempts.map((att, idx) => (
                               <div
                                 key={`${att.model}-${idx}`}
-                                className="flex items-center gap-2"
+                                className="flex max-w-full items-center gap-1.5 sm:gap-2"
                               >
                                 <span
-                                  className={`rounded border px-2 py-1 font-mono text-[10.5px] ${
+                                  className={`break-all rounded border px-2 py-1 font-mono text-[10.5px] ${
                                     att.status === "success"
                                       ? "border-[var(--status-positive-border)] bg-[var(--status-positive-bg)] text-[var(--status-positive)]"
                                       : "border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] text-[var(--status-danger)]"
@@ -656,7 +736,7 @@ export function AiRoutingView({
                                     : `✗ ${att.httpStatus ?? att.status} (${att.latencyMs}ms)`}
                                 </span>
                                 {idx < log.attempts.length - 1 && (
-                                  <span className="font-mono text-[var(--ink-muted)]">
+                                  <span className="shrink-0 font-mono text-[var(--ink-muted)]">
                                     →
                                   </span>
                                 )}
@@ -667,7 +747,7 @@ export function AiRoutingView({
                       )}
 
                       {log.errorSummary && (
-                        <p className="font-mono text-[11px] text-[var(--status-warning)]">
+                        <p className="break-words font-mono text-[11px] text-[var(--status-warning)]">
                           Note: {log.errorSummary}
                         </p>
                       )}
@@ -676,7 +756,7 @@ export function AiRoutingView({
                         <p className="font-mono text-[10px] uppercase text-[var(--ink-muted)]">
                           Answer Preview
                         </p>
-                        <p className="mt-1 whitespace-pre-wrap text-[12px] leading-relaxed text-[var(--ink-secondary)]">
+                        <p className="mt-1 break-words whitespace-pre-wrap text-[12px] leading-relaxed text-[var(--ink-secondary)]">
                           {log.answerPreview}
                         </p>
                       </div>

@@ -657,10 +657,10 @@ export function ContactForm() {
       </aside>
 
       {/* Right Column: Structured Project Brief & Live Scheduling Workbench */}
-      <div className="surface-elevated min-w-0 rounded-[var(--radius-lg)] p-6 sm:p-8 lg:col-span-7">
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-hairline)] pb-5">
-          <div>
-            <h2 className="text-xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">
+      <div className="surface-elevated min-w-0 rounded-[var(--radius-lg)] p-4 sm:p-8 lg:col-span-7">
+        <div className="flex flex-col gap-4 border-b border-[var(--border-hairline)] pb-5 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
+          <div className="min-w-0">
+            <h2 className="text-lg font-semibold tracking-[-0.02em] text-[var(--ink-primary)] sm:text-xl">
               {workbenchMode === "book"
                 ? "Book a Call or Technical Interview"
                 : "Outline your scope, timeline, or role"}
@@ -675,35 +675,37 @@ export function ContactForm() {
           <div
             role="tablist"
             aria-label="Contact workbench mode"
-            className="inline-flex rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-1"
+            className="grid w-full grid-cols-2 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-1 sm:inline-flex sm:w-auto"
           >
             <button
               type="button"
               role="tab"
               aria-selected={workbenchMode === "brief"}
               onClick={() => setWorkbenchMode("brief")}
-              className={`btn-press inline-flex items-center gap-1.5 rounded-[7px] px-3 py-1.5 font-mono text-[11px] font-medium transition-colors ${
+              className={`btn-press inline-flex items-center justify-center gap-1.5 rounded-[7px] px-2.5 py-2 font-mono text-[11px] font-medium transition-colors sm:px-3 sm:py-1.5 ${
                 workbenchMode === "brief"
                   ? "bg-[var(--bg-inverse)] text-[var(--ink-inverse)]"
                   : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               }`}
             >
-              <PaperPlaneTilt size={12} weight="bold" aria-hidden="true" />
-              <span>Send Project Brief</span>
+              <PaperPlaneTilt size={12} weight="bold" aria-hidden="true" className="shrink-0" />
+              <span className="truncate sm:hidden">Project Brief</span>
+              <span className="hidden sm:inline">Send Project Brief</span>
             </button>
             <button
               type="button"
               role="tab"
               aria-selected={workbenchMode === "book"}
               onClick={() => setWorkbenchMode("book")}
-              className={`btn-press inline-flex items-center gap-1.5 rounded-[7px] px-3 py-1.5 font-mono text-[11px] font-medium transition-colors ${
+              className={`btn-press inline-flex items-center justify-center gap-1.5 rounded-[7px] px-2.5 py-2 font-mono text-[11px] font-medium transition-colors sm:px-3 sm:py-1.5 ${
                 workbenchMode === "book"
                   ? "bg-[var(--bg-inverse)] text-[var(--ink-inverse)]"
                   : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               }`}
             >
-              <CalendarCheck size={12} weight="bold" aria-hidden="true" />
-              <span>Book a Call / Interview</span>
+              <CalendarCheck size={12} weight="bold" aria-hidden="true" className="shrink-0" />
+              <span className="truncate sm:hidden">Book a Call</span>
+              <span className="hidden sm:inline">Book a Call / Interview</span>
             </button>
           </div>
         </div>
@@ -1061,7 +1063,7 @@ export function ContactForm() {
           </AnimatePresence>
 
           {/* Form Footer & Tactile Submit Button */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-5">
+          <div className="flex flex-col gap-3 border-t border-[var(--border-hairline)] pt-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
             <p className="font-mono text-[11px] text-[var(--ink-muted)]">
               Wired for Resend SMTP · Zero data stored externally
             </p>
@@ -1069,7 +1071,7 @@ export function ContactForm() {
             <button
               type="submit"
               disabled={submitting}
-              className="btn-press inline-flex min-w-[184px] items-center justify-center rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-5 py-2.5 text-sm font-medium text-[var(--ink-inverse)] hover:bg-[var(--bg-inverse-hover)] disabled:cursor-not-allowed disabled:opacity-65"
+              className="btn-press inline-flex w-full items-center justify-center rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-5 py-2.5 text-sm font-medium text-[var(--ink-inverse)] hover:bg-[var(--bg-inverse-hover)] disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto sm:min-w-[184px]"
             >
               <BlurCrossfade
                 contentKey={submitVisualState}

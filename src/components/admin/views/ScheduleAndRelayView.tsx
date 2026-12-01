@@ -415,23 +415,23 @@ export function ScheduleAndRelayView({
   }
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5">
       {/* Top KPI Strip */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
         <button
           type="button"
           onClick={() => setSubTab("relay")}
-          className="surface-elevated btn-press rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 text-left hover:border-[var(--accent-border)]"
+          className="surface-elevated btn-press min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-3.5 text-left hover:border-[var(--accent-border)] sm:p-4"
         >
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="truncate font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)] sm:text-[10.5px]">
               Private AI Relays
             </span>
-            <LockKey size={15} weight="bold" className="text-[var(--accent)]" />
+            <LockKey size={15} weight="bold" className="shrink-0 text-[var(--accent)]" />
           </div>
-          <p className="mt-1.5 font-display text-2xl font-semibold tabular-nums text-[var(--ink-primary)]">
-            {data.counts.unreadRelays}{" "}
-            <span className="font-mono text-xs font-normal text-[var(--ink-muted)]">
+          <p className="mt-1.5 font-display text-xl font-semibold tabular-nums text-[var(--ink-primary)] sm:text-2xl">
+            {data.counts.unreadRelays}
+            <span className="mt-0.5 block font-mono text-[10.5px] font-normal text-[var(--ink-muted)] sm:ml-1.5 sm:mt-0 sm:inline sm:text-xs">
               unread / {data.relayMessages.length} total
             </span>
           </p>
@@ -443,26 +443,26 @@ export function ScheduleAndRelayView({
             setSubTab("bookings");
             setBookingFilter("pending");
           }}
-          className="surface-elevated btn-press rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 text-left hover:border-[var(--status-warning-border)]"
+          className="surface-elevated btn-press min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-3.5 text-left hover:border-[var(--status-warning-border)] sm:p-4"
         >
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
-              Pending Interview Holds
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="truncate font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)] sm:text-[10.5px]">
+              Pending Holds
             </span>
             <Clock
               size={15}
               weight="bold"
-              className={
+              className={`shrink-0 ${
                 data.counts.pendingBookings > 0
                   ? "text-[var(--status-warning)]"
                   : "text-[var(--ink-muted)]"
-              }
+              }`}
             />
           </div>
-          <p className="mt-1.5 font-display text-2xl font-semibold tabular-nums text-[var(--ink-primary)]">
-            {data.counts.pendingBookings}{" "}
-            <span className="font-mono text-xs font-normal text-[var(--ink-muted)]">
-              awaiting confirmation
+          <p className="mt-1.5 font-display text-xl font-semibold tabular-nums text-[var(--ink-primary)] sm:text-2xl">
+            {data.counts.pendingBookings}
+            <span className="mt-0.5 block font-mono text-[10.5px] font-normal text-[var(--ink-muted)] sm:ml-1.5 sm:mt-0 sm:inline sm:text-xs">
+              awaiting approval
             </span>
           </p>
         </button>
@@ -473,22 +473,22 @@ export function ScheduleAndRelayView({
             setSubTab("bookings");
             setBookingFilter("confirmed");
           }}
-          className="surface-elevated btn-press rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 text-left hover:border-[var(--status-positive-border)]"
+          className="surface-elevated btn-press min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-3.5 text-left hover:border-[var(--status-positive-border)] sm:p-4"
         >
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
-              Confirmed Upcoming
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="truncate font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)] sm:text-[10.5px]">
+              Confirmed
             </span>
             <CalendarCheck
               size={15}
               weight="bold"
-              className="text-[var(--status-positive)]"
+              className="shrink-0 text-[var(--status-positive)]"
             />
           </div>
-          <p className="mt-1.5 font-display text-2xl font-semibold tabular-nums text-[var(--ink-primary)]">
-            {data.counts.confirmedUpcoming}{" "}
-            <span className="font-mono text-xs font-normal text-[var(--ink-muted)]">
-              locked in schedule
+          <p className="mt-1.5 font-display text-xl font-semibold tabular-nums text-[var(--ink-primary)] sm:text-2xl">
+            {data.counts.confirmedUpcoming}
+            <span className="mt-0.5 block font-mono text-[10.5px] font-normal text-[var(--ink-muted)] sm:ml-1.5 sm:mt-0 sm:inline sm:text-xs">
+              locked upcoming
             </span>
           </p>
         </button>
@@ -496,39 +496,39 @@ export function ScheduleAndRelayView({
         <button
           type="button"
           onClick={() => setSubTab("calendly")}
-          className="surface-elevated btn-press rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 text-left hover:border-[var(--accent-border)]"
+          className="surface-elevated btn-press min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-3.5 text-left hover:border-[var(--accent-border)] sm:p-4"
         >
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="truncate font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)] sm:text-[10.5px]">
               Schedule &amp; Calendly
             </span>
             <LinkSimple
               size={15}
               weight="bold"
-              className="text-[var(--accent)]"
+              className="shrink-0 text-[var(--accent)]"
             />
           </div>
-          <p className="mt-1.5 font-mono text-xs font-semibold text-[var(--ink-primary)]">
+          <p className="mt-1.5 font-mono text-[11px] font-semibold text-[var(--ink-primary)] sm:text-xs">
             {data.schedule.acceptingBookings
-              ? "OPEN · Accepting Holds"
-              : "PAUSED · Relay Only"}
+              ? "OPEN · Accepting"
+              : "PAUSED · Relay"}
           </p>
-          <p className="mt-0.5 truncate font-mono text-[10.5px] text-[var(--ink-muted)]">
+          <p className="mt-0.5 truncate font-mono text-[10px] text-[var(--ink-muted)] sm:text-[10.5px]">
             {data.calendly.effectiveUrl
-              ? `Calendly active (${data.calendly.urlSource})`
-              : "Built-in Schedule Book active"}
+              ? `Calendly (${data.calendly.urlSource})`
+              : "Built-in Schedule Book"}
           </p>
         </button>
       </div>
 
       {/* Graceful mailto banner when Resend isn't configured */}
       {mailtoBanner && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-sm)] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3 text-xs text-[var(--accent-deep)]">
-          <div className="flex items-center gap-2">
-            <EnvelopeSimple size={15} weight="bold" />
-            <span>{mailtoBanner.label}</span>
+        <div className="flex flex-col gap-3 rounded-[var(--radius-sm)] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3 text-xs text-[var(--accent-deep)] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="flex min-w-0 items-start gap-2 sm:items-center">
+            <EnvelopeSimple size={15} weight="bold" className="mt-0.5 shrink-0 sm:mt-0" />
+            <span className="break-words">{mailtoBanner.label}</span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <a
               href={mailtoBanner.mailtoUrl}
               className="btn-press inline-flex items-center gap-1 rounded-[var(--radius-xs)] bg-[var(--bg-inverse)] px-3 py-1.5 font-mono text-[11px] font-medium text-[var(--ink-inverse)]"
@@ -548,30 +548,34 @@ export function ScheduleAndRelayView({
       )}
 
       {/* Sub-navigation bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] pb-3">
-        <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-col gap-2.5 border-b border-[var(--border-hairline)] pb-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap">
           {(
             [
               {
                 id: "relay",
                 label: "Private AI Relay Channel",
+                shortLabel: "Private Relay",
                 icon: LockKey,
                 badge: data.counts.unreadRelays || undefined,
               },
               {
                 id: "bookings",
                 label: "Interview Bookings Ledger",
+                shortLabel: "Bookings",
                 icon: CalendarCheck,
                 badge: data.counts.pendingBookings || undefined,
               },
               {
                 id: "schedule",
                 label: "Schedule Book & Hours",
+                shortLabel: "Schedule Book",
                 icon: SlidersHorizontal,
               },
               {
                 id: "calendly",
                 label: "Calendly & Sync Settings",
+                shortLabel: "Calendly Sync",
                 icon: LinkSimple,
               },
             ] as const
@@ -583,17 +587,18 @@ export function ScheduleAndRelayView({
                 key={tab.id}
                 type="button"
                 onClick={() => setSubTab(tab.id)}
-                className={`btn-press inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] px-3 py-2 font-mono text-[11.5px] font-medium transition-colors ${
+                className={`btn-press inline-flex min-w-0 items-center justify-center gap-1.5 rounded-[var(--radius-sm)] px-2.5 py-2 font-mono text-[11px] font-medium transition-colors sm:justify-start sm:px-3 sm:text-[11.5px] ${
                   active
                     ? "bg-[var(--bg-inverse)] text-[var(--ink-inverse)]"
                     : "border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
                 }`}
               >
-                <Icon size={14} weight={active ? "fill" : "bold"} />
-                <span>{tab.label}</span>
+                <Icon size={14} weight={active ? "fill" : "bold"} className="shrink-0" />
+                <span className="truncate sm:hidden">{tab.shortLabel}</span>
+                <span className="hidden sm:inline">{tab.label}</span>
                 {"badge" in tab && tab.badge !== undefined && (
                   <span
-                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums ${
+                    className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums ${
                       active
                         ? "bg-white/20 text-white"
                         : "bg-[var(--accent-soft)] text-[var(--accent-deep)]"
@@ -616,9 +621,9 @@ export function ScheduleAndRelayView({
       {/* SUB-TAB 1: PRIVATE AI RELAY CHANNEL                                */}
       {/* ================================================================== */}
       {subTab === "relay" && (
-        <section className="surface-elevated rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5">
+        <section className="surface-elevated min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
-            <div>
+            <div className="min-w-0">
               <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
                 Private AI-to-Admin Relay Channel ({data.relayMessages.length})
               </h2>
@@ -642,7 +647,7 @@ export function ScheduleAndRelayView({
                   key={f.id}
                   type="button"
                   onClick={() => setRelayFilter(f.id)}
-                  className={`rounded-[var(--radius-xs)] px-2.5 py-1 font-mono text-[11px] ${
+                  className={`rounded-[var(--radius-xs)] px-2.5 py-1.5 font-mono text-[11px] sm:py-1 ${
                     relayFilter === f.id
                       ? "bg-[var(--bg-inverse)] text-[var(--ink-inverse)]"
                       : "border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)]"
@@ -676,21 +681,21 @@ export function ScheduleAndRelayView({
                 return (
                   <div
                     key={relay.id}
-                    className={`rounded-[var(--radius-sm)] border p-4 text-xs ${
+                    className={`min-w-0 rounded-[var(--radius-sm)] border p-3.5 text-xs sm:p-4 ${
                       relay.status === "unread"
                         ? "border-[var(--accent-border)] bg-[var(--bg-surface)]"
                         : "border-[var(--border-hairline)] bg-[var(--bg-subtle)]/35"
                     }`}
                   >
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div className="space-y-1">
-                        <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                           <span className="text-sm font-semibold text-[var(--ink-primary)]">
                             {relay.name}
                           </span>
                           <a
                             href={`mailto:${relay.email}`}
-                            className="font-mono text-[11px] text-[var(--accent-deep)] hover:underline"
+                            className="break-all font-mono text-[11px] text-[var(--accent-deep)] hover:underline"
                           >
                             {relay.email}
                           </a>
@@ -712,13 +717,13 @@ export function ScheduleAndRelayView({
                           </span>
                         </div>
 
-                        <p className="font-mono text-[10.5px] text-[var(--ink-muted)]">
+                        <p className="break-words font-mono text-[10.5px] text-[var(--ink-muted)]">
                           {formatDateTime(relay.timestamp)} (
                           {formatRelativeTime(relay.timestamp)}) ·{" "}
                           <button
                             type="button"
                             onClick={() => onSelectIp(relay.ip)}
-                            className="text-[var(--accent-deep)] hover:underline"
+                            className="break-all text-[var(--accent-deep)] hover:underline"
                           >
                             {relay.ip}
                           </button>{" "}
@@ -742,7 +747,7 @@ export function ScheduleAndRelayView({
                                 `Marked ${relay.referenceCode} as read`
                               )
                             }
-                            className="btn-press inline-flex items-center gap-1 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-[10.5px] text-[var(--ink-primary)] hover:border-[var(--accent)]"
+                            className="btn-press inline-flex items-center gap-1 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-[10.5px] text-[var(--ink-primary)] hover:border-[var(--accent)] sm:py-1"
                           >
                             <CheckCircle size={12} weight="bold" />
                             Mark Read
@@ -761,7 +766,7 @@ export function ScheduleAndRelayView({
                                 `Marked ${relay.referenceCode} as unread`
                               )
                             }
-                            className="btn-press inline-flex items-center gap-1 rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-[10.5px] text-[var(--ink-secondary)]"
+                            className="btn-press inline-flex items-center gap-1 rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-[10.5px] text-[var(--ink-secondary)] sm:py-1"
                           >
                             Mark Unread
                           </button>
@@ -784,7 +789,7 @@ export function ScheduleAndRelayView({
                                 : `Archived ${relay.referenceCode}`
                             )
                           }
-                          className="btn-press inline-flex items-center gap-1 rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-[10.5px] text-[var(--ink-secondary)]"
+                          className="btn-press inline-flex items-center gap-1 rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-[10.5px] text-[var(--ink-secondary)] sm:py-1"
                         >
                           <Archive size={12} weight="bold" />
                           {relay.status === "archived" ? "Unarchive" : "Archive"}
@@ -799,28 +804,28 @@ export function ScheduleAndRelayView({
                               `Deleted ${relay.referenceCode}`
                             )
                           }
-                          className="btn-press inline-flex items-center justify-center rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1.5 text-[var(--ink-muted)] hover:border-[var(--status-danger-border)] hover:text-[var(--status-danger)]"
+                          className="btn-press inline-flex items-center justify-center rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2 text-[var(--ink-muted)] hover:border-[var(--status-danger-border)] hover:text-[var(--status-danger)] sm:p-1.5"
                         >
                           <Trash size={12} weight="bold" />
                         </button>
                       </div>
                     </div>
 
-                    <p className="mt-2.5 text-xs font-semibold text-[var(--ink-primary)]">
+                    <p className="mt-2.5 break-words text-xs font-semibold text-[var(--ink-primary)]">
                       {relay.subject}
                     </p>
-                    <p className="mt-1.5 whitespace-pre-wrap rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 p-3 text-[12.5px] leading-relaxed text-[var(--ink-primary)]">
+                    <p className="mt-1.5 break-words whitespace-pre-wrap rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 p-3 text-[12.5px] leading-relaxed text-[var(--ink-primary)]">
                       {relay.message}
                     </p>
 
                     {/* Linked Interview Booking Shortcut */}
                     {linkedBooking && (
-                      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-xs)] border border-[var(--accent-border)] bg-[var(--accent-soft)]/50 px-3 py-2">
+                      <div className="mt-2.5 flex flex-col gap-2 rounded-[var(--radius-xs)] border border-[var(--accent-border)] bg-[var(--accent-soft)]/50 px-3 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                         <div className="flex flex-wrap items-center gap-2">
                           <CalendarCheck
                             size={14}
                             weight="bold"
-                            className="text-[var(--accent-deep)]"
+                            className="shrink-0 text-[var(--accent-deep)]"
                           />
                           <span className="font-mono text-[11px] font-semibold text-[var(--ink-primary)]">
                             {formatUtcPlus1Full(
@@ -834,7 +839,7 @@ export function ScheduleAndRelayView({
                             {BOOKING_STATUS_BADGE[linkedBooking.status].label}
                           </span>
                         </div>
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex flex-wrap items-center gap-1.5">
                           {linkedBooking.status === "pending" && (
                             <>
                               <button
@@ -846,7 +851,7 @@ export function ScheduleAndRelayView({
                                     "confirmed"
                                   )
                                 }
-                                className="btn-press rounded-[var(--radius-xs)] bg-[var(--status-positive)] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-white"
+                                className="btn-press rounded-[var(--radius-xs)] bg-[var(--status-positive)] px-2.5 py-1.5 font-mono text-[10.5px] font-semibold text-white sm:py-1"
                               >
                                 Confirm Hold
                               </button>
@@ -859,7 +864,7 @@ export function ScheduleAndRelayView({
                                     "declined"
                                   )
                                 }
-                                className="btn-press rounded-[var(--radius-xs)] border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[var(--status-danger)]"
+                                className="btn-press rounded-[var(--radius-xs)] border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] px-2.5 py-1.5 font-mono text-[10.5px] font-semibold text-[var(--status-danger)] sm:py-1"
                               >
                                 Decline
                               </button>
@@ -899,7 +904,7 @@ export function ScheduleAndRelayView({
                         {snippetOpen && (
                           <div className="mt-2 space-y-1.5 rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3">
                             {relay.conversationSnippet.map((turn, idx) => (
-                              <div key={idx} className="text-[11.5px]">
+                              <div key={idx} className="break-words text-[11.5px]">
                                 <span className="font-mono text-[10px] font-semibold uppercase text-[var(--ink-muted)]">
                                   {turn.role === "user" ? relay.name : "AI"}:
                                 </span>{" "}
@@ -924,7 +929,7 @@ export function ScheduleAndRelayView({
                             key={rep.id}
                             className="rounded-[var(--radius-xs)] border border-[var(--status-positive-border)] bg-[var(--status-positive-bg)]/50 px-3 py-2 text-[11.5px]"
                           >
-                            <div className="flex items-center justify-between font-mono text-[10px] text-[var(--ink-muted)]">
+                            <div className="flex flex-wrap items-center justify-between gap-1 font-mono text-[10px] text-[var(--ink-muted)]">
                               <span>
                                 {rep.sentBy} ·{" "}
                                 {rep.delivery === "resend"
@@ -933,7 +938,7 @@ export function ScheduleAndRelayView({
                               </span>
                               <span>{formatDateTime(rep.timestamp)}</span>
                             </div>
-                            <p className="mt-1 whitespace-pre-wrap text-[var(--ink-primary)]">
+                            <p className="mt-1 break-words whitespace-pre-wrap text-[var(--ink-primary)]">
                               {rep.body}
                             </p>
                           </div>
@@ -943,7 +948,7 @@ export function ScheduleAndRelayView({
 
                     {/* Inline Private Note & Quick Reply Row */}
                     <div className="mt-3 grid gap-2.5 border-t border-[var(--border-hairline)] pt-3 lg:grid-cols-2">
-                      <div className="flex gap-1.5">
+                      <div className="flex flex-col gap-1.5 sm:flex-row">
                         <input
                           type="text"
                           value={noteValue}
@@ -954,7 +959,7 @@ export function ScheduleAndRelayView({
                             }))
                           }
                           placeholder="Private admin note (only visible to you)..."
-                          className="flex-1 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--ink-primary)]"
+                          className="w-full min-w-0 flex-1 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs text-[var(--ink-primary)] sm:py-1.5"
                         />
                         <button
                           type="button"
@@ -969,13 +974,13 @@ export function ScheduleAndRelayView({
                               `Saved note on ${relay.referenceCode}`
                             )
                           }
-                          className="btn-press rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-[10.5px] font-medium text-[var(--ink-primary)] hover:border-[var(--accent)]"
+                          className="btn-press w-full shrink-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 font-mono text-[10.5px] font-medium text-[var(--ink-primary)] hover:border-[var(--accent)] sm:w-auto sm:py-1.5"
                         >
                           Save Note
                         </button>
                       </div>
 
-                      <div className="flex gap-1.5">
+                      <div className="flex flex-col gap-1.5 sm:flex-row">
                         <input
                           type="text"
                           value={replyDrafts[relay.id] ?? ""}
@@ -986,7 +991,7 @@ export function ScheduleAndRelayView({
                             }))
                           }
                           placeholder={`Reply to ${relay.name} (${data.resendConfigured ? "sends via Resend" : "prepares mailto"})...`}
-                          className="flex-1 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--ink-primary)]"
+                          className="w-full min-w-0 flex-1 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs text-[var(--ink-primary)] sm:py-1.5"
                         />
                         <button
                           type="button"
@@ -995,7 +1000,7 @@ export function ScheduleAndRelayView({
                             (replyDrafts[relay.id] ?? "").trim().length < 2
                           }
                           onClick={() => handleRelayReply(relay)}
-                          className="btn-press inline-flex items-center gap-1 rounded-[var(--radius-xs)] bg-[var(--bg-inverse)] px-3 py-1.5 font-mono text-[10.5px] font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] disabled:opacity-45"
+                          className="btn-press inline-flex w-full shrink-0 items-center justify-center gap-1 rounded-[var(--radius-xs)] bg-[var(--bg-inverse)] px-3 py-2 font-mono text-[10.5px] font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] disabled:opacity-45 sm:w-auto sm:py-1.5"
                         >
                           <PaperPlaneTilt size={12} weight="bold" />
                           Reply
@@ -1014,9 +1019,9 @@ export function ScheduleAndRelayView({
       {/* SUB-TAB 2: INTERVIEW BOOKINGS LEDGER                               */}
       {/* ================================================================== */}
       {subTab === "bookings" && (
-        <section className="surface-elevated rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
-            <div>
+        <section className="surface-elevated min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5">
+          <div className="flex flex-col gap-3 border-b border-[var(--border-hairline)] pb-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+            <div className="min-w-0">
               <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
                 Interview Bookings &amp; Busy Blocks ({data.bookings.length})
               </h2>
@@ -1026,20 +1031,20 @@ export function ScheduleAndRelayView({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
               <label className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--ink-secondary)]">
                 <input
                   type="checkbox"
                   checked={sendEmailOnAction}
                   onChange={(e) => setSendEmailOnAction(e.target.checked)}
-                  className="accent-[var(--accent)]"
+                  className="h-4 w-4 shrink-0 accent-[var(--accent)] sm:h-3.5 sm:w-3.5"
                 />
                 Email visitor on Confirm/Decline
               </label>
               <button
                 type="button"
                 onClick={() => setShowManualForm((prev) => !prev)}
-                className="btn-press inline-flex items-center gap-1 rounded-[var(--radius-xs)] bg-[var(--bg-inverse)] px-3 py-1.5 font-mono text-[11px] font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)]"
+                className="btn-press inline-flex w-full items-center justify-center gap-1 rounded-[var(--radius-xs)] bg-[var(--bg-inverse)] px-3 py-2 font-mono text-[11px] font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] sm:w-auto sm:py-1.5"
               >
                 <Plus size={12} weight="bold" />
                 Add Manual Block / Meeting
@@ -1051,12 +1056,12 @@ export function ScheduleAndRelayView({
           {showManualForm && (
             <form
               onSubmit={handleAddManualBlock}
-              className="mt-4 space-y-3 rounded-[var(--radius-sm)] border border-[var(--accent-border)] bg-[var(--accent-soft)]/40 p-4 text-xs"
+              className="mt-4 space-y-3 rounded-[var(--radius-sm)] border border-[var(--accent-border)] bg-[var(--accent-soft)]/40 p-3.5 text-xs sm:p-4"
             >
               <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--accent-deep)]">
                 Add Manual Commitment or Busy Block (Africa/Lagos UTC+1)
               </p>
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
                 <select
                   value={manualStatus}
                   onChange={(e) =>
@@ -1064,7 +1069,7 @@ export function ScheduleAndRelayView({
                       e.target.value as "manual_block" | "confirmed"
                     )
                   }
-                  className="rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs"
+                  className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs"
                 >
                   <option value="manual_block">Busy / Unavailable Block</option>
                   <option value="confirmed">Confirmed External Meeting</option>
@@ -1074,19 +1079,19 @@ export function ScheduleAndRelayView({
                   required
                   value={manualDate}
                   onChange={(e) => setManualDate(e.target.value)}
-                  className="rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 font-mono text-xs"
+                  className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 font-mono text-xs"
                 />
                 <input
                   type="time"
                   required
                   value={manualStartTime}
                   onChange={(e) => setManualStartTime(e.target.value)}
-                  className="rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 font-mono text-xs"
+                  className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 font-mono text-xs"
                 />
                 <select
                   value={manualDuration}
                   onChange={(e) => setManualDuration(Number(e.target.value))}
-                  className="rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 font-mono text-xs"
+                  className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 font-mono text-xs"
                 >
                   <option value={30}>30 minutes</option>
                   <option value={45}>45 minutes</option>
@@ -1095,43 +1100,43 @@ export function ScheduleAndRelayView({
                   <option value={240}>4 hours</option>
                 </select>
               </div>
-              <div className="grid gap-3 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                 <input
                   type="text"
                   required
                   value={manualTitle}
                   onChange={(e) => setManualTitle(e.target.value)}
                   placeholder="Title (e.g. FMC Lab Shift or Client Sync)"
-                  className="rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs"
+                  className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs"
                 />
                 <input
                   type="text"
                   value={manualName}
                   onChange={(e) => setManualName(e.target.value)}
                   placeholder="Guest name (optional)"
-                  className="rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs"
+                  className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs"
                 />
                 <input
                   type="email"
                   value={manualEmail}
                   onChange={(e) => setManualEmail(e.target.value)}
                   placeholder="Guest email (optional)"
-                  className="rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs"
+                  className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs"
                 />
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-col items-stretch justify-between gap-2 sm:flex-row sm:items-center">
                 <input
                   type="text"
                   value={manualNotes}
                   onChange={(e) => setManualNotes(e.target.value)}
                   placeholder="Notes (optional)"
-                  className="min-w-[240px] flex-1 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs"
+                  className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs sm:flex-1"
                 />
-                <div className="flex items-center gap-2">
+                <div className="flex items-center justify-end gap-2">
                   <button
                     type="button"
                     onClick={() => setShowManualForm(false)}
-                    className="font-mono text-[11px] text-[var(--ink-secondary)]"
+                    className="px-2 py-2 font-mono text-[11px] text-[var(--ink-secondary)]"
                   >
                     Cancel
                   </button>
@@ -1171,7 +1176,7 @@ export function ScheduleAndRelayView({
                 key={f.id}
                 type="button"
                 onClick={() => setBookingFilter(f.id)}
-                className={`rounded-[var(--radius-xs)] px-2.5 py-1 font-mono text-[11px] ${
+                className={`rounded-[var(--radius-xs)] px-2.5 py-1.5 font-mono text-[11px] sm:py-1 ${
                   bookingFilter === f.id
                     ? "bg-[var(--bg-inverse)] text-[var(--ink-inverse)]"
                     : "border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)]"
@@ -1206,15 +1211,15 @@ export function ScheduleAndRelayView({
                 return (
                   <div
                     key={booking.id}
-                    className={`rounded-[var(--radius-sm)] border p-4 text-xs ${
+                    className={`min-w-0 rounded-[var(--radius-sm)] border p-3.5 text-xs sm:p-4 ${
                       booking.status === "pending"
                         ? "border-[var(--status-warning-border)] bg-[var(--bg-surface)]"
                         : "border-[var(--border-hairline)] bg-[var(--bg-subtle)]/35"
                     }`}
                   >
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div className="space-y-1">
-                        <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                           <span className="font-mono text-xs font-semibold text-[var(--ink-primary)]">
                             {utcLabel}
                           </span>
@@ -1232,7 +1237,7 @@ export function ScheduleAndRelayView({
                           </span>
                         </div>
 
-                        <p className="text-xs text-[var(--ink-primary)]">
+                        <p className="break-words text-xs text-[var(--ink-primary)]">
                           <span className="font-semibold">{booking.name}</span>
                           {booking.email && (
                             <>
@@ -1240,7 +1245,7 @@ export function ScheduleAndRelayView({
                               ·{" "}
                               <a
                                 href={`mailto:${booking.email}`}
-                                className="font-mono text-[11px] text-[var(--accent-deep)] hover:underline"
+                                className="break-all font-mono text-[11px] text-[var(--accent-deep)] hover:underline"
                               >
                                 {booking.email}
                               </a>
@@ -1254,7 +1259,7 @@ export function ScheduleAndRelayView({
                           )}
                         </p>
 
-                        <p className="font-mono text-[10.5px] text-[var(--ink-muted)]">
+                        <p className="break-words font-mono text-[10.5px] text-[var(--ink-muted)]">
                           Source: {booking.source}
                           {visitorLabel && visitorLabel !== utcLabel
                             ? ` · Visitor Local: ${visitorLabel}`
@@ -1263,7 +1268,7 @@ export function ScheduleAndRelayView({
                           <button
                             type="button"
                             onClick={() => onSelectIp(booking.ip)}
-                            className="text-[var(--accent-deep)] hover:underline"
+                            className="break-all text-[var(--accent-deep)] hover:underline"
                           >
                             {booking.ip}
                           </button>
@@ -1279,7 +1284,7 @@ export function ScheduleAndRelayView({
                               onClick={() =>
                                 handleBookingTransition(booking, "confirmed")
                               }
-                              className="btn-press inline-flex items-center gap-1 rounded-[var(--radius-xs)] bg-[var(--status-positive)] px-3 py-1.5 font-mono text-[11px] font-semibold text-white"
+                              className="btn-press inline-flex flex-1 items-center justify-center gap-1 rounded-[var(--radius-xs)] bg-[var(--status-positive)] px-3 py-2 font-mono text-[11px] font-semibold text-white sm:flex-none sm:py-1.5"
                             >
                               <CheckCircle size={13} weight="bold" />
                               Confirm
@@ -1290,7 +1295,7 @@ export function ScheduleAndRelayView({
                               onClick={() =>
                                 handleBookingTransition(booking, "declined")
                               }
-                              className="btn-press inline-flex items-center gap-1 rounded-[var(--radius-xs)] border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] px-3 py-1.5 font-mono text-[11px] font-semibold text-[var(--status-danger)]"
+                              className="btn-press inline-flex flex-1 items-center justify-center gap-1 rounded-[var(--radius-xs)] border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] px-3 py-2 font-mono text-[11px] font-semibold text-[var(--status-danger)] sm:flex-none sm:py-1.5"
                             >
                               <XCircle size={13} weight="bold" />
                               Decline &amp; Release
@@ -1305,7 +1310,7 @@ export function ScheduleAndRelayView({
                               onClick={() =>
                                 handleBookingTransition(booking, "completed")
                               }
-                              className="btn-press rounded-[var(--radius-xs)] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-[10.5px] font-medium text-[var(--accent-deep)]"
+                              className="btn-press rounded-[var(--radius-xs)] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-1.5 font-mono text-[10.5px] font-medium text-[var(--accent-deep)] sm:py-1"
                             >
                               Mark Completed
                             </button>
@@ -1315,7 +1320,7 @@ export function ScheduleAndRelayView({
                               onClick={() =>
                                 handleBookingTransition(booking, "cancelled")
                               }
-                              className="btn-press rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-[10.5px] text-[var(--ink-secondary)]"
+                              className="btn-press rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-[10.5px] text-[var(--ink-secondary)] sm:py-1"
                             >
                               Cancel Slot
                             </button>
@@ -1334,7 +1339,7 @@ export function ScheduleAndRelayView({
                               `Removed booking ${booking.referenceCode}`
                             )
                           }
-                          className="btn-press rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1.5 text-[var(--ink-muted)] hover:border-[var(--status-danger-border)] hover:text-[var(--status-danger)]"
+                          className="btn-press rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2 text-[var(--ink-muted)] hover:border-[var(--status-danger-border)] hover:text-[var(--status-danger)] sm:p-1.5"
                         >
                           <Trash size={12} weight="bold" />
                         </button>
@@ -1342,7 +1347,7 @@ export function ScheduleAndRelayView({
                     </div>
 
                     {booking.notes && (
-                      <p className="mt-2 whitespace-pre-wrap rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 p-2.5 text-xs text-[var(--ink-secondary)]">
+                      <p className="mt-2 break-words whitespace-pre-wrap rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 p-2.5 text-xs text-[var(--ink-secondary)]">
                         {booking.notes}
                       </p>
                     )}
@@ -1359,7 +1364,7 @@ export function ScheduleAndRelayView({
                             }))
                           }
                           placeholder="Meeting link (Google Meet / Zoom / location)..."
-                          className="rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--ink-primary)]"
+                          className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs text-[var(--ink-primary)] sm:py-1.5"
                         />
                         <input
                           type="text"
@@ -1371,7 +1376,7 @@ export function ScheduleAndRelayView({
                             }))
                           }
                           placeholder="Optional note included in confirmation/decline email..."
-                          className="rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--ink-primary)]"
+                          className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs text-[var(--ink-primary)] sm:py-1.5"
                         />
                       </div>
                     )}
@@ -1391,10 +1396,10 @@ export function ScheduleAndRelayView({
           {/* Weekly Recurring Schedule Editor */}
           <form
             onSubmit={handleSaveScheduleConfig}
-            className="surface-elevated space-y-5 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5 xl:col-span-7"
+            className="surface-elevated min-w-0 space-y-5 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5 xl:col-span-7"
           >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
-              <div>
+              <div className="min-w-0">
                 <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
                   Weekly Schedule Book (Africa/Lagos · UTC+1)
                 </h2>
@@ -1407,7 +1412,7 @@ export function ScheduleAndRelayView({
               <button
                 type="button"
                 onClick={() => setAcceptingBookings((prev) => !prev)}
-                className={`btn-press inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] font-semibold ${
+                className={`btn-press inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[11px] font-semibold sm:py-1 ${
                   acceptingBookings
                     ? "border-[var(--status-positive-border)] bg-[var(--status-positive-bg)] text-[var(--status-positive)]"
                     : "border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] text-[var(--status-warning)]"
@@ -1431,9 +1436,9 @@ export function ScheduleAndRelayView({
               {weeklyRules.map((rule) => (
                 <div
                   key={rule.dayOfWeek}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-xs"
+                  className="flex flex-col gap-2 rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2.5 text-xs sm:flex-row sm:items-center sm:justify-between sm:py-2"
                 >
-                  <label className="inline-flex w-32 items-center gap-2 font-medium text-[var(--ink-primary)]">
+                  <label className="inline-flex items-center gap-2 font-medium text-[var(--ink-primary)] sm:w-32">
                     <input
                       type="checkbox"
                       checked={rule.enabled}
@@ -1447,13 +1452,13 @@ export function ScheduleAndRelayView({
                           )
                         );
                       }}
-                      className="accent-[var(--accent)]"
+                      className="h-4 w-4 shrink-0 accent-[var(--accent)] sm:h-3.5 sm:w-3.5"
                     />
                     <span>{DAY_NAMES[rule.dayOfWeek]}</span>
                   </label>
 
                   {rule.enabled ? (
-                    <div className="flex items-center gap-2 font-mono text-xs">
+                    <div className="flex w-full items-center gap-2 font-mono text-xs sm:w-auto">
                       <input
                         type="time"
                         value={rule.start}
@@ -1467,9 +1472,9 @@ export function ScheduleAndRelayView({
                             )
                           );
                         }}
-                        className="rounded border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2 py-1 text-xs"
+                        className="min-w-0 flex-1 rounded border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2 py-1.5 text-xs sm:flex-none sm:py-1"
                       />
-                      <span className="text-[var(--ink-muted)]">to</span>
+                      <span className="shrink-0 text-[var(--ink-muted)]">to</span>
                       <input
                         type="time"
                         value={rule.end}
@@ -1483,9 +1488,9 @@ export function ScheduleAndRelayView({
                             )
                           );
                         }}
-                        className="rounded border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2 py-1 text-xs"
+                        className="min-w-0 flex-1 rounded border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2 py-1.5 text-xs sm:flex-none sm:py-1"
                       />
-                      <span className="text-[10.5px] text-[var(--ink-muted)]">
+                      <span className="hidden shrink-0 text-[10.5px] text-[var(--ink-muted)] sm:inline">
                         UTC+1
                       </span>
                     </div>
@@ -1499,8 +1504,8 @@ export function ScheduleAndRelayView({
             </div>
 
             {/* Slot Rules Grid */}
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="flex flex-col gap-1">
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <div className="flex min-w-0 flex-col gap-1">
                 <label className="font-mono text-[10.5px] uppercase text-[var(--ink-muted)]">
                   Default Slot (m)
                 </label>
@@ -1511,10 +1516,10 @@ export function ScheduleAndRelayView({
                   step={15}
                   value={defaultDuration}
                   onChange={(e) => setDefaultDuration(Number(e.target.value))}
-                  className="rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-xs"
+                  className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 font-mono text-xs sm:py-1.5"
                 />
               </div>
-              <div className="flex flex-col gap-1">
+              <div className="flex min-w-0 flex-col gap-1">
                 <label className="font-mono text-[10.5px] uppercase text-[var(--ink-muted)]">
                   Buffer (m)
                 </label>
@@ -1525,10 +1530,10 @@ export function ScheduleAndRelayView({
                   step={5}
                   value={bufferMinutes}
                   onChange={(e) => setBufferMinutes(Number(e.target.value))}
-                  className="rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-xs"
+                  className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 font-mono text-xs sm:py-1.5"
                 />
               </div>
-              <div className="flex flex-col gap-1">
+              <div className="flex min-w-0 flex-col gap-1">
                 <label className="font-mono text-[10.5px] uppercase text-[var(--ink-muted)]">
                   Min Notice (h)
                 </label>
@@ -1538,10 +1543,10 @@ export function ScheduleAndRelayView({
                   max={72}
                   value={minNoticeHours}
                   onChange={(e) => setMinNoticeHours(Number(e.target.value))}
-                  className="rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-xs"
+                  className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 font-mono text-xs sm:py-1.5"
                 />
               </div>
-              <div className="flex flex-col gap-1">
+              <div className="flex min-w-0 flex-col gap-1">
                 <label className="font-mono text-[10.5px] uppercase text-[var(--ink-muted)]">
                   Horizon (days)
                 </label>
@@ -1551,12 +1556,12 @@ export function ScheduleAndRelayView({
                   max={60}
                   value={horizonDays}
                   onChange={(e) => setHorizonDays(Number(e.target.value))}
-                  className="rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-xs"
+                  className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 font-mono text-xs sm:py-1.5"
                 />
               </div>
             </div>
 
-            <div className="flex flex-col gap-1">
+            <div className="flex min-w-0 flex-col gap-1">
               <label className="font-mono text-[10.5px] uppercase text-[var(--ink-muted)]">
                 Default Meeting Link / Location (included on confirmation)
               </label>
@@ -1565,7 +1570,7 @@ export function ScheduleAndRelayView({
                 value={defaultMeetingLocation}
                 onChange={(e) => setDefaultMeetingLocation(e.target.value)}
                 placeholder="e.g. https://meet.google.com/xxx-xxxx-xxx or Google Meet link sent on confirmation"
-                className="rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-xs text-[var(--ink-primary)]"
+                className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-xs text-[var(--ink-primary)]"
               />
             </div>
 
@@ -1573,7 +1578,7 @@ export function ScheduleAndRelayView({
               <button
                 type="submit"
                 disabled={busyAction}
-                className="btn-press rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-4 py-2 font-mono text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] disabled:opacity-50"
+                className="btn-press w-full rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-4 py-2.5 font-mono text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] disabled:opacity-50 sm:w-auto sm:py-2"
               >
                 Save Schedule Book
               </button>
@@ -1581,16 +1586,16 @@ export function ScheduleAndRelayView({
           </form>
 
           {/* Right Column: Date Overrides + Live AI Preview */}
-          <div className="space-y-5 xl:col-span-5">
+          <div className="min-w-0 space-y-5 xl:col-span-5">
             {/* Blocked Dates & Custom Hours */}
-            <section className="surface-elevated rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5">
+            <section className="surface-elevated min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5">
               <div className="flex items-center gap-2 border-b border-[var(--border-hairline)] pb-3">
                 <Prohibit
                   size={16}
                   weight="bold"
-                  className="text-[var(--status-danger)]"
+                  className="shrink-0 text-[var(--status-danger)]"
                 />
-                <div>
+                <div className="min-w-0">
                   <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
                     Blocked Dates &amp; Date Overrides
                   </h3>
@@ -1605,20 +1610,20 @@ export function ScheduleAndRelayView({
                 onSubmit={handleAddOverride}
                 className="mt-3.5 space-y-2.5 text-xs"
               >
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   <input
                     type="date"
                     required
                     value={overrideDate}
                     onChange={(e) => setOverrideDate(e.target.value)}
-                    className="rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-xs"
+                    className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 font-mono text-xs sm:py-1.5"
                   />
                   <select
                     value={overrideUnavailable ? "blocked" : "custom"}
                     onChange={(e) =>
                       setOverrideUnavailable(e.target.value === "blocked")
                     }
-                    className="rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs"
+                    className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs sm:py-1.5"
                   >
                     <option value="blocked">Fully Unavailable (Block)</option>
                     <option value="custom">Custom Hours</option>
@@ -1631,30 +1636,30 @@ export function ScheduleAndRelayView({
                       type="time"
                       value={overrideStart}
                       onChange={(e) => setOverrideStart(e.target.value)}
-                      className="flex-1 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 py-1.5"
+                      className="min-w-0 flex-1 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 py-2 sm:py-1.5"
                     />
-                    <span className="text-[var(--ink-muted)]">to</span>
+                    <span className="shrink-0 text-[var(--ink-muted)]">to</span>
                     <input
                       type="time"
                       value={overrideEnd}
                       onChange={(e) => setOverrideEnd(e.target.value)}
-                      className="flex-1 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 py-1.5"
+                      className="min-w-0 flex-1 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 py-2 sm:py-1.5"
                     />
                   </div>
                 )}
 
-                <div className="flex gap-2">
+                <div className="flex flex-col gap-2 sm:flex-row">
                   <input
                     type="text"
                     value={overrideNote}
                     onChange={(e) => setOverrideNote(e.target.value)}
                     placeholder="Reason / note (private, e.g. FMC Lab Duty)"
-                    className="flex-1 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs"
+                    className="w-full min-w-0 flex-1 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs sm:py-1.5"
                   />
                   <button
                     type="submit"
                     disabled={busyAction}
-                    className="btn-press rounded-[var(--radius-xs)] bg-[var(--bg-inverse)] px-3 py-1.5 font-mono text-[11px] font-medium text-[var(--ink-inverse)]"
+                    className="btn-press w-full shrink-0 rounded-[var(--radius-xs)] bg-[var(--bg-inverse)] px-3 py-2 font-mono text-[11px] font-medium text-[var(--ink-inverse)] sm:w-auto sm:py-1.5"
                   >
                     Save
                   </button>
@@ -1666,9 +1671,9 @@ export function ScheduleAndRelayView({
                   {sortedOverrides.map((ov) => (
                     <div
                       key={ov.date}
-                      className="flex items-center justify-between gap-2 rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 px-2.5 py-1.5 text-xs"
+                      className="flex items-center justify-between gap-2 rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 px-2.5 py-2 text-xs sm:py-1.5"
                     >
-                      <div className="min-w-0">
+                      <div className="min-w-0 break-words">
                         <span className="font-mono font-semibold text-[var(--ink-primary)]">
                           {ov.date}
                         </span>{" "}
@@ -1698,7 +1703,7 @@ export function ScheduleAndRelayView({
                             `Removed override for ${ov.date}`
                           )
                         }
-                        className="text-[var(--ink-muted)] hover:text-[var(--status-danger)]"
+                        className="shrink-0 p-1 text-[var(--ink-muted)] hover:text-[var(--status-danger)]"
                       >
                         <Trash size={13} weight="bold" />
                       </button>
@@ -1709,14 +1714,14 @@ export function ScheduleAndRelayView({
             </section>
 
             {/* Live AI Availability Preview */}
-            <section className="surface-elevated rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5">
+            <section className="surface-elevated min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5">
               <div className="flex items-center gap-2 border-b border-[var(--border-hairline)] pb-3">
                 <CalendarBlank
                   size={16}
                   weight="bold"
-                  className="text-[var(--accent)]"
+                  className="shrink-0 text-[var(--accent)]"
                 />
-                <div>
+                <div className="min-w-0">
                   <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
                     Live Open Slots Preview (Next 7 Days)
                   </h3>
@@ -1737,11 +1742,11 @@ export function ScheduleAndRelayView({
                       key={day.date}
                       className="rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5"
                     >
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between gap-2">
                         <span className="font-mono text-[11px] font-semibold text-[var(--ink-primary)]">
                           {day.dayLabel}
                         </span>
-                        <span className="font-mono text-[10px] text-[var(--ink-muted)]">
+                        <span className="shrink-0 font-mono text-[10px] text-[var(--ink-muted)]">
                           {day.slots.length} slots
                         </span>
                       </div>
@@ -1776,7 +1781,7 @@ export function ScheduleAndRelayView({
         <div className="grid gap-5 lg:grid-cols-12">
           <form
             onSubmit={handleSaveCalendlyUrl}
-            className="surface-elevated space-y-4 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5 lg:col-span-7"
+            className="surface-elevated min-w-0 space-y-4 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5 lg:col-span-7"
           >
             <div className="border-b border-[var(--border-hairline)] pb-3">
               <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
@@ -1789,7 +1794,7 @@ export function ScheduleAndRelayView({
               </p>
             </div>
 
-            <div className="space-y-1.5">
+            <div className="min-w-0 space-y-1.5">
               <label
                 htmlFor="admin-calendly-url"
                 className="font-mono text-[11px] font-semibold uppercase text-[var(--ink-secondary)]"
@@ -1802,22 +1807,22 @@ export function ScheduleAndRelayView({
                 value={calendlyUrlDraft}
                 onChange={(e) => setCalendlyUrlDraft(e.target.value)}
                 placeholder="https://calendly.com/your-handle/30min"
-                className="w-full rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 font-mono text-xs text-[var(--ink-primary)]"
+                className="w-full min-w-0 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 font-mono text-xs text-[var(--ink-primary)]"
               />
-              <p className="font-mono text-[10.5px] text-[var(--ink-muted)]">
+              <p className="break-words font-mono text-[10.5px] text-[var(--ink-muted)]">
                 Effective URL:{" "}
-                <span className="font-semibold text-[var(--ink-primary)]">
+                <span className="break-all font-semibold text-[var(--ink-primary)]">
                   {data.calendly.effectiveUrl ?? "None (Using built-in Schedule Book)"}
                 </span>{" "}
                 · Source: <span className="uppercase">{data.calendly.urlSource}</span>
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
               <button
                 type="submit"
                 disabled={busyAction}
-                className="btn-press rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-4 py-2 font-mono text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)]"
+                className="btn-press w-full rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-4 py-2.5 font-mono text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] sm:w-auto sm:py-2"
               >
                 Save Calendly URL
               </button>
@@ -1835,7 +1840,7 @@ export function ScheduleAndRelayView({
                       "Cleared Admin Calendly URL override"
                     );
                   }}
-                  className="btn-press rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 font-mono text-xs text-[var(--ink-secondary)]"
+                  className="btn-press w-full rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2.5 font-mono text-xs text-[var(--ink-secondary)] sm:w-auto sm:py-2"
                 >
                   Clear Override
                 </button>
@@ -1845,7 +1850,7 @@ export function ScheduleAndRelayView({
                   href={data.calendly.effectiveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ml-auto inline-flex items-center gap-1 font-mono text-xs font-medium text-[var(--accent-deep)] hover:underline"
+                  className="inline-flex items-center justify-center gap-1 py-1 font-mono text-xs font-medium text-[var(--accent-deep)] hover:underline sm:ml-auto"
                 >
                   Test Link
                   <ArrowUpRight size={13} weight="bold" />
@@ -1854,7 +1859,7 @@ export function ScheduleAndRelayView({
             </div>
           </form>
 
-          <section className="surface-elevated space-y-4 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5 lg:col-span-5">
+          <section className="surface-elevated min-w-0 space-y-4 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5 lg:col-span-5">
             <div className="border-b border-[var(--border-hairline)] pb-3">
               <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
                 Calendly API v2 Busy Sync &amp; Email Relay
@@ -1866,12 +1871,12 @@ export function ScheduleAndRelayView({
 
             <div className="space-y-3 text-xs">
               <div className="rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 p-3">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-semibold text-[var(--ink-primary)]">
                     CALENDLY_API_TOKEN
                   </span>
                   <span
-                    className={`rounded border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${
+                    className={`shrink-0 rounded border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${
                       data.calendly.apiTokenConfigured
                         ? "border-[var(--status-positive-border)] bg-[var(--status-positive-bg)] text-[var(--status-positive)]"
                         : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-muted)]"
@@ -1891,8 +1896,8 @@ export function ScheduleAndRelayView({
                     : "Never"}
                 </p>
                 {data.calendly.syncState.lastError && (
-                  <p className="mt-1.5 flex items-center gap-1 font-mono text-[10.5px] text-[var(--status-danger)]">
-                    <WarningCircle size={13} weight="bold" />
+                  <p className="mt-1.5 flex items-start gap-1 break-words font-mono text-[10.5px] text-[var(--status-danger)]">
+                    <WarningCircle size={13} weight="bold" className="mt-0.5 shrink-0" />
                     <span>{data.calendly.syncState.lastError}</span>
                   </p>
                 )}
@@ -1906,7 +1911,7 @@ export function ScheduleAndRelayView({
                         "Synced busy windows from Calendly API"
                       )
                     }
-                    className="btn-press mt-2.5 inline-flex items-center gap-1.5 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-[11px] font-medium text-[var(--ink-primary)] hover:border-[var(--accent)]"
+                    className="btn-press mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 font-mono text-[11px] font-medium text-[var(--ink-primary)] hover:border-[var(--accent)] sm:w-auto sm:py-1.5"
                   >
                     <ArrowsClockwise size={13} weight="bold" />
                     Sync Calendly Now
@@ -1915,12 +1920,12 @@ export function ScheduleAndRelayView({
               </div>
 
               <div className="rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 p-3">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-semibold text-[var(--ink-primary)]">
                     Resend Alert &amp; Confirmation Emails
                   </span>
                   <span
-                    className={`rounded border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${
+                    className={`shrink-0 rounded border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${
                       data.resendConfigured
                         ? "border-[var(--status-positive-border)] bg-[var(--status-positive-bg)] text-[var(--status-positive)]"
                         : "border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] text-[var(--status-warning)]"

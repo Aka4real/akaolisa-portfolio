@@ -194,29 +194,33 @@ export function CalendlyBookingPanel({
     <div className="mt-6 space-y-5">
       {/* Sub-mode switcher when Calendly URL is configured */}
       {hasCalendly && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/60 p-2">
-          <div className="inline-flex rounded-[var(--radius-xs)] bg-[var(--bg-surface)] p-0.5 shadow-xs">
+        <div className="flex flex-col gap-2 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/60 p-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="grid w-full grid-cols-2 rounded-[var(--radius-xs)] bg-[var(--bg-surface)] p-0.5 shadow-xs sm:inline-flex sm:w-auto">
             <button
               type="button"
               onClick={() => setSubMode("calendly")}
-              className={`rounded-[6px] px-3 py-1.5 font-mono text-[11px] font-medium transition-colors ${
+              className={`rounded-[6px] px-2.5 py-2 font-mono text-[11px] font-medium transition-colors sm:px-3 sm:py-1.5 ${
                 effectiveMode === "calendly"
                   ? "bg-[var(--bg-inverse)] text-[var(--ink-inverse)]"
                   : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               }`}
             >
-              Calendly Instant Calendar
+              <span className="sm:hidden">Calendly</span>
+              <span className="hidden sm:inline">Calendly Instant Calendar</span>
             </button>
             <button
               type="button"
               onClick={() => setSubMode("native")}
-              className={`rounded-[6px] px-3 py-1.5 font-mono text-[11px] font-medium transition-colors ${
+              className={`rounded-[6px] px-2.5 py-2 font-mono text-[11px] font-medium transition-colors sm:px-3 sm:py-1.5 ${
                 effectiveMode === "native"
                   ? "bg-[var(--bg-inverse)] text-[var(--ink-inverse)]"
                   : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               }`}
             >
-              Direct Slot Hold (Schedule Book)
+              <span className="sm:hidden">Direct Hold</span>
+              <span className="hidden sm:inline">
+                Direct Slot Hold (Schedule Book)
+              </span>
             </button>
           </div>
 
@@ -233,7 +237,7 @@ export function CalendlyBookingPanel({
                   source: "contact_workbench",
                 })
               }
-              className="inline-flex items-center gap-1 px-2 font-mono text-[11px] font-medium text-[var(--accent-deep)] hover:underline"
+              className="inline-flex items-center justify-center gap-1 px-2 py-1 font-mono text-[11px] font-medium text-[var(--accent-deep)] hover:underline sm:justify-start"
             >
               <span>Open in New Tab</span>
               <ArrowUpRight size={12} weight="bold" aria-hidden="true" />
@@ -248,13 +252,13 @@ export function CalendlyBookingPanel({
           <iframe
             title="Schedule a Call with Akaolisa Enwedo on Calendly"
             src={iframeSrc}
-            className="h-[700px] w-full border-0"
+            className="h-[620px] w-full border-0 sm:h-[700px]"
             loading="lazy"
           />
         </div>
       ) : (
         /* Mode 2: Live Built-in Schedule Book Slot Picker */
-        <div className="space-y-5">
+        <div className="min-w-0 space-y-5">
           {booked && (
             <div
               role="status"
@@ -276,7 +280,7 @@ export function CalendlyBookingPanel({
                       {booked.referenceCode}
                     </span>
                   </div>
-                  <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  <p className="break-words text-xs leading-relaxed text-[var(--ink-secondary)]">
                     Reserved{" "}
                     <strong className="text-[var(--ink-primary)]">
                       {booked.interviewType} ({booked.durationMinutes}m)
@@ -350,7 +354,7 @@ export function CalendlyBookingPanel({
                           key={mt.id}
                           type="button"
                           onClick={() => handleMeetingTypeChange(mt.id)}
-                          className={`btn-press rounded-[var(--radius-sm)] border p-3 text-left transition-colors ${
+                          className={`btn-press min-w-0 rounded-[var(--radius-sm)] border p-3 text-left transition-colors ${
                             active
                               ? "border-[var(--accent)] bg-[var(--accent-soft)]/70"
                               : "border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
@@ -360,7 +364,7 @@ export function CalendlyBookingPanel({
                             <span className="text-xs font-semibold text-[var(--ink-primary)]">
                               {mt.label}
                             </span>
-                            <span className="rounded bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--accent-deep)]">
+                            <span className="shrink-0 rounded bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--accent-deep)]">
                               {mt.durationMinutes}m
                             </span>
                           </div>
@@ -381,7 +385,7 @@ export function CalendlyBookingPanel({
                     2. Choose an Open Day &amp; Time
                   </label>
                   <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--ink-muted)]">
-                    <Globe size={12} weight="bold" aria-hidden="true" />
+                    <Globe size={12} weight="bold" aria-hidden="true" className="shrink-0" />
                     {sameTz
                       ? `${availability?.ownerTimezone ?? "Africa/Lagos"} (${availability?.ownerUtcOffset ?? "UTC+1"})`
                       : `${availability?.visitorTimezone} · Owner ${availability?.ownerUtcOffset ?? "UTC+1"}`}
@@ -445,7 +449,7 @@ export function CalendlyBookingPanel({
                                 setSelectedSlot(slot);
                                 setError(null);
                               }}
-                              className={`btn-press flex flex-col items-start rounded-[var(--radius-sm)] border px-3 py-2 text-left transition-colors ${
+                              className={`btn-press flex min-w-0 flex-col items-start rounded-[var(--radius-sm)] border px-3 py-2 text-left transition-colors ${
                                 selected
                                   ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-deep)] ring-2 ring-[var(--accent-ring)]"
                                   : "border-[var(--border-strong)]/70 bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--accent-border)]"
@@ -481,9 +485,9 @@ export function CalendlyBookingPanel({
                     3. Your Details &amp; Interview Context
                   </span>
                   {selectedSlot ? (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[var(--accent-deep)]">
-                      <Clock size={11} weight="bold" aria-hidden="true" />
-                      {selectedSlot.fullLabelUtcPlus1}
+                    <span className="inline-flex max-w-full items-center gap-1 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[var(--accent-deep)]">
+                      <Clock size={11} weight="bold" aria-hidden="true" className="shrink-0" />
+                      <span className="truncate">{selectedSlot.fullLabelUtcPlus1}</span>
                     </span>
                   ) : (
                     <span className="font-mono text-[11px] text-[var(--ink-muted)]">
@@ -503,7 +507,7 @@ export function CalendlyBookingPanel({
                 />
 
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="flex flex-col gap-1.5">
+                  <div className="flex min-w-0 flex-col gap-1.5">
                     <label
                       htmlFor="book-name"
                       className="text-xs font-semibold text-[var(--ink-primary)]"
@@ -517,10 +521,10 @@ export function CalendlyBookingPanel({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Adaeze Okafor"
-                      className="w-full rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:ring-3 focus:ring-[var(--accent-ring)] focus:outline-none"
+                      className="w-full min-w-0 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:ring-3 focus:ring-[var(--accent-ring)] focus:outline-none"
                     />
                   </div>
-                  <div className="flex flex-col gap-1.5">
+                  <div className="flex min-w-0 flex-col gap-1.5">
                     <label
                       htmlFor="book-email"
                       className="text-xs font-semibold text-[var(--ink-primary)]"
@@ -534,12 +538,12 @@ export function CalendlyBookingPanel({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@company.com"
-                      className="w-full rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:ring-3 focus:ring-[var(--accent-ring)] focus:outline-none"
+                      className="w-full min-w-0 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:ring-3 focus:ring-[var(--accent-ring)] focus:outline-none"
                     />
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-1.5">
+                <div className="flex min-w-0 flex-col gap-1.5">
                   <label
                     htmlFor="book-company"
                     className="text-xs font-semibold text-[var(--ink-primary)]"
@@ -555,11 +559,11 @@ export function CalendlyBookingPanel({
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="Organization or Hiring Team"
-                    className="w-full rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:ring-3 focus:ring-[var(--accent-ring)] focus:outline-none"
+                    className="w-full min-w-0 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:ring-3 focus:ring-[var(--accent-ring)] focus:outline-none"
                   />
                 </div>
 
-                <div className="flex flex-col gap-1.5">
+                <div className="flex min-w-0 flex-col gap-1.5">
                   <label
                     htmlFor="book-notes"
                     className="text-xs font-semibold text-[var(--ink-primary)]"
@@ -572,7 +576,7 @@ export function CalendlyBookingPanel({
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Share role details, interview format, or technical topics to cover..."
-                    className="w-full rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm leading-relaxed text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:ring-3 focus:ring-[var(--accent-ring)] focus:outline-none"
+                    className="w-full min-w-0 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm leading-relaxed text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:ring-3 focus:ring-[var(--accent-ring)] focus:outline-none"
                   />
                 </div>
 
@@ -587,19 +591,19 @@ export function CalendlyBookingPanel({
                       className="mt-0.5 shrink-0"
                       aria-hidden="true"
                     />
-                    <span>{error}</span>
+                    <span className="break-words">{error}</span>
                   </div>
                 )}
 
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-4">
+                <div className="flex flex-col gap-3 border-t border-[var(--border-hairline)] pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                   <p className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--ink-muted)]">
-                    <LockKey size={12} weight="bold" aria-hidden="true" />
+                    <LockKey size={12} weight="bold" aria-hidden="true" className="shrink-0" />
                     Relayed privately for confirmation · Pending hold
                   </p>
                   <button
                     type="submit"
                     disabled={submitting || !selectedSlot}
-                    className="btn-press inline-flex items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-5 py-2.5 text-sm font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="btn-press inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-5 py-2.5 text-sm font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                   >
                     <CalendarCheck size={15} weight="bold" aria-hidden="true" />
                     <span>

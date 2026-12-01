@@ -69,17 +69,17 @@ export function InquiriesAndOpsView({
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-5 sm:space-y-6">
       {/* Contact Inquiries Inbox */}
-      <section className="surface-elevated rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5">
+      <section className="surface-elevated min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
-          <div className="flex items-center gap-2.5">
+          <div className="flex min-w-0 items-start gap-2.5 sm:items-center">
             <EnvelopeSimple
               size={18}
               weight="bold"
-              className="text-[var(--accent)]"
+              className="mt-0.5 shrink-0 text-[var(--accent)] sm:mt-0"
             />
-            <div>
+            <div className="min-w-0">
               <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
                 Contact Form Inquiries Inbox ({data.inquiries.length})
               </h2>
@@ -90,7 +90,7 @@ export function InquiriesAndOpsView({
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             {(
               [
                 { id: "all", label: "All" },
@@ -102,7 +102,7 @@ export function InquiriesAndOpsView({
                 key={f.id}
                 type="button"
                 onClick={() => setInquiryFilter(f.id)}
-                className={`rounded-[var(--radius-xs)] px-2.5 py-1 font-mono text-[11px] ${
+                className={`rounded-[var(--radius-xs)] px-2.5 py-1.5 font-mono text-[11px] sm:py-1 ${
                   inquiryFilter === f.id
                     ? "bg-[var(--bg-inverse)] text-[var(--ink-inverse)]"
                     : "border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)]"
@@ -123,21 +123,21 @@ export function InquiriesAndOpsView({
             visibleInquiries.map((inq) => (
               <div
                 key={inq.id}
-                className={`rounded-[var(--radius-sm)] border p-4 text-xs ${
+                className={`min-w-0 rounded-[var(--radius-sm)] border p-3.5 text-xs sm:p-4 ${
                   inq.reviewed
                     ? "border-[var(--border-hairline)] bg-[var(--bg-subtle)]/40"
                     : "border-[var(--accent-border)] bg-[var(--bg-surface)]"
                 }`}
               >
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                       <span className="text-sm font-semibold text-[var(--ink-primary)]">
                         {inq.name}
                       </span>
                       <a
                         href={`mailto:${inq.email}`}
-                        className="font-mono text-[11px] text-[var(--accent-deep)] hover:underline"
+                        className="break-all font-mono text-[11px] text-[var(--accent-deep)] hover:underline"
                       >
                         {inq.email}
                       </a>
@@ -156,12 +156,12 @@ export function InquiriesAndOpsView({
                         {inq.deliveryMode}
                       </span>
                     </div>
-                    <p className="mt-1 font-mono text-[10.5px] text-[var(--ink-muted)]">
+                    <p className="mt-1 break-words font-mono text-[10.5px] text-[var(--ink-muted)]">
                       {formatDateTime(inq.timestamp)} ·{" "}
                       <button
                         type="button"
                         onClick={() => onSelectIp(inq.ip)}
-                        className="text-[var(--accent-deep)] hover:underline"
+                        className="break-all text-[var(--accent-deep)] hover:underline"
                       >
                         {inq.ip}
                       </button>{" "}
@@ -184,14 +184,14 @@ export function InquiriesAndOpsView({
                           : "Marked inquiry as reviewed"
                       )
                     }
-                    className="btn-press inline-flex items-center gap-1 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-[10.5px] text-[var(--ink-primary)] hover:border-[var(--accent)]"
+                    className="btn-press inline-flex shrink-0 items-center justify-center gap-1 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-[10.5px] text-[var(--ink-primary)] hover:border-[var(--accent)] sm:py-1"
                   >
                     <CheckCircle size={12} weight="bold" />
                     {inq.reviewed ? "Mark Unread" : "Mark Reviewed"}
                   </button>
                 </div>
 
-                <p className="mt-2.5 whitespace-pre-wrap rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 p-3 text-[12.5px] leading-relaxed text-[var(--ink-primary)]">
+                <p className="mt-2.5 break-words whitespace-pre-wrap rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 p-3 text-[12.5px] leading-relaxed text-[var(--ink-primary)]">
                   {inq.message}
                 </p>
               </div>
@@ -203,14 +203,14 @@ export function InquiriesAndOpsView({
       {/* Data Export Center + Security & Maintenance */}
       <div className="grid gap-5 lg:grid-cols-12">
         {/* Export Center */}
-        <section className="surface-elevated rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5 lg:col-span-6">
+        <section className="surface-elevated min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5 lg:col-span-6">
           <div className="flex items-center gap-2 border-b border-[var(--border-hairline)] pb-3">
             <DownloadSimple
               size={16}
               weight="bold"
-              className="text-[var(--accent)]"
+              className="shrink-0 text-[var(--accent)]"
             />
-            <div>
+            <div className="min-w-0">
               <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
                 Data Export Center
               </h3>
@@ -246,15 +246,15 @@ export function InquiriesAndOpsView({
         </section>
 
         {/* Security Controls & Storage Maintenance */}
-        <section className="surface-elevated space-y-5 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5 lg:col-span-6">
+        <section className="surface-elevated min-w-0 space-y-5 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5 lg:col-span-6">
           <div>
             <div className="flex items-center gap-2 border-b border-[var(--border-hairline)] pb-3">
               <ShieldCheck
                 size={16}
                 weight="bold"
-                className="text-[var(--status-positive)]"
+                className="shrink-0 text-[var(--status-positive)]"
               />
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
                   Security Posture &amp; Session Controls
                 </h3>
@@ -266,7 +266,7 @@ export function InquiriesAndOpsView({
               </div>
             </div>
 
-            <div className="mt-3.5 flex flex-wrap gap-2">
+            <div className="mt-3.5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
               <button
                 type="button"
                 onClick={() =>
@@ -275,10 +275,12 @@ export function InquiriesAndOpsView({
                     `Tagged your current IP (${data.viewerIp}) as Owner`
                   )
                 }
-                className="btn-press inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-2 text-xs font-medium text-[var(--accent-deep)]"
+                className="btn-press inline-flex w-full items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-2.5 text-xs font-medium text-[var(--accent-deep)] sm:w-auto sm:py-2"
               >
-                <UserCheck size={14} weight="bold" />
-                Tag My IP ({data.viewerIp}) as Owner
+                <UserCheck size={14} weight="bold" className="shrink-0" />
+                <span className="truncate">
+                  Tag My IP ({data.viewerIp}) as Owner
+                </span>
               </button>
 
               <button
@@ -289,9 +291,9 @@ export function InquiriesAndOpsView({
                     "Revoked all prior admin sessions"
                   )
                 }
-                className="btn-press inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--ink-primary)] hover:border-[var(--status-warning-border)] hover:text-[var(--status-warning)]"
+                className="btn-press inline-flex w-full items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2.5 text-xs font-medium text-[var(--ink-primary)] hover:border-[var(--status-warning-border)] hover:text-[var(--status-warning)] sm:w-auto sm:py-2"
               >
-                <Key size={14} weight="bold" />
+                <Key size={14} weight="bold" className="shrink-0" />
                 Revoke Other Admin Sessions
               </button>
             </div>
@@ -315,7 +317,7 @@ export function InquiriesAndOpsView({
                     "Pruned telemetry events older than 30 days"
                   )
                 }
-                className="btn-press rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-[11px] text-[var(--ink-primary)]"
+                className="btn-press rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 font-mono text-[11px] text-[var(--ink-primary)] sm:py-1.5"
               >
                 Prune &gt; 30 Days
               </button>
@@ -327,7 +329,7 @@ export function InquiriesAndOpsView({
                     "Cleared error & 404 telemetry entries"
                   )
                 }
-                className="btn-press rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-[11px] text-[var(--ink-primary)]"
+                className="btn-press rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 font-mono text-[11px] text-[var(--ink-primary)] sm:py-1.5"
               >
                 Clear Error Logs
               </button>
@@ -336,16 +338,16 @@ export function InquiriesAndOpsView({
                 <button
                   type="button"
                   onClick={() => setConfirmReset(true)}
-                  className="btn-press inline-flex items-center gap-1 rounded-[var(--radius-xs)] border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] px-3 py-1.5 font-mono text-[11px] font-medium text-[var(--status-danger)]"
+                  className="btn-press inline-flex items-center gap-1 rounded-[var(--radius-xs)] border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] px-3 py-2 font-mono text-[11px] font-medium text-[var(--status-danger)] sm:py-1.5"
                 >
                   <Trash size={13} weight="bold" />
                   Reset All Telemetry
                 </button>
               ) : (
-                <div className="flex items-center gap-2 rounded-[var(--radius-xs)] border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] px-2.5 py-1">
+                <div className="flex flex-wrap items-center gap-2 rounded-[var(--radius-xs)] border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] px-2.5 py-1.5">
                   <WarningCircle
                     size={14}
-                    className="text-[var(--status-danger)]"
+                    className="shrink-0 text-[var(--status-danger)]"
                   />
                   <span className="font-mono text-[10.5px] font-semibold text-[var(--status-danger)]">
                     Confirm wipe?
@@ -359,7 +361,7 @@ export function InquiriesAndOpsView({
                       );
                       setConfirmReset(false);
                     }}
-                    className="rounded bg-[var(--status-danger)] px-2 py-0.5 font-mono text-[10.5px] font-semibold text-white"
+                    className="rounded bg-[var(--status-danger)] px-2 py-1 font-mono text-[10.5px] font-semibold text-white"
                   >
                     Yes, Reset
                   </button>
@@ -378,7 +380,7 @@ export function InquiriesAndOpsView({
       </div>
 
       {/* Admin Security & Auth Audit Log */}
-      <section className="surface-elevated rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5">
+      <section className="surface-elevated min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5">
         <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
           Admin Security &amp; Configuration Audit Log ({data.auditLogs.length})
         </h3>
@@ -386,7 +388,44 @@ export function InquiriesAndOpsView({
           Immutable trail of sign-ins, failed auth attempts, IP blocks, AI overrides, probes, and exports
         </p>
 
-        <div className="max-h-72 overflow-auto">
+        {/* Mobile Audit Cards (< md) */}
+        <div className="max-h-[380px] space-y-2 overflow-y-auto md:hidden">
+          {data.auditLogs.map((aud) => (
+            <div
+              key={aud.id}
+              className="rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 text-xs"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex min-w-0 items-center gap-1.5">
+                  <span className="truncate font-mono text-[11px] font-semibold text-[var(--ink-primary)]">
+                    {aud.action}
+                  </span>
+                  <span
+                    className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[9.5px] font-semibold uppercase ${
+                      aud.status === "success"
+                        ? "border-[var(--status-positive-border)] bg-[var(--status-positive-bg)] text-[var(--status-positive)]"
+                        : "border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] text-[var(--status-danger)]"
+                    }`}
+                  >
+                    {aud.status}
+                  </span>
+                </div>
+                <span className="shrink-0 font-mono text-[10px] tabular-nums text-[var(--ink-muted)]">
+                  {formatDateTime(aud.timestamp)}
+                </span>
+              </div>
+              <p className="mt-1 break-words text-[11.5px] text-[var(--ink-secondary)]">
+                {aud.details}
+              </p>
+              <p className="mt-1 break-all font-mono text-[10px] tabular-nums text-[var(--accent-deep)]">
+                Actor IP: {aud.ip}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Tablet / Desktop Audit Table (>= md) */}
+        <div className="hidden max-h-72 overflow-auto md:block">
           <table className="w-full min-w-[680px] text-left text-xs">
             <thead>
               <tr className="border-b border-[var(--border-hairline)] font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">

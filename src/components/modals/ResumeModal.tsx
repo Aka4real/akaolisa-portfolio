@@ -438,25 +438,25 @@ function ResumeModalSheet({ onClose }: { onClose: () => void }) {
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+              <div className="flex min-w-0 flex-1 items-center gap-2.5">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
                   <FilePdf size={17} weight="bold" aria-hidden="true" />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <h2
                     id="resume-modal-title"
-                    className="text-sm font-semibold tracking-[-0.015em] text-[var(--ink-primary)]"
+                    className="truncate text-sm font-semibold tracking-[-0.015em] text-[var(--ink-primary)]"
                   >
                     {PROFILE.legalName} · Curriculum Vitae
                   </h2>
-                  <p className="font-mono text-[11px] tabular-nums text-[var(--ink-muted)]">
+                  <p className="truncate font-mono text-[10.5px] tabular-nums text-[var(--ink-muted)] sm:text-[11px]">
                     {PROFILE.resumeFileName} · 3 Pages · PDF
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex w-full items-center justify-end gap-1.5 sm:w-auto sm:gap-2">
                 <a
                   href="/api/resume?mode=newtab&source=modal"
                   onClick={(e) => {
@@ -467,15 +467,16 @@ function ResumeModalSheet({ onClose }: { onClose: () => void }) {
                   }}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-press group inline-flex items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] hover:border-[var(--accent-border)] hover:text-[var(--accent-deep)]"
+                  className="btn-press group inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] hover:border-[var(--accent-border)] hover:text-[var(--accent-deep)] sm:flex-none sm:px-3"
                 >
                   <ArrowSquareOut
                     size={14}
                     weight="bold"
-                    className="hover-nudge-ne"
+                    className="hover-nudge-ne shrink-0"
                     aria-hidden="true"
                   />
-                  Open in New Tab
+                  <span className="sm:hidden">New Tab</span>
+                  <span className="hidden sm:inline">Open in New Tab</span>
                 </a>
                 <a
                   href="/api/resume?mode=download&source=modal"
@@ -486,21 +487,23 @@ function ResumeModalSheet({ onClose }: { onClose: () => void }) {
                     );
                   }}
                   download={PROFILE.resumeFileName}
-                  className="btn-press inline-flex items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-3 py-1.5 text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)]"
+                  className="btn-press inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] sm:flex-none sm:px-3"
                 >
                   <DownloadSimple
                     size={14}
                     weight="bold"
+                    className="shrink-0"
                     aria-hidden="true"
                   />
-                  Download PDF
+                  <span className="sm:hidden">Download</span>
+                  <span className="hidden sm:inline">Download PDF</span>
                 </a>
                 <button
                   ref={closeBtnRef}
                   type="button"
                   onClick={onClose}
                   aria-label="Close resume viewer"
-                  className="btn-press ml-0.5 inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+                  className="btn-press ml-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
                 >
                   <X size={16} weight="bold" aria-hidden="true" />
                 </button>

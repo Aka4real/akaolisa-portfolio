@@ -99,21 +99,21 @@ export function LogsAndErrorsView({
   }, [data.recentLogs, search, category, severity]);
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-5 sm:space-y-6">
       {/* Structured Event Log Explorer */}
-      <section className="surface-elevated rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
-          <div>
+      <section className="surface-elevated min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5">
+        <div className="flex flex-col gap-3 border-b border-[var(--border-hairline)] pb-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="min-w-0">
             <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
               Unified Telemetry &amp; Event Log Explorer
             </h2>
             <p className="font-mono text-[11px] text-[var(--ink-muted)]">
-              Showing {filteredLogs.length} of {data.recentLogs.length} recent structured events · Click any row to expand JSON metadata
+              Showing {filteredLogs.length} of {data.recentLogs.length} recent structured events · Tap any row to expand JSON metadata
             </p>
           </div>
           <a
             href="/api/admin/export?type=events_csv"
-            className="btn-press inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-[11px] font-medium text-[var(--ink-primary)]"
+            className="btn-press inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 font-mono text-[11px] font-medium text-[var(--ink-primary)] sm:w-auto sm:py-1.5"
           >
             <DownloadSimple size={13} weight="bold" />
             Export Events CSV
@@ -121,8 +121,8 @@ export function LogsAndErrorsView({
         </div>
 
         {/* Filter Bar */}
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <div className="relative min-w-[220px] flex-1 max-w-md">
+        <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="relative w-full md:min-w-[220px] md:max-w-md md:flex-1">
             <MagnifyingGlass
               size={14}
               className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[var(--ink-muted)]"
@@ -132,39 +132,41 @@ export function LogsAndErrorsView({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Filter logs by IP, path, label, browser, JSON..."
-              className="w-full rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] py-1.5 pr-3 pl-8 text-xs text-[var(--ink-primary)] focus:border-[var(--accent)] focus:outline-none"
+              className="w-full min-w-0 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] py-2 pr-3 pl-8 text-xs text-[var(--ink-primary)] focus:border-[var(--accent)] focus:outline-none sm:py-1.5"
             />
           </div>
 
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value as CategoryFilter)}
-            className="rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-xs text-[var(--ink-primary)]"
-          >
-            <option value="all">Category: All</option>
-            <option value="pages">Page Views &amp; Exits</option>
-            <option value="resume">Resume Events</option>
-            <option value="ai">AI Assistant</option>
-            <option value="contact">Contact &amp; Copies</option>
-            <option value="outbound">Outbound Links</option>
-            <option value="vitals">Web Vitals</option>
-            <option value="errors">Errors &amp; 404s</option>
-            <option value="security">Security Events</option>
-          </select>
+          <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
+            <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value as CategoryFilter)}
+              className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 font-mono text-xs text-[var(--ink-primary)] sm:w-auto sm:py-1.5"
+            >
+              <option value="all">Category: All</option>
+              <option value="pages">Page Views &amp; Exits</option>
+              <option value="resume">Resume Events</option>
+              <option value="ai">AI Assistant</option>
+              <option value="contact">Contact &amp; Copies</option>
+              <option value="outbound">Outbound Links</option>
+              <option value="vitals">Web Vitals</option>
+              <option value="errors">Errors &amp; 404s</option>
+              <option value="security">Security Events</option>
+            </select>
 
-          <select
-            value={severity}
-            onChange={(e) =>
-              setSeverity(e.target.value as TelemetrySeverity | "all")
-            }
-            className="rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-xs text-[var(--ink-primary)]"
-          >
-            <option value="all">Severity: All</option>
-            <option value="info">Info</option>
-            <option value="success">Success</option>
-            <option value="warn">Warning</option>
-            <option value="error">Error</option>
-          </select>
+            <select
+              value={severity}
+              onChange={(e) =>
+                setSeverity(e.target.value as TelemetrySeverity | "all")
+              }
+              className="w-full min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 font-mono text-xs text-[var(--ink-primary)] sm:w-auto sm:py-1.5"
+            >
+              <option value="all">Severity: All</option>
+              <option value="info">Info</option>
+              <option value="success">Success</option>
+              <option value="warn">Warning</option>
+              <option value="error">Error</option>
+            </select>
+          </div>
         </div>
 
         {/* Log Rows */}
@@ -179,27 +181,57 @@ export function LogsAndErrorsView({
               return (
                 <div
                   key={ev.id}
-                  className="rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+                  className="min-w-0 rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
                 >
                   <button
                     type="button"
                     onClick={() => setExpandedId(isOpen ? null : ev.id)}
-                    className="grid w-full grid-cols-12 items-center gap-2 px-3 py-2 text-left text-xs hover:bg-[var(--bg-subtle)]/60"
+                    className="block w-full px-3 py-2.5 text-left text-xs hover:bg-[var(--bg-subtle)]/60 sm:grid sm:grid-cols-12 sm:items-center sm:gap-2 sm:py-2"
                   >
-                    <span className="col-span-4 font-mono text-[10.5px] tabular-nums text-[var(--ink-muted)] sm:col-span-2">
+                    {/* Mobile Compact Row Header (< sm) */}
+                    <div className="space-y-1 sm:hidden">
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`inline-block rounded border px-1.5 py-0.5 font-mono text-[9.5px] font-medium ${getSeverityStyle(ev.severity)}`}
+                        >
+                          {formatEventTypeLabel(ev.type)}
+                        </span>
+                        <span className="shrink-0 font-mono text-[10px] tabular-nums text-[var(--ink-muted)]">
+                          {formatDateTime(ev.timestamp)}
+                        </span>
+                      </div>
+                      <p className="line-clamp-2 break-words text-[var(--ink-primary)]">
+                        {ev.label || ev.path}
+                      </p>
+                      <div className="flex items-center justify-between gap-2 font-mono text-[10px] text-[var(--ink-muted)]">
+                        <span className="min-w-0 truncate font-semibold tabular-nums text-[var(--accent-deep)]">
+                          {ev.ip}
+                        </span>
+                        <span className="max-w-[55%] shrink-0 truncate">
+                          {ev.path}
+                          {ev.latencyMs ? ` · ${ev.latencyMs}ms` : ""}
+                          {ev.durationMs
+                            ? ` · ${formatDurationMs(ev.durationMs)}`
+                            : ""}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Tablet / Desktop 12-Col Row (>= sm) */}
+                    <span className="hidden font-mono text-[10.5px] tabular-nums text-[var(--ink-muted)] sm:col-span-2 sm:block">
                       {formatDateTime(ev.timestamp)}
                     </span>
-                    <div className="col-span-4 sm:col-span-2">
+                    <div className="hidden sm:col-span-2 sm:block">
                       <span
                         className={`inline-block rounded border px-1.5 py-0.5 font-mono text-[9.5px] font-medium ${getSeverityStyle(ev.severity)}`}
                       >
                         {formatEventTypeLabel(ev.type)}
                       </span>
                     </div>
-                    <span className="col-span-4 truncate font-mono text-[11px] font-semibold tabular-nums text-[var(--accent-deep)] sm:col-span-2">
+                    <span className="hidden truncate font-mono text-[11px] font-semibold tabular-nums text-[var(--accent-deep)] sm:col-span-2 sm:block">
                       {ev.ip}
                     </span>
-                    <span className="col-span-12 truncate text-[var(--ink-primary)] sm:col-span-4">
+                    <span className="hidden truncate text-[var(--ink-primary)] sm:col-span-4 sm:block">
                       {ev.label || ev.path}
                     </span>
                     <span className="hidden truncate text-right font-mono text-[10.5px] text-[var(--ink-muted)] sm:col-span-2 sm:block">
@@ -212,9 +244,9 @@ export function LogsAndErrorsView({
                   </button>
 
                   {isOpen && (
-                    <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-subtle)]/60 p-3 text-xs">
+                    <div className="min-w-0 border-t border-[var(--border-hairline)] bg-[var(--bg-subtle)]/60 p-3 text-xs">
                       <div className="mb-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
-                        <span className="text-[var(--ink-secondary)]">
+                        <span className="break-words text-[var(--ink-secondary)]">
                           {countryFlag(ev.geo.country)} {ev.geo.city},{" "}
                           {ev.geo.countryName} · {ev.device.browser} on{" "}
                           {ev.device.os} ({ev.device.trafficClass})
@@ -222,12 +254,12 @@ export function LogsAndErrorsView({
                         <button
                           type="button"
                           onClick={() => onSelectIp(ev.ip)}
-                          className="font-medium text-[var(--accent-deep)] hover:underline"
+                          className="shrink-0 font-medium text-[var(--accent-deep)] hover:underline"
                         >
                           Inspect IP Dossier ({ev.ip}) →
                         </button>
                       </div>
-                      <pre className="max-h-56 overflow-auto rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 font-mono text-[10.5px] leading-relaxed text-[var(--ink-secondary)]">
+                      <pre className="max-h-56 max-w-full overflow-x-auto overflow-y-auto rounded-[var(--radius-xs)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 font-mono text-[10.5px] leading-relaxed text-[var(--ink-secondary)]">
                         {JSON.stringify(ev, null, 2)}
                       </pre>
                     </div>
@@ -241,10 +273,10 @@ export function LogsAndErrorsView({
 
       {/* Dedicated Client Runtime Errors & 404 Scanner Probes */}
       <div className="grid gap-5 lg:grid-cols-2">
-        <section className="surface-elevated rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5">
+        <section className="surface-elevated min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5">
           <div className="mb-3 flex items-center gap-2">
-            <Bug size={16} weight="bold" className="text-[var(--status-danger)]" />
-            <div>
+            <Bug size={16} weight="bold" className="shrink-0 text-[var(--status-danger)]" />
+            <div className="min-w-0">
               <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
                 Runtime &amp; Client JS Errors ({data.errors.length})
               </h3>
@@ -263,24 +295,24 @@ export function LogsAndErrorsView({
               {data.errors.map((err) => (
                 <div
                   key={err.id}
-                  className="rounded-[var(--radius-sm)] border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)]/50 p-3 text-xs"
+                  className="min-w-0 rounded-[var(--radius-sm)] border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)]/50 p-3 text-xs"
                 >
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => onSelectIp(err.ip)}
-                      className="font-mono text-[11px] font-semibold text-[var(--accent-deep)] hover:underline"
+                      className="break-all font-mono text-[11px] font-semibold text-[var(--accent-deep)] hover:underline"
                     >
                       {err.ip}
                     </button>
-                    <span className="font-mono text-[10px] text-[var(--ink-muted)]">
+                    <span className="shrink-0 font-mono text-[10px] text-[var(--ink-muted)]">
                       {formatDateTime(err.timestamp)}
                     </span>
                   </div>
-                  <p className="mt-1 font-medium text-[var(--status-danger)]">
+                  <p className="mt-1 break-words font-medium text-[var(--status-danger)]">
                     {err.label}
                   </p>
-                  <p className="mt-0.5 font-mono text-[10.5px] text-[var(--ink-muted)]">
+                  <p className="mt-0.5 break-all font-mono text-[10.5px] text-[var(--ink-muted)]">
                     Route: {err.path} · {err.device.browser}/{err.device.os}
                   </p>
                 </div>
@@ -289,14 +321,14 @@ export function LogsAndErrorsView({
           )}
         </section>
 
-        <section className="surface-elevated rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-5">
+        <section className="surface-elevated min-w-0 rounded-[var(--radius-md)] border border-[var(--border-hairline)] p-4 sm:p-5">
           <div className="mb-3 flex items-center gap-2">
             <ShieldWarning
               size={16}
               weight="bold"
-              className="text-[var(--status-warning)]"
+              className="shrink-0 text-[var(--status-warning)]"
             />
-            <div>
+            <div className="min-w-0">
               <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
                 404 Not Found &amp; Scanner Probes ({data.notFounds.length})
               </h3>
@@ -315,15 +347,15 @@ export function LogsAndErrorsView({
               {data.notFounds.map((nf) => (
                 <div
                   key={nf.path}
-                  className="flex items-center justify-between gap-3 py-2.5 text-xs"
+                  className="flex items-start justify-between gap-3 py-2.5 text-xs"
                 >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <code className="truncate font-mono text-xs font-medium text-[var(--ink-primary)]">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <code className="break-all font-mono text-xs font-medium text-[var(--ink-primary)]">
                         {nf.path}
                       </code>
                       {nf.suspicious && (
-                        <span className="rounded border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] px-1.5 py-0.5 font-mono text-[9.5px] font-semibold text-[var(--status-danger)]">
+                        <span className="shrink-0 rounded border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] px-1.5 py-0.5 font-mono text-[9.5px] font-semibold text-[var(--status-danger)]">
                           SCANNER PROBE
                         </span>
                       )}
@@ -333,7 +365,7 @@ export function LogsAndErrorsView({
                       <button
                         type="button"
                         onClick={() => onSelectIp(nf.sampleIp)}
-                        className="text-[var(--accent-deep)] hover:underline"
+                        className="break-all text-[var(--accent-deep)] hover:underline"
                       >
                         {nf.sampleIp}
                       </button>{" "}

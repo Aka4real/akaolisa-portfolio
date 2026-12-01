@@ -78,8 +78,8 @@ export function AdminLoginView({
   }
 
   return (
-    <div className="flex min-h-screen flex-col justify-between bg-[var(--bg-canvas)] px-4 py-8 sm:px-6">
-      <div className="mx-auto flex w-full max-w-5xl items-center justify-between">
+    <div className="flex min-h-dvh w-full max-w-full flex-col justify-between overflow-x-clip bg-[var(--bg-canvas)] px-4 py-6 sm:px-6 sm:py-8">
+      <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2">
         <Link
           href="/"
           className="btn-press inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
@@ -88,22 +88,22 @@ export function AdminLoginView({
           Return to Portfolio
         </Link>
 
-        <span className="font-mono text-[11px] tabular-nums text-[var(--ink-muted)]">
+        <span className="break-all font-mono text-[11px] tabular-nums text-[var(--ink-muted)]">
           Client IP: {authStatus.viewerIp}
         </span>
       </div>
 
-      <main className="mx-auto my-8 w-full max-w-md">
-        <div className="surface-elevated rounded-[var(--radius-lg)] border border-[var(--border-hairline)] p-6 sm:p-8">
+      <main className="mx-auto my-6 w-full max-w-md sm:my-8">
+        <div className="surface-elevated rounded-[var(--radius-lg)] border border-[var(--border-hairline)] p-5 sm:p-8">
           <div className="flex items-center gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] font-mono text-xs font-semibold text-[var(--ink-inverse)]">
               {PROFILE.monogram}
             </span>
-            <div>
-              <h1 className="text-lg font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">
+            <div className="min-w-0">
+              <h1 className="text-base font-semibold tracking-[-0.02em] text-[var(--ink-primary)] sm:text-lg">
                 OXAKALABS Telemetry &amp; Admin
               </h1>
-              <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--ink-muted)] sm:text-[11px]">
                 Mission Control · Restricted Access
               </p>
             </div>
@@ -117,7 +117,7 @@ export function AdminLoginView({
                   weight="bold"
                   className="mt-0.5 shrink-0"
                 />
-                <div className="space-y-2">
+                <div className="min-w-0 space-y-2">
                   <p className="font-semibold">
                     Production Security Lock Active
                   </p>
@@ -137,8 +137,8 @@ export function AdminLoginView({
 
           {authStatus.config.devFallbackActive && (
             <div className="mt-6 rounded-[var(--radius-md)] border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] p-3.5 text-xs text-[var(--status-warning)]">
-              <div className="flex items-start justify-between gap-3">
-                <div className="space-y-1">
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between">
+                <div className="min-w-0 space-y-1">
                   <p className="font-semibold">Local Development Fallback</p>
                   <p className="leading-relaxed text-[var(--ink-secondary)]">
                     <code className="font-mono">ADMIN_PASSWORD</code> is not set
@@ -152,7 +152,7 @@ export function AdminLoginView({
                 <button
                   type="button"
                   onClick={() => setPassword("oxakalabs-dev-admin")}
-                  className="btn-press shrink-0 rounded-[var(--radius-xs)] border border-[var(--status-warning-border)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--status-warning)] hover:bg-[var(--status-warning)] hover:text-white"
+                  className="btn-press shrink-0 self-start rounded-[var(--radius-xs)] border border-[var(--status-warning-border)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-[11px] font-medium text-[var(--status-warning)] hover:bg-[var(--status-warning)] hover:text-white sm:py-1"
                 >
                   Autofill
                 </button>
@@ -176,7 +176,7 @@ export function AdminLoginView({
                 disabled={authStatus.config.lockedOutUnconfigured}
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="w-full rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-ring)] focus:outline-none disabled:opacity-50"
+                className="w-full min-w-0 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-ring)] focus:outline-none disabled:opacity-50"
               />
             </div>
 
@@ -197,7 +197,7 @@ export function AdminLoginView({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter admin passphrase"
-                  className="w-full rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] py-2.5 pr-10 pl-3.5 text-sm text-[var(--ink-primary)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-ring)] focus:outline-none disabled:opacity-50"
+                  className="w-full min-w-0 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] py-2.5 pr-10 pl-3.5 text-sm text-[var(--ink-primary)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-ring)] focus:outline-none disabled:opacity-50"
                 />
                 <button
                   type="button"
@@ -215,7 +215,7 @@ export function AdminLoginView({
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="h-3.5 w-3.5 rounded border-[var(--border-strong)] accent-[var(--accent)]"
+                className="h-4 w-4 shrink-0 rounded border-[var(--border-strong)] accent-[var(--accent)] sm:h-3.5 sm:w-3.5"
               />
               <span>Keep signed in on this device for 7 days</span>
             </label>
@@ -230,7 +230,7 @@ export function AdminLoginView({
                   weight="bold"
                   className="mt-0.5 shrink-0"
                 />
-                <span>{error}</span>
+                <span className="break-words">{error}</span>
               </div>
             )}
 
@@ -248,20 +248,20 @@ export function AdminLoginView({
             </button>
           </form>
 
-          <div className="mt-6 flex items-center justify-between border-t border-[var(--border-hairline)] pt-4 font-mono text-[10.5px] text-[var(--ink-muted)]">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-4 font-mono text-[10.5px] text-[var(--ink-muted)]">
             <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck size={13} className="text-[var(--status-positive)]" />
+              <ShieldCheck size={13} className="shrink-0 text-[var(--status-positive)]" />
               HMAC-SHA256 HttpOnly Cookie
             </span>
             <span className="inline-flex items-center gap-1">
-              <TerminalWindow size={12} />
+              <TerminalWindow size={12} className="shrink-0" />
               Audit Logged
             </span>
           </div>
         </div>
       </main>
 
-      <footer className="mx-auto flex w-full max-w-5xl items-center justify-between font-mono text-[11px] text-[var(--ink-muted)]">
+      <footer className="mx-auto flex w-full max-w-5xl flex-col items-center justify-between gap-1 text-center font-mono text-[11px] text-[var(--ink-muted)] sm:flex-row sm:text-left">
         <span>{PROFILE.legalName} · OXAKALABS Observability</span>
         <span>noindex · no-store</span>
       </footer>

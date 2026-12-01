@@ -691,7 +691,7 @@ function AiAssistantDrawerSheet({
         onPointerUp={(e) => finishDrag(e, false)}
         onPointerCancel={(e) => finishDrag(e, true)}
         onLostPointerCapture={(e) => finishDrag(e, true)}
-        className={`relative z-10 flex h-full w-full max-w-md flex-col border-l border-[var(--border-hairline)] bg-[var(--bg-canvas)] shadow-[var(--shadow-float)] ${
+        className={`relative z-10 flex h-dvh w-full max-w-full flex-col border-l border-[var(--border-hairline)] bg-[var(--bg-canvas)] shadow-[var(--shadow-float)] sm:max-w-md ${
           isDragging ? "select-none" : ""
         }`}
       >
@@ -715,29 +715,29 @@ function AiAssistantDrawerSheet({
         <div
           data-drawer-drag-handle="true"
           style={{ touchAction: prefersReduced ? undefined : "none" }}
-          className={`chrome-surface absolute inset-x-0 top-0 z-20 flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-4 ${
+          className={`chrome-surface absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-4 py-3.5 sm:px-5 sm:py-4 ${
             prefersReduced ? "" : "cursor-grab active:cursor-grabbing"
           }`}
         >
-          <div className="flex items-center gap-2.5">
+          <div className="flex min-w-0 items-center gap-2.5">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
               <Sparkle size={15} weight="bold" aria-hidden="true" />
             </span>
-            <div>
+            <div className="min-w-0">
               <h2
                 id="ai-drawer-title"
-                className="text-sm font-semibold tracking-[-0.015em] text-[var(--ink-primary)]"
+                className="truncate text-sm font-semibold tracking-[-0.015em] text-[var(--ink-primary)]"
               >
                 Ask About Akaolisa
               </h2>
-              <p className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--ink-muted)]">
-                <TerminalWindow size={12} weight="bold" aria-hidden="true" />
-                {statusLabel}
+              <p className="flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.04em] text-[var(--ink-muted)] sm:text-[11px]">
+                <TerminalWindow size={12} weight="bold" aria-hidden="true" className="shrink-0" />
+                <span className="truncate">{statusLabel}</span>
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1.5">
             {messages.length > 1 && (
               <button
                 type="button"
@@ -776,7 +776,7 @@ function AiAssistantDrawerSheet({
         {/* Full-height message scroll viewport flowing behind translucent header & footer */}
         <div
           ref={scrollRef}
-          className="h-full space-y-4 overflow-y-auto px-5 pt-[88px] pb-[132px]"
+          className="h-full space-y-4 overflow-x-hidden overflow-y-auto px-3.5 pt-[82px] pb-[138px] sm:px-5 sm:pt-[88px] sm:pb-[132px]"
         >
           {messages.map((msg) => {
             const isWelcome = msg.id === WELCOME_MESSAGE.id;
@@ -809,8 +809,8 @@ function AiAssistantDrawerSheet({
                 }}
                 className={
                   msg.role === "user"
-                    ? "ml-8 rounded-[var(--radius-md)] bg-[var(--bg-inverse)] px-3.5 py-2.5 text-[13px] leading-relaxed text-[var(--ink-inverse)] shadow-[var(--shadow-surface)]"
-                    : "surface-elevated mr-4 rounded-[var(--radius-md)] px-4 py-3 text-[13px] leading-relaxed text-[var(--ink-primary)]"
+                    ? "ml-5 min-w-0 break-words rounded-[var(--radius-md)] bg-[var(--bg-inverse)] px-3.5 py-2.5 text-[13px] leading-relaxed text-[var(--ink-inverse)] shadow-[var(--shadow-surface)] sm:ml-8"
+                    : "surface-elevated mr-1 min-w-0 break-words rounded-[var(--radius-md)] px-3.5 py-3 text-[13px] leading-relaxed text-[var(--ink-primary)] sm:mr-4 sm:px-4"
                 }
               >
                 {msg.role === "assistant" ? (
@@ -911,7 +911,7 @@ function AiAssistantDrawerSheet({
                   : { duration: 0.18, ease: EASE_OUT_EXPO }
               }
               style={{ transformOrigin: "0% 100%" }}
-              className="surface-elevated mr-12 flex items-center gap-2.5 rounded-[var(--radius-md)] px-4 py-3 font-mono text-[11px] text-[var(--ink-muted)]"
+              className="surface-elevated mr-6 flex items-center gap-2.5 rounded-[var(--radius-md)] px-3.5 py-3 font-mono text-[11px] text-[var(--ink-muted)] sm:mr-12 sm:px-4"
             >
               <span
                 className="inline-flex items-center gap-1"
@@ -939,7 +939,7 @@ function AiAssistantDrawerSheet({
                   )
                 )}
               </span>
-              <span>
+              <span className="truncate">
                 {geminiEnabled
                   ? `Synthesizing with ${displayModelLabel}...`
                   : "Querying verified dossier..."}
@@ -975,7 +975,7 @@ function AiAssistantDrawerSheet({
             e.preventDefault();
             onSubmitQuestion(input);
           }}
-          className="chrome-surface absolute inset-x-0 bottom-0 z-20 border-t border-[var(--border-hairline)] p-4 shadow-[var(--shadow-inset-highlight)]"
+          className="chrome-surface absolute inset-x-0 bottom-0 z-20 border-t border-[var(--border-hairline)] px-3.5 pt-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))] shadow-[var(--shadow-inset-highlight)] sm:p-4"
         >
           {/* Subtle upward edge fade above floating footer chrome */}
           <div
@@ -989,8 +989,8 @@ function AiAssistantDrawerSheet({
               value={input}
               maxLength={4000}
               onChange={(e) => onInputChange(e.target.value)}
-              placeholder="Ask about projects, check availability, or relay a request..."
-              className="flex-1 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition-[border-color,box-shadow] duration-150 focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-ring)] focus:outline-none"
+              placeholder="Ask about projects, availability, or relay..."
+              className="min-w-0 flex-1 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition-[border-color,box-shadow] duration-150 focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-ring)] focus:outline-none"
             />
             <button
               type="submit"
@@ -1001,7 +1001,7 @@ function AiAssistantDrawerSheet({
               <PaperPlaneRight size={16} weight="bold" aria-hidden="true" />
             </button>
           </div>
-          <p className="mt-2 font-mono text-[11px] text-[var(--ink-muted)]">
+          <p className="mt-2 truncate font-mono text-[10.5px] text-[var(--ink-muted)] sm:text-[11px]">
             {geminiEnabled
               ? `Grounded dossier + live schedule concierge · ${displayModelLabel}`
               : "Live Schedule Book + Deterministic Grounded Dossier Index"}
