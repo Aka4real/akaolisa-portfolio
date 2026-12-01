@@ -1030,12 +1030,12 @@ export function AdminDashboard() {
             })}
           </div>
 
-          {/* Standalone 5th Dock Pod (All Tools) */}
+          {/* Standalone 5th Dock Pod (Tools) */}
           <div className="chrome-surface pointer-events-auto flex shrink-0 rounded-full border border-[var(--border-strong)] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),var(--shadow-float)]">
             <button
               type="button"
               onClick={() => setMobileNavOpen(true)}
-              className={`btn-press relative flex w-[68px] flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5 text-[10.5px] font-medium transition-colors sm:w-[76px] ${
+              className={`btn-press relative flex w-[62px] flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5 text-[10.5px] font-medium transition-colors sm:w-[72px] ${
                 isSecondaryTabActive
                   ? "bg-[var(--accent-soft)] text-[var(--accent-deep)]"
                   : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -1050,7 +1050,7 @@ export function AdminDashboard() {
                   <span className="absolute -top-1 -right-1.5 h-2 w-2 rounded-full bg-[var(--status-danger)]" />
                 )}
               </span>
-              <span className="truncate font-mono text-[10px]">All Tools</span>
+              <span className="truncate font-mono text-[10px]">Tools</span>
             </button>
           </div>
         </div>
