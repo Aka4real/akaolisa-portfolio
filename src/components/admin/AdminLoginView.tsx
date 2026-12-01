@@ -12,6 +12,8 @@ import {
   WarningCircle,
 } from "@phosphor-icons/react";
 import { PROFILE } from "@/data/profile";
+import { AdminAppearanceControl } from "./AdminAppearanceControl";
+import { useAdminTheme } from "./AdminThemeProvider";
 
 export interface AdminAuthStatusPayload {
   authenticated: boolean;
@@ -37,6 +39,7 @@ export function AdminLoginView({
   authStatus,
   onAuthenticated,
 }: AdminLoginViewProps) {
+  const { resolvedTheme, surface, accent } = useAdminTheme();
   const [username, setUsername] = useState(
     authStatus.config.expectedUsername || "admin"
   );
@@ -78,8 +81,13 @@ export function AdminLoginView({
   }
 
   return (
-    <div className="flex min-h-dvh w-full max-w-full flex-col justify-between overflow-x-clip bg-[var(--bg-canvas)] px-4 py-6 sm:px-6 sm:py-8">
-      <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2">
+    <div
+      data-admin-resolved={resolvedTheme}
+      data-admin-surface={surface}
+      data-admin-accent={accent}
+      className="admin-theme-root flex min-h-dvh w-full max-w-full flex-col justify-between overflow-x-clip bg-[var(--bg-canvas)] px-4 py-6 text-[var(--ink-primary)] sm:px-6 sm:py-8"
+    >
+      <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2.5">
         <Link
           href="/"
           className="btn-press inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
@@ -88,9 +96,12 @@ export function AdminLoginView({
           Return to Portfolio
         </Link>
 
-        <span className="break-all font-mono text-[11px] tabular-nums text-[var(--ink-muted)]">
-          Client IP: {authStatus.viewerIp}
-        </span>
+        <div className="flex flex-wrap items-center justify-end gap-2.5">
+          <AdminAppearanceControl variant="compact" />
+          <span className="break-all font-mono text-[11px] tabular-nums text-[var(--ink-muted)]">
+            Client IP: {authStatus.viewerIp}
+          </span>
+        </div>
       </div>
 
       <main className="mx-auto my-6 w-full max-w-md sm:my-8">
@@ -152,7 +163,7 @@ export function AdminLoginView({
                 <button
                   type="button"
                   onClick={() => setPassword("oxakalabs-dev-admin")}
-                  className="btn-press shrink-0 self-start rounded-[var(--radius-xs)] border border-[var(--status-warning-border)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-[11px] font-medium text-[var(--status-warning)] hover:bg-[var(--status-warning)] hover:text-white sm:py-1"
+                  className="btn-press shrink-0 self-start rounded-[var(--radius-xs)] border border-[var(--status-warning-border)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-[11px] font-medium text-[var(--status-warning)] hover:bg-[var(--status-warning-solid)] hover:text-white sm:py-1"
                 >
                   Autofill
                 </button>
@@ -241,7 +252,7 @@ export function AdminLoginView({
                 authStatus.config.lockedOutUnconfigured ||
                 !password
               }
-              className="btn-press flex w-full items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-4 py-2.5 text-sm font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50"
+              className="btn-press flex w-full items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-4 py-2.5 text-sm font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent-solid)] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
             >
               <LockKey size={16} weight="bold" aria-hidden="true" />
               {submitting ? "Verifying session..." : "Unlock Mission Control"}

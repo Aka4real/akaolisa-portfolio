@@ -211,7 +211,7 @@ export function AiRoutingView({
               type="button"
               disabled={probingGemini}
               onClick={onRunGeminiProbe}
-              className="btn-press inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-3.5 py-2.5 text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] disabled:opacity-50 sm:w-auto sm:py-2"
+              className="btn-press inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-3.5 py-2.5 text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent-solid)] hover:text-white disabled:opacity-50 sm:w-auto sm:py-2"
             >
               <ArrowsClockwise
                 size={14}
@@ -615,7 +615,7 @@ export function AiRoutingView({
               type="button"
               disabled={savingOverride}
               onClick={applyOverride}
-              className="btn-press w-full rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-4 py-2.5 text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] disabled:opacity-50 sm:py-2"
+              className="btn-press w-full rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-4 py-2.5 text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent-solid)] hover:text-white disabled:opacity-50 sm:py-2"
             >
               {savingOverride
                 ? "Applying Routing Policy..."

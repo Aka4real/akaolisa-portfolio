@@ -600,7 +600,7 @@ export function ScheduleAndRelayView({
                   <span
                     className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums ${
                       active
-                        ? "bg-white/20 text-white"
+                        ? "bg-[var(--ink-inverse)]/18 text-[var(--ink-inverse)]"
                         : "bg-[var(--accent-soft)] text-[var(--accent-deep)]"
                     }`}
                   >
@@ -851,7 +851,7 @@ export function ScheduleAndRelayView({
                                     "confirmed"
                                   )
                                 }
-                                className="btn-press rounded-[var(--radius-xs)] bg-[var(--status-positive)] px-2.5 py-1.5 font-mono text-[10.5px] font-semibold text-white sm:py-1"
+                                className="btn-press rounded-[var(--radius-xs)] bg-[var(--status-positive-solid)] px-2.5 py-1.5 font-mono text-[10.5px] font-semibold text-white sm:py-1"
                               >
                                 Confirm Hold
                               </button>
@@ -1000,7 +1000,7 @@ export function ScheduleAndRelayView({
                             (replyDrafts[relay.id] ?? "").trim().length < 2
                           }
                           onClick={() => handleRelayReply(relay)}
-                          className="btn-press inline-flex w-full shrink-0 items-center justify-center gap-1 rounded-[var(--radius-xs)] bg-[var(--bg-inverse)] px-3 py-2 font-mono text-[10.5px] font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] disabled:opacity-45 sm:w-auto sm:py-1.5"
+                          className="btn-press inline-flex w-full shrink-0 items-center justify-center gap-1 rounded-[var(--radius-xs)] bg-[var(--bg-inverse)] px-3 py-2 font-mono text-[10.5px] font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent-solid)] hover:text-white disabled:opacity-45 sm:w-auto sm:py-1.5"
                         >
                           <PaperPlaneTilt size={12} weight="bold" />
                           Reply
@@ -1044,7 +1044,7 @@ export function ScheduleAndRelayView({
               <button
                 type="button"
                 onClick={() => setShowManualForm((prev) => !prev)}
-                className="btn-press inline-flex w-full items-center justify-center gap-1 rounded-[var(--radius-xs)] bg-[var(--bg-inverse)] px-3 py-2 font-mono text-[11px] font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] sm:w-auto sm:py-1.5"
+                className="btn-press inline-flex w-full items-center justify-center gap-1 rounded-[var(--radius-xs)] bg-[var(--bg-inverse)] px-3 py-2 font-mono text-[11px] font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent-solid)] hover:text-white sm:w-auto sm:py-1.5"
               >
                 <Plus size={12} weight="bold" />
                 Add Manual Block / Meeting
@@ -1284,7 +1284,7 @@ export function ScheduleAndRelayView({
                               onClick={() =>
                                 handleBookingTransition(booking, "confirmed")
                               }
-                              className="btn-press inline-flex flex-1 items-center justify-center gap-1 rounded-[var(--radius-xs)] bg-[var(--status-positive)] px-3 py-2 font-mono text-[11px] font-semibold text-white sm:flex-none sm:py-1.5"
+                              className="btn-press inline-flex flex-1 items-center justify-center gap-1 rounded-[var(--radius-xs)] bg-[var(--status-positive-solid)] px-3 py-2 font-mono text-[11px] font-semibold text-white sm:flex-none sm:py-1.5"
                             >
                               <CheckCircle size={13} weight="bold" />
                               Confirm
@@ -1578,7 +1578,7 @@ export function ScheduleAndRelayView({
               <button
                 type="submit"
                 disabled={busyAction}
-                className="btn-press w-full rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-4 py-2.5 font-mono text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] disabled:opacity-50 sm:w-auto sm:py-2"
+                className="btn-press w-full rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-4 py-2.5 font-mono text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent-solid)] hover:text-white disabled:opacity-50 sm:w-auto sm:py-2"
               >
                 Save Schedule Book
               </button>
@@ -1822,7 +1822,7 @@ export function ScheduleAndRelayView({
               <button
                 type="submit"
                 disabled={busyAction}
-                className="btn-press w-full rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-4 py-2.5 font-mono text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] sm:w-auto sm:py-2"
+                className="btn-press w-full rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-4 py-2.5 font-mono text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent-solid)] hover:text-white sm:w-auto sm:py-2"
               >
                 Save Calendly URL
               </button>

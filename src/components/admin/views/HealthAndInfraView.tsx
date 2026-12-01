@@ -99,7 +99,7 @@ export function HealthAndInfraView({
               type="button"
               disabled={probingHealth}
               onClick={() => onRunHealthProbe(true)}
-              className="btn-press inline-flex w-full items-center justify-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-3.5 py-2.5 text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] disabled:opacity-50 sm:w-auto sm:py-2"
+              className="btn-press inline-flex w-full items-center justify-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-3.5 py-2.5 text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent-solid)] hover:text-white disabled:opacity-50 sm:w-auto sm:py-2"
             >
               <Sparkle size={14} weight="bold" />
               Full Probe + Gemini API
@@ -329,7 +329,7 @@ export function HealthAndInfraView({
               type="button"
               disabled={probingHealth}
               onClick={() => onRunHealthProbe(true)}
-              className="btn-press mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-3.5 py-2.5 text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] sm:w-auto sm:py-2"
+              className="btn-press mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--bg-inverse)] px-3.5 py-2.5 text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent-solid)] hover:text-white sm:w-auto sm:py-2"
             >
               <ArrowsClockwise size={13} weight="bold" />
               Run First Full Endpoint + Gemini Probe

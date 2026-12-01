@@ -361,7 +361,7 @@ export function InquiriesAndOpsView({
                       );
                       setConfirmReset(false);
                     }}
-                    className="rounded bg-[var(--status-danger)] px-2 py-1 font-mono text-[10.5px] font-semibold text-white"
+                    className="rounded bg-[var(--status-danger-solid)] px-2 py-1 font-mono text-[10.5px] font-semibold text-white"
                   >
                     Yes, Reset
                   </button>

@@ -405,7 +405,7 @@ export function IpForensicDrawer({
                         type="button"
                         disabled={saving}
                         onClick={() => handleSaveAnnotation()}
-                        className="btn-press w-full shrink-0 rounded-[var(--radius-xs)] bg-[var(--bg-inverse)] px-3 py-2 text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent)] disabled:opacity-50 sm:w-auto sm:py-1.5"
+                        className="btn-press w-full shrink-0 rounded-[var(--radius-xs)] bg-[var(--bg-inverse)] px-3 py-2 text-xs font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent-solid)] hover:text-white disabled:opacity-50 sm:w-auto sm:py-1.5"
                       >
                         {savedNotice ? "Saved" : "Save"}
                       </button>

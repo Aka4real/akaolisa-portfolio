@@ -27,6 +27,7 @@
   --chrome-bg: rgba(248, 249, 251, 0.74);
   --chrome-surface: rgba(255, 255, 255, 0.82);
   --chrome-edge: rgba(255, 255, 255, 0.72);
+  --chrome-specular: rgba(255, 255, 255, 0.85);
   --chrome-blur: 20px;
   --chrome-saturate: 180%;
   --scrim-modal: rgba(15, 20, 30, 0.38);
@@ -35,6 +36,7 @@
 
   /* Single Calibrated Cobalt Accent */
   --accent: #1D4ED8;
+  --accent-solid: #1D4ED8;
   --accent-deep: #153AA2;
   --accent-soft: #EEF3FF;
   --accent-border: rgba(29, 78, 216, 0.24);
@@ -42,12 +44,15 @@
 
   /* Semantic Status */
   --status-positive: #136F3A;
+  --status-positive-solid: #136F3A;
   --status-positive-bg: #EDF8F2;
   --status-positive-border: rgba(19, 111, 58, 0.22);
   --status-warning: #B45309;
+  --status-warning-solid: #B45309;
   --status-warning-bg: #FEF7EC;
   --status-warning-border: rgba(180, 83, 9, 0.24);
   --status-danger: #B42318;
+  --status-danger-solid: #B42318;
   --status-danger-bg: #FEF3F2;
   --status-danger-border: rgba(180, 35, 24, 0.24);
 
@@ -64,6 +69,139 @@
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
+/* ============================================================================
+ * Universal Admin Theme Scope (/admin only; public routes remain Clinical Swiss)
+ * ============================================================================ */
+
+/* Admin Light Accent Variants */
+html[data-admin-active="true"][data-admin-accent="emerald"],
+.admin-theme-root[data-admin-accent="emerald"] {
+  --accent: #059669;
+  --accent-solid: #047857;
+  --accent-deep: #065F46;
+  --accent-soft: #ECFDF5;
+  --accent-border: rgba(5, 150, 105, 0.24);
+  --accent-ring: rgba(5, 150, 105, 0.34);
+}
+
+html[data-admin-active="true"][data-admin-accent="violet"],
+.admin-theme-root[data-admin-accent="violet"] {
+  --accent: #7C3AED;
+  --accent-solid: #6D28D9;
+  --accent-deep: #5B21B6;
+  --accent-soft: #F5F3FF;
+  --accent-border: rgba(124, 58, 237, 0.24);
+  --accent-ring: rgba(124, 58, 237, 0.34);
+}
+
+html[data-admin-active="true"][data-admin-accent="amber"],
+.admin-theme-root[data-admin-accent="amber"] {
+  --accent: #D97706;
+  --accent-solid: #B45309;
+  --accent-deep: #92400E;
+  --accent-soft: #FFFBEB;
+  --accent-border: rgba(217, 119, 6, 0.26);
+  --accent-ring: rgba(217, 119, 6, 0.36);
+}
+
+/* Admin Dark Mode (Clinical Graphite Default) */
+html[data-admin-active="true"][data-admin-resolved="dark"],
+.admin-theme-root[data-admin-resolved="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #0B0F17;
+  --bg-surface: #131A26;
+  --bg-subtle: #1A2333;
+  --bg-recessed: #070A10;
+  --bg-inverse: #EEF2F6;
+  --bg-inverse-hover: #FFFFFF;
+
+  --ink-primary: #F1F5F9;
+  --ink-secondary: #B4C0D3;
+  --ink-muted: #8896AB;
+  --ink-inverse: #0B0F17;
+
+  --border-hairline: rgba(226, 232, 240, 0.09);
+  --border-strong: rgba(226, 232, 240, 0.18);
+  --shadow-surface: 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 24px -6px rgba(0, 0, 0, 0.55);
+  --shadow-surface-hover: 0 2px 6px rgba(0, 0, 0, 0.52), 0 14px 32px -8px rgba(0, 0, 0, 0.68);
+  --shadow-float: 0 16px 48px -10px rgba(0, 0, 0, 0.72), 0 2px 12px rgba(0, 0, 0, 0.45);
+  --shadow-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  --chrome-bg: rgba(11, 15, 23, 0.80);
+  --chrome-surface: rgba(19, 26, 38, 0.86);
+  --chrome-edge: rgba(226, 232, 240, 0.12);
+  --chrome-specular: rgba(255, 255, 255, 0.10);
+  --scrim-modal: rgba(2, 6, 14, 0.70);
+  --scrim-drawer: rgba(2, 6, 14, 0.58);
+
+  --accent: #60A5FA;
+  --accent-solid: #2563EB;
+  --accent-deep: #93C5FD;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --accent-border: rgba(96, 165, 250, 0.32);
+  --accent-ring: rgba(96, 165, 250, 0.42);
+
+  --status-positive: #34D399;
+  --status-positive-solid: #15803D;
+  --status-positive-bg: rgba(16, 185, 129, 0.14);
+  --status-positive-border: rgba(52, 211, 153, 0.28);
+
+  --status-warning: #FBBF24;
+  --status-warning-solid: #B45309;
+  --status-warning-bg: rgba(245, 158, 11, 0.14);
+  --status-warning-border: rgba(251, 191, 36, 0.28);
+
+  --status-danger: #F87171;
+  --status-danger-solid: #DC2626;
+  --status-danger-bg: rgba(239, 68, 68, 0.14);
+  --status-danger-border: rgba(248, 113, 113, 0.28);
+}
+
+/* Admin Dark Mode Surface Preset: True OLED Black */
+html[data-admin-active="true"][data-admin-resolved="dark"][data-admin-surface="oled"],
+.admin-theme-root[data-admin-resolved="dark"][data-admin-surface="oled"] {
+  --bg-canvas: #000000;
+  --bg-surface: #090C11;
+  --bg-subtle: #111620;
+  --bg-recessed: #000000;
+  --chrome-bg: rgba(0, 0, 0, 0.82);
+  --chrome-surface: rgba(9, 12, 17, 0.88);
+  --border-hairline: rgba(226, 232, 240, 0.10);
+  --border-strong: rgba(226, 232, 240, 0.20);
+}
+
+/* Admin Dark Mode Accent Variants */
+html[data-admin-active="true"][data-admin-resolved="dark"][data-admin-accent="emerald"],
+.admin-theme-root[data-admin-resolved="dark"][data-admin-accent="emerald"] {
+  --accent: #34D399;
+  --accent-solid: #059669;
+  --accent-deep: #6EE7B7;
+  --accent-soft: rgba(16, 185, 129, 0.16);
+  --accent-border: rgba(52, 211, 153, 0.32);
+  --accent-ring: rgba(52, 211, 153, 0.42);
+}
+
+html[data-admin-active="true"][data-admin-resolved="dark"][data-admin-accent="violet"],
+.admin-theme-root[data-admin-resolved="dark"][data-admin-accent="violet"] {
+  --accent: #A78BFA;
+  --accent-solid: #7C3AED;
+  --accent-deep: #C4B5FD;
+  --accent-soft: rgba(139, 92, 246, 0.17);
+  --accent-border: rgba(167, 139, 250, 0.32);
+  --accent-ring: rgba(167, 139, 250, 0.42);
+}
+
+html[data-admin-active="true"][data-admin-resolved="dark"][data-admin-accent="amber"],
+.admin-theme-root[data-admin-resolved="dark"][data-admin-accent="amber"] {
+  --accent: #FBBF24;
+  --accent-solid: #B45309;
+  --accent-deep: #FCD34D;
+  --accent-soft: rgba(245, 158, 11, 0.16);
+  --accent-border: rgba(251, 191, 36, 0.32);
+  --accent-ring: rgba(251, 191, 36, 0.42);
+}
+
 @media (prefers-reduced-transparency: reduce) {
   :root {
     --chrome-bg: #F8F9FB;
@@ -74,6 +212,21 @@
     --scrim-modal: rgba(15, 20, 30, 0.72);
     --scrim-drawer: rgba(15, 20, 30, 0.64);
     --blur-scrim: 0px;
+  }
+
+  html[data-admin-active="true"][data-admin-resolved="dark"],
+  .admin-theme-root[data-admin-resolved="dark"] {
+    --chrome-bg: #0B0F17;
+    --chrome-surface: #131A26;
+    --chrome-edge: rgba(226, 232, 240, 0.18);
+    --scrim-modal: rgba(2, 6, 14, 0.84);
+    --scrim-drawer: rgba(2, 6, 14, 0.76);
+  }
+
+  html[data-admin-active="true"][data-admin-resolved="dark"][data-admin-surface="oled"],
+  .admin-theme-root[data-admin-resolved="dark"][data-admin-surface="oled"] {
+    --chrome-bg: #000000;
+    --chrome-surface: #090C11;
   }
 }
 
@@ -89,6 +242,17 @@
     --chrome-blur: 0px;
     --chrome-saturate: 100%;
     --blur-scrim: 0px;
+  }
+
+  html[data-admin-active="true"][data-admin-resolved="dark"],
+  .admin-theme-root[data-admin-resolved="dark"] {
+    --border-hairline: rgba(241, 245, 249, 0.28);
+    --border-strong: #E2E8F0;
+    --ink-secondary: #E2E8F0;
+    --ink-muted: #CBD5E1;
+    --chrome-bg: #0B0F17;
+    --chrome-surface: #131A26;
+    --chrome-edge: rgba(241, 245, 249, 0.28);
   }
 }
 
@@ -192,6 +356,14 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background-color: rgba(15, 20, 30, 0.28);
+}
+
+html[data-admin-active="true"][data-admin-resolved="dark"] ::-webkit-scrollbar-thumb {
+  background-color: rgba(226, 232, 240, 0.20);
+}
+
+html[data-admin-active="true"][data-admin-resolved="dark"] ::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(226, 232, 240, 0.34);
 }
 
 ::selection {

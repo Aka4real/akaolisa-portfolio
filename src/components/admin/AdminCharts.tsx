@@ -207,7 +207,7 @@ export function TrafficTimelineChart({
                   y1={y}
                   x2={width - padRight}
                   y2={y}
-                  stroke="rgba(15, 20, 30, 0.08)"
+                  stroke="var(--border-hairline)"
                   strokeDasharray={lvl === 0 ? undefined : "2 4"}
                 />
                 <text
@@ -296,7 +296,7 @@ export function TrafficTimelineChart({
                 cy={yFor(data[activeIdx].pageViews)}
                 r={4.5}
                 fill="var(--accent)"
-                stroke="#FFFFFF"
+                stroke="var(--bg-surface)"
                 strokeWidth={2}
               />
               <circle
@@ -304,7 +304,7 @@ export function TrafficTimelineChart({
                 cy={yFor(data[activeIdx].visits)}
                 r={3.5}
                 fill="var(--ink-primary)"
-                stroke="#FFFFFF"
+                stroke="var(--bg-surface)"
                 strokeWidth={1.5}
               />
             </g>

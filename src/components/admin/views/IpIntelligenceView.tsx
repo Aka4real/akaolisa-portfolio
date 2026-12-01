@@ -240,7 +240,7 @@ export function IpIntelligenceView({
                     `Tagged your IP (${data.viewerIp}) as Owner`
                   )
                 }
-                className="btn-press inline-flex items-center gap-1 rounded-[var(--radius-xs)] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-1.5 font-mono text-[11px] font-medium text-[var(--accent-deep)] hover:bg-[var(--accent)] hover:text-white sm:py-1"
+                className="btn-press inline-flex items-center gap-1 rounded-[var(--radius-xs)] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-1.5 font-mono text-[11px] font-medium text-[var(--accent-deep)] hover:bg-[var(--accent-solid)] hover:text-white sm:py-1"
               >
                 <UserCheck size={13} weight="bold" />
                 Tag My IP as Owner

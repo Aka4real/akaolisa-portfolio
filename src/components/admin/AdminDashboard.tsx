@@ -32,6 +32,8 @@ import {
   AdminLoginView,
   type AdminAuthStatusPayload,
 } from "./AdminLoginView";
+import { AdminAppearanceControl } from "./AdminAppearanceControl";
+import { useAdminTheme } from "./AdminThemeProvider";
 import { IpForensicDrawer } from "./IpForensicDrawer";
 import { OverviewView } from "./views/OverviewView";
 import { IpIntelligenceView } from "./views/IpIntelligenceView";
@@ -74,6 +76,13 @@ const POLL_OPTIONS = [
 ];
 
 export function AdminDashboard() {
+  const {
+    resolvedTheme,
+    surface,
+    accent,
+    cycleMode,
+  } = useAdminTheme();
+
   const [authStatus, setAuthStatus] = useState<AdminAuthStatusPayload | null>(
     null
   );
@@ -240,9 +249,8 @@ export function AdminDashboard() {
     };
   }, [mobileNavOpen]);
 
-  // Keyboard shortcuts (R = refresh, 1-9 = switch workspace)
+  // Keyboard shortcuts (R = refresh, T = cycle theme, 1-9 = switch workspace)
   useEffect(() => {
-    if (!authStatus?.authenticated) return;
     const tabOrder: AdminTabId[] = [
       "overview",
       "schedule",
@@ -267,6 +275,23 @@ export function AdminDashboard() {
       }
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
+      if (e.key.toLowerCase() === "t") {
+        e.preventDefault();
+        const nextMode = cycleMode();
+        if (authStatus?.authenticated) {
+          const label =
+            nextMode === "system"
+              ? "Auto (System)"
+              : nextMode === "dark"
+                ? `Dark (${surface === "oled" ? "OLED Black" : "Graphite"})`
+                : "Light";
+          showToast(`Appearance: ${label}`, "info");
+        }
+        return;
+      }
+
+      if (!authStatus?.authenticated) return;
+
       if (e.key.toLowerCase() === "r") {
         e.preventDefault();
         fetchSnapshot({ fresh: true });
@@ -282,7 +307,7 @@ export function AdminDashboard() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [authStatus?.authenticated, fetchSnapshot, showToast]);
+  }, [authStatus?.authenticated, cycleMode, fetchSnapshot, showToast, surface]);
 
   const runHealthProbe = useCallback(
     async (probeGemini = false) => {
@@ -388,7 +413,12 @@ export function AdminDashboard() {
 
   if (authLoading || !authStatus) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-[var(--bg-canvas)] font-mono text-xs text-[var(--ink-muted)]">
+      <div
+        data-admin-resolved={resolvedTheme}
+        data-admin-surface={surface}
+        data-admin-accent={accent}
+        className="admin-theme-root flex min-h-dvh items-center justify-center bg-[var(--bg-canvas)] font-mono text-xs text-[var(--ink-muted)]"
+      >
         Initializing OXAKALABS Mission Control...
       </div>
     );
@@ -539,10 +569,15 @@ export function AdminDashboard() {
     (snapshot?.kpis.errorCount ?? 0) + (snapshot?.kpis.contactUnreadCount ?? 0);
 
   return (
-    <div className="flex min-h-dvh w-full max-w-full overflow-x-clip bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+    <div
+      data-admin-resolved={resolvedTheme}
+      data-admin-surface={surface}
+      data-admin-accent={accent}
+      className="admin-theme-root flex min-h-dvh w-full max-w-full overflow-x-clip bg-[var(--bg-canvas)] text-[var(--ink-primary)]"
+    >
       {/* Desktop Sticky Left Telemetry Rail */}
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-[var(--border-hairline)] bg-[var(--bg-surface)] lg:flex">
-        <div className="flex h-16 items-center justify-between border-b border-[var(--border-hairline)] px-4">
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-[var(--border-hairline)] px-4">
           <div className="flex min-w-0 items-center gap-2.5">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[var(--bg-inverse)] font-mono text-xs font-semibold text-[var(--ink-inverse)]">
               {PROFILE.monogram}
@@ -560,7 +595,7 @@ export function AdminDashboard() {
 
         <nav
           aria-label="Admin workspaces"
-          className="flex-1 space-y-1 overflow-y-auto p-3"
+          className="min-h-0 flex-1 space-y-1 overflow-y-auto p-3"
         >
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -588,7 +623,7 @@ export function AdminDashboard() {
                   <span
                     className={`shrink-0 rounded-full border px-1.5 py-0.5 font-mono text-[9.5px] font-semibold tabular-nums ${
                       active
-                        ? "border-white/25 bg-white/15 text-white"
+                        ? "border-[var(--ink-inverse)]/25 bg-[var(--ink-inverse)]/15 text-[var(--ink-inverse)]"
                         : badgeClass(item.badgeTone)
                     }`}
                   >
@@ -600,8 +635,13 @@ export function AdminDashboard() {
           })}
         </nav>
 
-        {/* Live Sidebar Status Footer */}
-        <div className="space-y-2.5 border-t border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 p-3.5 text-xs">
+        {/* Live Sidebar Status + Appearance Setup Footer */}
+        <div className="shrink-0 space-y-2.5 border-t border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 p-3 text-xs">
+          <AdminAppearanceControl
+            variant="panel"
+            onChanged={(msg) => showToast(msg, "info")}
+          />
+
           {snapshot && (
             <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5">
               <span className="font-mono text-[9.5px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
@@ -966,7 +1006,7 @@ export function AdminDashboard() {
       >
         <div className="mx-auto flex max-w-md items-stretch gap-2.5">
           {/* Primary 4-Workspace Floating Pill Group */}
-          <div className="chrome-surface pointer-events-auto grid flex-1 grid-cols-4 gap-1 rounded-full border border-[var(--border-strong)] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),var(--shadow-float)]">
+          <div className="chrome-surface pointer-events-auto grid flex-1 grid-cols-4 gap-1 rounded-full border border-[var(--border-strong)] p-1 shadow-[inset_0_1px_0_var(--chrome-specular),var(--shadow-float)]">
             {(
               [
                 {
@@ -1012,7 +1052,7 @@ export function AdminDashboard() {
                   <span className="relative">
                     <Icon size={17} weight={active ? "fill" : "bold"} />
                     {"count" in item && item.count > 0 && (
-                      <span className="absolute -top-1.5 -right-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--accent)] px-1 font-mono text-[9px] font-bold text-white">
+                      <span className="absolute -top-1.5 -right-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--accent-solid)] px-1 font-mono text-[9px] font-bold text-white">
                         {item.count > 9 ? "9+" : item.count}
                       </span>
                     )}
@@ -1031,7 +1071,7 @@ export function AdminDashboard() {
           </div>
 
           {/* Standalone 5th Dock Pod (Tools) */}
-          <div className="chrome-surface pointer-events-auto flex shrink-0 rounded-full border border-[var(--border-strong)] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),var(--shadow-float)]">
+          <div className="chrome-surface pointer-events-auto flex shrink-0 rounded-full border border-[var(--border-strong)] p-1 shadow-[inset_0_1px_0_var(--chrome-specular),var(--shadow-float)]">
             <button
               type="button"
               onClick={() => setMobileNavOpen(true)}
@@ -1071,7 +1111,7 @@ export function AdminDashboard() {
           />
 
           <aside className="relative z-10 flex h-dvh w-[min(86vw,320px)] flex-col border-r border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-[var(--shadow-float)]">
-            <div className="flex h-14 items-center justify-between border-b border-[var(--border-hairline)] px-4">
+            <div className="flex h-14 shrink-0 items-center justify-between border-b border-[var(--border-hairline)] px-4">
               <div className="flex items-center gap-2.5">
                 <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-[var(--bg-inverse)] font-mono text-[11px] font-semibold text-[var(--ink-inverse)]">
                   {PROFILE.monogram}
@@ -1095,49 +1135,55 @@ export function AdminDashboard() {
               </button>
             </div>
 
-            <nav
-              aria-label="All admin workspaces"
-              className="flex-1 space-y-1 overflow-y-auto p-3"
-            >
-              {navItems.map((item) => {
-                const Icon = item.icon;
-                const active = activeTab === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => selectTab(item.id)}
-                    className={`btn-press flex w-full items-center justify-between gap-2 rounded-[var(--radius-sm)] px-3 py-2.5 text-left text-xs font-medium ${
-                      active
-                        ? "bg-[var(--bg-inverse)] text-[var(--ink-inverse)]"
-                        : "text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)]"
-                    }`}
-                  >
-                    <span className="flex min-w-0 items-center gap-2.5">
-                      <Icon
-                        size={16}
-                        weight={active ? "fill" : "bold"}
-                        className="shrink-0"
-                      />
-                      <span className="truncate">{item.label}</span>
-                    </span>
-                    {item.badge !== undefined && (
-                      <span
-                        className={`shrink-0 rounded-full border px-1.5 py-0.5 font-mono text-[9.5px] font-semibold tabular-nums ${
-                          active
-                            ? "border-white/25 bg-white/15 text-white"
-                            : badgeClass(item.badgeTone)
-                        }`}
-                      >
-                        {item.badge}
+            <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3">
+              <nav aria-label="All admin workspaces" className="space-y-1">
+                {navItems.map((item) => {
+                  const Icon = item.icon;
+                  const active = activeTab === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => selectTab(item.id)}
+                      className={`btn-press flex w-full items-center justify-between gap-2 rounded-[var(--radius-sm)] px-3 py-2.5 text-left text-xs font-medium ${
+                        active
+                          ? "bg-[var(--bg-inverse)] text-[var(--ink-inverse)]"
+                          : "text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)]"
+                      }`}
+                    >
+                      <span className="flex min-w-0 items-center gap-2.5">
+                        <Icon
+                          size={16}
+                          weight={active ? "fill" : "bold"}
+                          className="shrink-0"
+                        />
+                        <span className="truncate">{item.label}</span>
                       </span>
-                    )}
-                  </button>
-                );
-              })}
-            </nav>
+                      {item.badge !== undefined && (
+                        <span
+                          className={`shrink-0 rounded-full border px-1.5 py-0.5 font-mono text-[9.5px] font-semibold tabular-nums ${
+                            active
+                              ? "border-[var(--ink-inverse)]/25 bg-[var(--ink-inverse)]/15 text-[var(--ink-inverse)]"
+                              : badgeClass(item.badgeTone)
+                          }`}
+                        >
+                          {item.badge}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </nav>
 
-            <div className="space-y-2.5 border-t border-[var(--border-hairline)] bg-[var(--bg-subtle)]/60 p-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] text-xs">
+              <div className="border-t border-[var(--border-hairline)] pt-3">
+                <AdminAppearanceControl
+                  variant="panel"
+                  onChanged={(msg) => showToast(msg, "info")}
+                />
+              </div>
+            </div>
+
+            <div className="shrink-0 space-y-2.5 border-t border-[var(--border-hairline)] bg-[var(--bg-subtle)]/60 p-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] text-xs">
               {snapshot && (
                 <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5">
                   <div className="flex items-center justify-between gap-2">
@@ -1209,7 +1255,7 @@ export function AdminDashboard() {
         <div
           role="status"
           aria-live="polite"
-          className={`fixed right-3 bottom-20 left-3 z-50 rounded-[var(--radius-sm)] border px-4 py-2.5 font-mono text-xs shadow-[var(--shadow-float)] sm:left-auto sm:right-5 sm:max-w-md lg:bottom-5 ${
+          className={`fixed right-3 bottom-[5.25rem] left-3 z-40 rounded-[var(--radius-sm)] border px-4 py-2.5 font-mono text-xs shadow-[var(--shadow-float)] sm:left-auto sm:right-5 sm:max-w-md lg:bottom-5 ${
             toast.tone === "error"
               ? "border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] text-[var(--status-danger)]"
               : toast.tone === "info"

@@ -59,7 +59,7 @@ export function OverviewView({
           className="btn-press flex w-full min-w-0 flex-wrap items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-3 text-left transition-colors hover:border-[var(--accent)] sm:px-4"
         >
           <div className="flex min-w-0 flex-1 items-start gap-3 text-xs sm:items-center">
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--accent)] text-white">
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--accent-solid)] text-white">
               <LockKey size={15} weight="bold" />
             </span>
             <div className="min-w-0">
