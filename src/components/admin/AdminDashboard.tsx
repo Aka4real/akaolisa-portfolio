@@ -959,94 +959,100 @@ export function AdminDashboard() {
         </main>
       </div>
 
-      {/* Mobile / Tablet Fixed Bottom Quick Navigation Bar */}
+      {/* Mobile / Tablet Floating Bottom Dock (4 Grouped + 1 Standalone) */}
       <nav
         aria-label="Mobile quick workspaces"
-        className="chrome-surface fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border-hairline)] px-1.5 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] lg:hidden"
+        className="pointer-events-none fixed inset-x-0 bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] z-30 px-3 sm:px-5 lg:hidden"
       >
-        <div className="mx-auto grid max-w-lg grid-cols-5 gap-1">
-          {(
-            [
-              {
-                id: "overview" as const,
-                label: "Live",
-                icon: Pulse,
-                dot: Boolean(snapshot?.kpis.activeNow),
-                dotColor: "bg-[var(--status-positive)]",
-              },
-              {
-                id: "schedule" as const,
-                label: "Schedule",
-                icon: CalendarCheck,
-                count: scheduleAttentionTotal,
-              },
-              {
-                id: "ips" as const,
-                label: "IPs",
-                icon: GlobeHemisphereWest,
-              },
-              {
-                id: "ai" as const,
-                label: "AI",
-                icon: Sparkle,
-                dot: Boolean(snapshot?.aiRouting.isCurrentlyFailedOver),
-                dotColor: "bg-[var(--status-warning)]",
-              },
-            ] as const
-          ).map((item) => {
-            const Icon = item.icon;
-            const active = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => selectTab(item.id)}
-                className={`btn-press relative flex flex-col items-center justify-center gap-0.5 rounded-[var(--radius-sm)] py-1.5 text-[10.5px] font-medium transition-colors ${
-                  active
-                    ? "bg-[var(--bg-inverse)] text-[var(--ink-inverse)]"
-                    : "text-[var(--ink-secondary)]"
-                }`}
-              >
-                <span className="relative">
-                  <Icon size={17} weight={active ? "fill" : "bold"} />
-                  {"count" in item && item.count > 0 && (
-                    <span className="absolute -top-1.5 -right-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--accent)] px-1 font-mono text-[9px] font-bold text-white">
-                      {item.count > 9 ? "9+" : item.count}
-                    </span>
-                  )}
-                  {"dot" in item && item.dot && (
-                    <span
-                      className={`absolute -top-0.5 -right-1 h-2 w-2 rounded-full ${item.dotColor}`}
-                    />
-                  )}
-                </span>
-                <span className="truncate font-mono text-[10px]">
-                  {item.label}
-                </span>
-              </button>
-            );
-          })}
+        <div className="mx-auto flex max-w-md items-stretch gap-2.5">
+          {/* Primary 4-Workspace Floating Pill Group */}
+          <div className="chrome-surface pointer-events-auto grid flex-1 grid-cols-4 gap-1 rounded-full border border-[var(--border-strong)] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),var(--shadow-float)]">
+            {(
+              [
+                {
+                  id: "overview" as const,
+                  label: "Live",
+                  icon: Pulse,
+                  dot: Boolean(snapshot?.kpis.activeNow),
+                  dotColor: "bg-[var(--status-positive)]",
+                },
+                {
+                  id: "schedule" as const,
+                  label: "Schedule",
+                  icon: CalendarCheck,
+                  count: scheduleAttentionTotal,
+                },
+                {
+                  id: "ips" as const,
+                  label: "IPs",
+                  icon: GlobeHemisphereWest,
+                },
+                {
+                  id: "ai" as const,
+                  label: "AI",
+                  icon: Sparkle,
+                  dot: Boolean(snapshot?.aiRouting.isCurrentlyFailedOver),
+                  dotColor: "bg-[var(--status-warning)]",
+                },
+              ] as const
+            ).map((item) => {
+              const Icon = item.icon;
+              const active = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => selectTab(item.id)}
+                  className={`btn-press relative flex flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[10.5px] font-medium transition-colors ${
+                    active
+                      ? "bg-[var(--bg-inverse)] text-[var(--ink-inverse)]"
+                      : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                  }`}
+                >
+                  <span className="relative">
+                    <Icon size={17} weight={active ? "fill" : "bold"} />
+                    {"count" in item && item.count > 0 && (
+                      <span className="absolute -top-1.5 -right-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--accent)] px-1 font-mono text-[9px] font-bold text-white">
+                        {item.count > 9 ? "9+" : item.count}
+                      </span>
+                    )}
+                    {"dot" in item && item.dot && (
+                      <span
+                        className={`absolute -top-0.5 -right-1 h-2 w-2 rounded-full ${item.dotColor}`}
+                      />
+                    )}
+                  </span>
+                  <span className="truncate font-mono text-[10px]">
+                    {item.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
 
-          <button
-            type="button"
-            onClick={() => setMobileNavOpen(true)}
-            className={`btn-press relative flex flex-col items-center justify-center gap-0.5 rounded-[var(--radius-sm)] py-1.5 text-[10.5px] font-medium transition-colors ${
-              isSecondaryTabActive
-                ? "bg-[var(--accent-soft)] text-[var(--accent-deep)]"
-                : "text-[var(--ink-secondary)]"
-            }`}
-          >
-            <span className="relative">
-              <SquaresFour
-                size={17}
-                weight={isSecondaryTabActive ? "fill" : "bold"}
-              />
-              {secondaryAlertCount > 0 && (
-                <span className="absolute -top-1 -right-1.5 h-2 w-2 rounded-full bg-[var(--status-danger)]" />
-              )}
-            </span>
-            <span className="truncate font-mono text-[10px]">All Tools</span>
-          </button>
+          {/* Standalone 5th Dock Pod (All Tools) */}
+          <div className="chrome-surface pointer-events-auto flex shrink-0 rounded-full border border-[var(--border-strong)] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),var(--shadow-float)]">
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen(true)}
+              className={`btn-press relative flex w-[68px] flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5 text-[10.5px] font-medium transition-colors sm:w-[76px] ${
+                isSecondaryTabActive
+                  ? "bg-[var(--accent-soft)] text-[var(--accent-deep)]"
+                  : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              }`}
+            >
+              <span className="relative">
+                <SquaresFour
+                  size={17}
+                  weight={isSecondaryTabActive ? "fill" : "bold"}
+                />
+                {secondaryAlertCount > 0 && (
+                  <span className="absolute -top-1 -right-1.5 h-2 w-2 rounded-full bg-[var(--status-danger)]" />
+                )}
+              </span>
+              <span className="truncate font-mono text-[10px]">All Tools</span>
+            </button>
+          </div>
         </div>
       </nav>
 
