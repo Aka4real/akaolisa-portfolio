@@ -390,47 +390,72 @@ export function ProjectMediaShowcase({
 
           {allPortraitScreenshots ? (
             <div className={portraitGridClass}>
-              {screenshots.map((shot, idx) => (
-                <figure
-                  key={shot.src}
-                  className="surface-elevated card-hover flex h-full flex-col rounded-[var(--radius-md)] p-5"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setLightboxIndex(idx)}
-                    aria-label={`Zoom screenshot: ${shot.title}`}
-                    className="group mx-auto block w-full max-w-[260px] cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
+              {screenshots.map((shot, idx) => {
+                const isCardFrame = shot.frame === "card";
+                return (
+                  <figure
+                    key={shot.src}
+                    className="surface-elevated card-hover flex h-full flex-col rounded-[var(--radius-md)] p-5"
                   >
-                    <div className="rounded-[2rem] bg-[#141821] p-2.5 shadow-[0_14px_34px_-14px_rgba(15,20,30,0.3)] ring-1 ring-inset ring-white/10">
-                      <div className="mx-auto mb-2 h-1 w-12 rounded-full bg-white/15" />
-                      <div className="relative overflow-hidden rounded-[1.45rem] bg-[#0B0E14]">
-                        <Image
-                          src={shot.src}
-                          alt={shot.alt}
-                          width={shot.width}
-                          height={shot.height}
-                          className="block h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.015]"
-                        />
-                        <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white opacity-0 backdrop-blur-xs transition-opacity duration-150 group-hover:opacity-100">
-                          <MagnifyingGlassPlus size={15} weight="bold" aria-hidden="true" />
-                        </span>
-                      </div>
+                    <div className="flex flex-1 items-center justify-center">
+                      <button
+                        type="button"
+                        onClick={() => setLightboxIndex(idx)}
+                        aria-label={`Zoom screenshot: ${shot.title}`}
+                        className={`group mx-auto block w-full cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 ${
+                          isCardFrame ? "max-w-[300px]" : "max-w-[260px]"
+                        }`}
+                      >
+                        {isCardFrame ? (
+                          <div className="rounded-[1.25rem] bg-[#0B0E14] p-2 shadow-[0_14px_34px_-14px_rgba(15,20,30,0.3)] ring-1 ring-inset ring-white/10">
+                            <div className="relative overflow-hidden rounded-[0.9rem] bg-[#0B0E14]">
+                              <Image
+                                src={shot.src}
+                                alt={shot.alt}
+                                width={shot.width}
+                                height={shot.height}
+                                className="block h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.015]"
+                              />
+                              <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white opacity-0 backdrop-blur-xs transition-opacity duration-150 group-hover:opacity-100">
+                                <MagnifyingGlassPlus size={15} weight="bold" aria-hidden="true" />
+                              </span>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="rounded-[2rem] bg-[#141821] p-2.5 shadow-[0_14px_34px_-14px_rgba(15,20,30,0.3)] ring-1 ring-inset ring-white/10">
+                            <div className="mx-auto mb-2 h-1 w-12 rounded-full bg-white/15" />
+                            <div className="relative overflow-hidden rounded-[1.45rem] bg-[#0B0E14]">
+                              <Image
+                                src={shot.src}
+                                alt={shot.alt}
+                                width={shot.width}
+                                height={shot.height}
+                                className="block h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.015]"
+                              />
+                              <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white opacity-0 backdrop-blur-xs transition-opacity duration-150 group-hover:opacity-100">
+                                <MagnifyingGlassPlus size={15} weight="bold" aria-hidden="true" />
+                              </span>
+                            </div>
+                          </div>
+                        )}
+                      </button>
                     </div>
-                  </button>
 
-                  <figcaption className="mt-5 border-t border-[var(--border-hairline)] pt-4">
-                    <div className="font-mono text-[10px] font-semibold tabular-nums text-[var(--accent-deep)]">
-                      FIG 0{idx + 1} · ANDROID DEVICE
-                    </div>
-                    <h3 className="mt-1 text-sm font-semibold text-[var(--ink-primary)]">
-                      {shot.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                      {shot.caption}
-                    </p>
-                  </figcaption>
-                </figure>
-              ))}
+                    <figcaption className="mt-5 border-t border-[var(--border-hairline)] pt-4">
+                      <div className="font-mono text-[10px] font-semibold tabular-nums text-[var(--accent-deep)]">
+                        FIG 0{idx + 1} ·{" "}
+                        {isCardFrame ? "RECEIPT EXPORT" : "ANDROID DEVICE"}
+                      </div>
+                      <h3 className="mt-1 text-sm font-semibold text-[var(--ink-primary)]">
+                        {shot.title}
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                        {shot.caption}
+                      </p>
+                    </figcaption>
+                  </figure>
+                );
+              })}
             </div>
           ) : (
             <div className="grid gap-5 sm:grid-cols-2">

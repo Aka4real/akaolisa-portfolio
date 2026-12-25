@@ -23,6 +23,7 @@ export interface ProjectScreenshot {
   title: string;
   caption: string;
   aspect?: "landscape" | "portrait";
+  frame?: "phone" | "card";
   width: number;
   height: number;
 }
@@ -407,24 +408,70 @@ export const PROJECTS: ProjectDossier[] = [
     ],
     screenshots: [
       {
+        src: "/images/projects/solvelt/tapsettle-merchant-pos.webp",
+        alt: "SolVelt TapSettle Merchant Collect POS screen set to ₦25,000 NGN with Soundbox ON, Tip/Split controls, and native numeric keypad",
+        title: "TapSettle Merchant POS & Counter Soundbox",
+        caption:
+          "Local-fiat merchant collection terminal (₦25,000 NGN preset) featuring live CoinGecko FX sync, offline TTS Counter Soundbox toggle, Tip/Split/Note actions, and 48dp haptic keypad.",
+        aspect: "portrait",
+        frame: "phone",
+        width: 461,
+        height: 1024,
+      },
+      {
+        src: "/images/projects/solvelt/tapsettle-quick-menu.webp",
+        alt: "SolVelt TapSettle Quick-Tap Menu showing a 3-item cart totaling ₦43,000 NGN with itemized note preview",
+        title: "Quick-Tap Menu & Multi-Item Cart",
+        caption:
+          "Persistent merchant item catalog combining Travel Flask, Gift Voucher, and Starter Pack into a single auto-noted ₦43,000 invoice ready for Solana Pay QR or NFC tap.",
+        aspect: "portrait",
+        frame: "phone",
+        width: 461,
+        height: 1024,
+      },
+      {
         src: "/images/projects/solvelt/tapsettle-checkout.webp",
         alt: "SolVelt native Android TapSettle buyer checkout screen showing SOL and USDC selection, CoinGecko attribution, and Sign & Pay button",
         title: "TapSettle Buyer Checkout (Devnet)",
         caption:
           "Real-device capture of the native Jetpack Compose checkout showing liquid token selection with X-Ray shortcuts, live CoinGecko FX attribution, guaranteed minimum output, and post-minus-pre receipt verification.",
         aspect: "portrait",
+        frame: "phone",
         width: 648,
         height: 1440,
       },
       {
+        src: "/images/projects/solvelt/verified-receipt-card.webp",
+        alt: "SolVelt Verified Paid On-Chain PNG receipt card for OXAKALABS showing +0.006552065 SOL, confirmed slot 533493292, and scannable audit QR code",
+        title: "Verified On-Chain Receipt Card (PNG Export)",
+        caption:
+          "Shareable 4:5 FileProvider receipt export confirming post-minus-pre balance delta (+0.006552065 SOL, slot 533493292, invoice SV-1B210B) with a scannable on-chain audit QR code.",
+        aspect: "portrait",
+        frame: "card",
+        width: 720,
+        height: 900,
+      },
+      {
+        src: "/images/projects/solvelt/pulse-hub.webp",
+        alt: "SolVelt Pulse Portfolio Hub showing Mainnet PnL cards, Seeker Genesis Token status, Top RWA mover MSTR (+2.99%), and live NVDA tokenized stock",
+        title: "Pulse Portfolio Hub & Solana RWAs",
+        caption:
+          "Native Jetpack Compose portfolio hub displaying wallet handle, read-only Seeker Genesis Token status, realized/unrealized PnL, Top RWA mover (MSTR +2.99%), and live NVDA tokenized stock listing.",
+        aspect: "portrait",
+        frame: "phone",
+        width: 461,
+        height: 1024,
+      },
+      {
         src: "/images/projects/solvelt/pulse-glance-widget.webp",
-        alt: "SolVelt 4x2 Jetpack Glance Android home-screen widget displaying wallet handle, PnL, and live NVDA RWA mover with CoinGecko attribution",
+        alt: "SolVelt 4x2 Jetpack Glance Android home-screen widget displaying wallet handle, PnL, and live MSTR RWA mover (+2.99%) with CoinGecko attribution",
         title: "Pulse 4×2 Jetpack Glance Widget",
         caption:
-          "Live native Android home-screen widget synced via WorkManager + DataStore showing wallet handle, PnL readout, live NVDA tokenized stock mover (-3.67%), and one-tap deep-link launch into LensRug.",
+          "Clean native Android home-screen widget synced via WorkManager + DataStore showing wallet handle, PnL readout, live MSTR RWA mover (+2.99%), and CoinGecko attribution.",
         aspect: "portrait",
-        width: 648,
-        height: 1440,
+        frame: "phone",
+        width: 461,
+        height: 1024,
       },
     ],
     videos: [
