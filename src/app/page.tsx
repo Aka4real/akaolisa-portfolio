@@ -33,13 +33,13 @@ function ProjectCardMetadata({ project }: { project: ProjectDossier }) {
 
 export default function HomePage() {
   const leadProject =
-    PROJECTS.find((p) => p.slug === "koridor-engine-os") ?? PROJECTS[0];
+    PROJECTS.find((p) => p.slug === "labvigil") ?? PROJECTS[0];
   const pairProjects = [
-    PROJECTS.find((p) => p.slug === "fortress-fleet-ai"),
-    PROJECTS.find((p) => p.slug === "institutional-crypto-wealth"),
+    PROJECTS.find((p) => p.slug === "solvelt"),
+    PROJECTS.find((p) => p.slug === "proboption"),
   ].filter((p): p is ProjectDossier => Boolean(p));
-  const quantProject =
-    PROJECTS.find((p) => p.slug === "quant-forex-crypto-hft") ?? PROJECTS[4];
+  const bottomFeatureProject =
+    PROJECTS.find((p) => p.slug === "g-gravitator") ?? PROJECTS[3];
 
   return (
     <div>
@@ -50,13 +50,13 @@ export default function HomePage() {
             {/* Left 7-Col Strict Editorial Stack */}
             <div className="min-w-0">
               <p className="mb-4 font-mono text-[11px] font-medium uppercase tracking-[0.09em] text-[var(--accent-deep)]">
-                Full-Stack · DevOps &amp; Cloud Infrastructure · AI Systems · OXAKALABS
+                Full-Stack · DevOps &amp; Cloud · AI &amp; Solana Mobile · Biomedical QMS
               </p>
 
               <h1 className="text-[clamp(2.2rem,3.4vw,2.85rem)] font-medium leading-[1.06] tracking-[-0.035em] text-[var(--ink-primary)] text-balance">
-                Engineering SaaS, DevOps &amp;{" "}
+                Engineering SaaS, AI &amp;{" "}
                 <br className="hidden lg:inline" />
-                AI systems with{" "}
+                Solana systems with{" "}
                 <span className="font-light text-[var(--accent-deep)]">
                   clinical rigor.
                 </span>
@@ -261,10 +261,10 @@ export default function HomePage() {
                 Selected shipped systems
               </h2>
               <p className="mt-3 text-[15px] leading-[1.62] text-[var(--ink-secondary)] sm:text-base">
-                Production software and cloud architectures spanning the
-                G-Gravitator AI lab, digital freight dispatch, multi-agent
-                governance, digital asset wealth, and quantitative risk
-                modeling.{" "}
+                Production systems spanning clinical laboratory QMS (LabVigil),
+                native Solana Mobile POS &amp; RWA forensics (SolVelt), bounded
+                Solana derivatives (ProbOption V3.1), and the G-Gravitator AI
+                lab.{" "}
                 <Link
                   href="/work"
                   className="group inline-flex items-center gap-1 whitespace-nowrap font-medium text-[var(--accent-deep)] underline decoration-[var(--accent-border)] transition-colors duration-150 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
@@ -341,7 +341,7 @@ export default function HomePage() {
               </article>
             </Reveal>
 
-            {/* Row 2: Mid Asymmetric 2-Col Pair (Fortress & Institutional Crypto Wealth) */}
+            {/* Row 2: Mid Asymmetric 2-Col Pair (SolVelt & ProbOption V3.1) */}
             <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
               {pairProjects.map((project, idx) => (
                 <Reveal key={project.slug} delay={idx * 0.05} className="h-full">
@@ -400,29 +400,29 @@ export default function HomePage() {
               ))}
             </div>
 
-            {/* Row 3: Wide Horizontal Quant Feature (5/7 Split for Monte Carlo Breadth) */}
+            {/* Row 3: Wide Horizontal Flagship Feature (G-Gravitator) */}
             <Reveal>
               <article className="surface-elevated card-hover rounded-[var(--radius-md)] p-6 sm:p-8">
                 <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
                   <div className="flex min-w-0 flex-col justify-between lg:col-span-5">
                     <div>
-                      <ProjectCardMetadata project={quantProject} />
+                      <ProjectCardMetadata project={bottomFeatureProject} />
 
                       <h3 className="mt-4 text-[22px] font-semibold leading-[1.22] tracking-[-0.02em] text-[var(--ink-primary)] sm:text-2xl">
                         <Link
-                          href={`/work/${quantProject.slug}`}
+                          href={`/work/${bottomFeatureProject.slug}`}
                           className="transition-colors duration-150 hover:text-[var(--accent-deep)]"
                         >
-                          {quantProject.title}
+                          {bottomFeatureProject.title}
                         </Link>
                       </h3>
 
                       <p className="mt-2.5 text-[15px] leading-[1.6] text-[var(--ink-secondary)]">
-                        {quantProject.summary}
+                        {bottomFeatureProject.summary}
                       </p>
 
                       <div className="mt-5 flex flex-wrap gap-1.5">
-                        {quantProject.stack.slice(0, 4).map((tech) => (
+                        {bottomFeatureProject.stack.slice(0, 4).map((tech) => (
                           <span
                             key={tech}
                             className="rounded-[var(--radius-xs)] bg-[var(--bg-subtle)] px-2.5 py-1 font-mono text-[11px] text-[var(--ink-secondary)]"
@@ -435,7 +435,7 @@ export default function HomePage() {
 
                     <div className="mt-6 border-t border-[var(--border-hairline)] pt-5">
                       <Link
-                        href={`/work/${quantProject.slug}`}
+                        href={`/work/${bottomFeatureProject.slug}`}
                         className="btn-press group inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent-deep)] hover:text-[var(--accent)]"
                       >
                         Inspect Dossier
@@ -451,7 +451,7 @@ export default function HomePage() {
 
                   <div className="min-w-0 lg:col-span-7">
                     <ProjectSchematic
-                      type={quantProject.schematicType}
+                      type={bottomFeatureProject.schematicType}
                       compact
                     />
                   </div>

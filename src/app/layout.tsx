@@ -32,7 +32,7 @@ const geistMono = Geist_Mono({
 
 const defaultTitle = `${PROFILE.displayName} - Full-Stack, DevOps, AI Agent & Quantitative Engineer`;
 const ogDescription =
-  "Founder at OXAKALABS delivering production SaaS, resilient DevOps & cloud infrastructure, autonomous multi-agent systems, algorithmic trading tooling, and biomedical data solutions.";
+  "Founder at OXAKALABS delivering production SaaS, native Kotlin/Solana Mobile apps, clinical lab QMS (Atlassian Forge), Solana derivatives, multi-agent AI, and resilient DevOps & cloud infrastructure.";
 const rootCanonicalUrl = getRootUrlWithTrailingSlash();
 
 export const metadata: Metadata = {
@@ -45,11 +45,16 @@ export const metadata: Metadata = {
     template: `%s | ${PROFILE.displayName}`,
   },
   description:
-    "Personal engineering portfolio of Akaolisa Enwedo (Enwedo Akaolisa Gift), Founder at OXAKALABS shipping Full-Stack Next.js SaaS, DevOps & Cloud Infrastructure (Docker, Coolify, Linux VPS, Cloud Run, CI/CD), Multi-Agent AI systems, Quant/FinTech tooling, and HealthTech solutions with licensed B.MLS empirical rigor.",
+    "Personal engineering portfolio of Akaolisa Enwedo (Enwedo Akaolisa Gift), Founder at OXAKALABS shipping Full-Stack Next.js SaaS, Atlassian Forge clinical lab QMS (LabVigil), Solana derivatives (ProbOption), native Android Solana Mobile apps (SolVelt), DevOps & Cloud Infrastructure, and Multi-Agent AI systems with licensed B.MLS empirical rigor.",
   keywords: [
     "Akaolisa Enwedo",
     "Enwedo Akaolisa Gift",
     "OXAKALABS",
+    "LabVigil",
+    "ProbOption",
+    "SolVelt",
+    "Solana Mobile",
+    "Atlassian Forge QMS",
     "G-Gravitator",
     "DevOps Engineer",
     "Cloud Infrastructure Engineer",

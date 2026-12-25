@@ -10,12 +10,21 @@ import {
   KoridorSchematic,
   StitchRetailSchematic,
 } from "./SystemsSchematics";
+import {
+  LabVigilSchematic,
+  ProbOptionSchematic,
+  SolVeltSchematic,
+} from "./NewProjectSchematics";
 
 export type ProjectSchematicProps =
   | { type: SchematicType; slug?: string; compact?: boolean }
   | { slug: string; type?: SchematicType; compact?: boolean };
 
 const SLUG_TO_SCHEMATIC: Record<string, SchematicType> = {
+  labvigil: "labvigil",
+  proboption: "proboption",
+  "project-prob-option": "proboption",
+  solvelt: "solvelt",
   "g-gravitator": "g-gravitator",
   ggravitator: "g-gravitator",
   koridor: "koridor",
@@ -57,6 +66,12 @@ export function ProjectSchematic({
   const resolved = resolveSchematicType(type, slug);
 
   switch (resolved) {
+    case "labvigil":
+      return <LabVigilSchematic compact={compact} />;
+    case "proboption":
+      return <ProbOptionSchematic compact={compact} />;
+    case "solvelt":
+      return <SolVeltSchematic compact={compact} />;
     case "g-gravitator":
       return <GGravitatorSchematic compact={compact} />;
     case "koridor":
