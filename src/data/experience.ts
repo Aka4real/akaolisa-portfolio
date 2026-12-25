@@ -127,6 +127,27 @@ export const EDUCATION: EducationRecord = {
 
 export const HACKATHONS_AND_PROGRAMS: HackathonProgram[] = [
   {
+    name: "Atlassian Codegeist 2026",
+    organizer: "Atlassian Forge",
+    year: "2026",
+    focus:
+      "Shipped LabVigil (51 Forge SQL tables, 14 Westgard rules, 5-point CAPA gate, Rovo QA Director & 12 MCP tools)",
+  },
+  {
+    name: "Solana Mobile Track 5 & CoinGecko Hackathon",
+    organizer: "Solana Mobile · CoinGecko",
+    year: "2026",
+    focus:
+      "Shipped SolVelt v1.0.0 Android APK (TapSettle verified USDC POS, LensRug 57-RWA X-Ray, Glance widget & Worker proxy)",
+  },
+  {
+    name: "Solana Foundation Perps & Prediction Markets Hackathon",
+    organizer: "Solana Foundation · Spark $PREDICT",
+    year: "2026",
+    focus:
+      "Shipped ProbOption V3.1 (zero-copy Anchor Options & Event Perps, BVN pricing math & Market Rooms)",
+  },
+  {
     name: "All Things Agentic Hackathon",
     organizer: "Google Cloud & Devpost",
     year: "2026",

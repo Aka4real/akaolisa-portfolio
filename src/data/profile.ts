@@ -96,7 +96,7 @@ export const PROFILE: ProfileConfig = {
     mirrorUrl: "https://oxakalabs.vercel.app",
     mirrorDisplay: "oxakalabs.vercel.app",
     summary:
-      "Independent product engineering studio shipping full-stack SaaS platforms, hardened DevOps & cloud infrastructure, autonomous multi-agent systems, algorithmic trading tooling, and healthcare data solutions for international clients.",
+      "Independent product engineering studio shipping full-stack SaaS platforms, hardened DevOps & cloud infrastructure, autonomous multi-agent systems, Solana derivatives & native Android mobile apps, algorithmic trading tooling, and clinical laboratory QMS solutions for international clients.",
   },
   resumePdfPath: "/resume/Akaolisa-Enwedo-Resume.pdf",
   resumeFileName: "Akaolisa-Enwedo-Resume.pdf",
@@ -108,20 +108,20 @@ export const PROFILE: ProfileConfig = {
     upwork: undefined,
   },
   bioShort:
-    "Founder at OXAKALABS, DevOps & cloud infrastructure engineer, and licensed Biomedical Scientist (B.MLS) shipping Next.js SaaS platforms, resilient container pipelines, multi-agent systems, and quantitative trading engines.",
+    "Founder at OXAKALABS, DevOps & cloud infrastructure engineer, and licensed Biomedical Scientist (B.MLS) shipping Next.js SaaS platforms, native Kotlin/Solana Mobile apps, clinical lab QMS systems, multi-agent pipelines, and quantitative derivatives engines.",
   empiricalEdge:
     "Trained as a licensed Medical Laboratory Scientist (B.MLS, Clinical Chemistry) and Lead Intern Coordinator directing 250+ clinical trainees, bringing laboratory calibration discipline, strict data validation, and empirical rigor to every production software and infrastructure release.",
   metrics: [
     {
       value: "4+ Yrs",
       label: "OXAKALABS Delivery",
-      detail: "End-to-end SaaS, DevOps, AI & Quant systems since 2022",
+      detail: "End-to-end SaaS, DevOps, AI, Mobile & Quant systems since 2022",
     },
     {
-      value: "07",
+      value: "10",
       label: "Shipped Systems",
       detail:
-        "G-Gravitator Lab, Freight OS, Agentic Governance, FinTech, Retail, HFT & Commerce",
+        "LabVigil QMS, ProbOption Solana, SolVelt Android, G-Gravitator, Freight OS, Agentic AI & HFT",
     },
     {
       value: "250+",
@@ -166,10 +166,10 @@ export const SERVICE_PILLARS: ServicePillar[] = [
       "Resend SMTP",
     ],
     featuredSlugs: [
+      "labvigil",
+      "proboption",
       "g-gravitator",
       "koridor-engine-os",
-      "stitch-retail-operations-os",
-      "production-ecommerce-builds",
     ],
   },
   {
@@ -180,10 +180,10 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     tagline:
       "Zero-downtime deployment pipelines, hardened Linux infrastructure, and observable cloud runtimes.",
     description:
-      "Full-lifecycle DevOps and infrastructure engineering spanning containerized Docker workloads, self-hosted Linux VPS and Coolify clusters, Google Cloud Run services, automated GitHub Actions CI/CD release gates, Cloudflare edge DNS/TLS security, and database/SMTP operational reliability.",
+      "Full-lifecycle DevOps and infrastructure engineering spanning containerized Docker workloads, self-hosted Linux VPS and Coolify clusters, Cloudflare Workers/KV/D1 edge proxies, Google Cloud Run services, Atlassian Forge zero-egress runtimes, and automated GitHub Actions CI/CD release gates.",
     deliverables: [
       "Docker containerization, standalone Next.js builds & Google Cloud Run services",
-      "Self-hosted Linux VPS & Coolify orchestration with zero-downtime rollouts",
+      "Zero-key Cloudflare Workers (Hono, KV, D1) & self-hosted Coolify/VPS clusters",
       "Automated GitHub Actions CI/CD pipelines, preview builds & release verification",
       "Cloudflare DNS/WAF edge hardening, SSL/TLS routing, Resend SPF/DKIM & observability",
     ],
@@ -192,6 +192,8 @@ export const SERVICE_PILLARS: ServicePillar[] = [
       "Linux VPS (Ubuntu)",
       "Coolify",
       "Google Cloud Run",
+      "Cloudflare Workers / KV / D1",
+      "Atlassian Forge (Zero-Egress)",
       "GitHub Actions CI/CD",
       "Cloudflare DNS & Edge",
       "Nginx / Reverse Proxy",
@@ -202,10 +204,10 @@ export const SERVICE_PILLARS: ServicePillar[] = [
       "Runtime Telemetry",
     ],
     featuredSlugs: [
+      "solvelt",
+      "proboption",
       "g-gravitator",
       "fortress-fleet-ai",
-      "koridor-engine-os",
-      "production-ecommerce-builds",
     ],
   },
   {
@@ -220,7 +222,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     deliverables: [
       "Institutional multi-agent orchestration & tool-use guardrails",
       "Hybrid RAG pipelines with Supabase pgvector semantic memory",
-      "Model Context Protocol (MCP) integrations & structured outputs",
+      "Atlassian Rovo QA agents & Model Context Protocol (MCP) integrations",
       "Local LLM deployment (Ollama, LM Studio), QLoRA/Unsloth fine-tuning & RLHF",
     ],
     stack: [
@@ -230,12 +232,18 @@ export const SERVICE_PILLARS: ServicePillar[] = [
       "Qwen",
       "RAG & pgvector",
       "Model Context Protocol (MCP)",
+      "Atlassian Rovo & MCP Tools",
       "Ollama",
       "LM Studio",
       "QLoRA / Unsloth",
       "RLHF Evaluation",
     ],
-    featuredSlugs: ["g-gravitator", "fortress-fleet-ai", "koridor-engine-os"],
+    featuredSlugs: [
+      "labvigil",
+      "g-gravitator",
+      "fortress-fleet-ai",
+      "koridor-engine-os",
+    ],
   },
   {
     id: "quant-fintech",
@@ -243,16 +251,19 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     label: "Quant Trading, Crypto & FinTech",
     shortLabel: "Quant & FinTech",
     tagline:
-      "Low-latency execution tooling, stochastic risk engines, and institutional wealth platforms.",
+      "Low-latency execution tooling, stochastic derivatives engines, and native Solana Mobile apps.",
     description:
-      "Custom algorithmic execution scripts, quantitative strategy backtesting suites, Monte Carlo risk simulators, and real-time crypto/FinTech interfaces backed by automated PostgreSQL yield-accrual pipelines and WebSocket market feeds.",
+      "Custom algorithmic execution scripts, Solana/Anchor zero-copy options and event perpetuals, native Kotlin Solana Mobile POS/RWA apps, quantitative strategy backtesting suites, Monte Carlo risk simulators, and real-time crypto/FinTech interfaces.",
     deliverables: [
-      "Algorithmic trading bots & HFT execution utilities (Forex & Crypto)",
-      "Python strategy backtesting & Monte Carlo risk simulators",
-      "Prop-firm drawdown calculators & risk-compliance telemetry",
-      "Live WebSocket orderbooks, SVG financial charts & yield ledgers",
+      "Solana / Anchor zero-copy derivatives (BVN options & resolution-aware event perps)",
+      "Native Kotlin Solana Mobile apps (MWA, verified USDC POS, RWA X-Ray, Glance widgets)",
+      "Python strategy backtesting, Monte Carlo risk simulators & HFT execution utilities",
+      "Live WebSocket orderbooks, SVG financial charts & SIWS-verified leaderboards",
     ],
     stack: [
+      "Solana / Anchor (Rust)",
+      "BVN Options & Event Perps",
+      "Kotlin / Solana Mobile (MWA)",
       "Algorithmic Trading / HFT",
       "Python (pandas, numpy, matplotlib)",
       "R",
@@ -260,9 +271,10 @@ export const SERVICE_PILLARS: ServicePillar[] = [
       "Monte Carlo Simulators",
       "WebSocket Orderbooks",
       "PostgreSQL Yield Engines",
-      "Interactive SVG Charts",
     ],
     featuredSlugs: [
+      "proboption",
+      "solvelt",
       "institutional-crypto-wealth",
       "quant-forex-crypto-hft",
     ],
@@ -275,22 +287,23 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     tagline:
       "Empirical clinical discipline applied to diagnostic software, biostatistics, and LIS workflows.",
     description:
-      "Licensed Medical Laboratory Scientist (B.MLS, Clinical Chemistry) bridging wet-lab diagnostic reality with modern software: Laboratory Information Systems, IQC/EQA analyzer calibration logic, biostatistics, post-market surveillance, and scientific research.",
+      "Licensed Medical Laboratory Scientist (B.MLS, Clinical Chemistry) bridging wet-lab diagnostic reality with modern software: ISO 15189-style QMS platforms on Atlassian Forge, Westgard multi-rule engines, CLSI EP26 drift tracking, biostatistics, and scientific research.",
     deliverables: [
-      "Laboratory Information Systems (LIS) & diagnostic workflow modeling",
+      "Zero-PHI clinical lab QMS & closed-loop CAPA platforms (Atlassian Forge / Jira)",
+      "Westgard 14-rule IQC engines, CLSI EP26 drift & 17-signal root-cause triangulation",
       "Biomedical data analytics, clinical validation & biostatistics",
-      "Analyzer calibration & Internal/External Quality Control (IQC/EQA)",
       "Post-market surveillance & scientific/clinical research writing",
     ],
     stack: [
       "Clinical Chemistry",
+      "Westgard Multi-Rules & CLSI EP26",
+      "CLIA 2025 / ISO 15189 QMS",
+      "Atlassian Forge Zero-PHI",
       "Laboratory Information Systems (LIS)",
       "Biostatistics (Python / R)",
-      "IQC / EQA Calibration",
       "Diagnostic Validation",
       "Post-Market Surveillance",
-      "Scientific Research Writing",
     ],
-    featuredSlugs: ["fortress-fleet-ai", "koridor-engine-os"],
+    featuredSlugs: ["labvigil", "fortress-fleet-ai"],
   },
 ];

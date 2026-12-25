@@ -6,10 +6,12 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle,
+  Info,
   LockSimple,
 } from "@phosphor-icons/react/dist/ssr";
 import { getProjectBySlug, PROJECTS } from "@/data/projects";
 import { ProjectSchematic } from "@/components/schematics/ProjectSchematic";
+import { ProjectMediaShowcase } from "@/components/work/ProjectMediaShowcase";
 import { ScrollProgressRail } from "@/components/ui/MotionPrimitives";
 import { buildPageMetadata } from "@/lib/site";
 
@@ -157,6 +159,13 @@ export default async function CaseStudyPage({ params }: PageProps) {
           </div>
         </section>
 
+        {/* Live Demo Video Facade & Captured Screenshot Gallery */}
+        <ProjectMediaShowcase
+          projectTitle={project.title}
+          screenshots={project.screenshots}
+          videos={project.videos}
+        />
+
         {/* Dossier Narrative & Sticky Stack Sidebar */}
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="space-y-12 lg:col-span-8">
@@ -232,6 +241,30 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 ))}
               </ol>
             </section>
+
+            {project.disclosure && (
+              <section
+                aria-label="Compliance and Release Disclosure"
+                className="rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-5"
+              >
+                <div className="flex items-start gap-3">
+                  <Info
+                    size={18}
+                    weight="bold"
+                    className="mt-0.5 shrink-0 text-[var(--accent-deep)]"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.07em] text-[var(--ink-primary)]">
+                      Compliance &amp; Disclosure Note
+                    </h2>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                      {project.disclosure}
+                    </p>
+                  </div>
+                </div>
+              </section>
+            )}
           </div>
 
           {/* Sticky Production Stack & Links Sidebar */}

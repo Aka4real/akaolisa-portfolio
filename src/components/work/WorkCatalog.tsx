@@ -33,6 +33,7 @@ const FILTER_TABS: ReadonlyArray<{ id: FilterOption; label: string }> = [
   { id: "devops-cloud", label: "DevOps & Cloud" },
   { id: "ai-agents", label: "AI Agents & LLMs" },
   { id: "quant-fintech", label: "Quant & FinTech" },
+  { id: "healthtech-biomedical", label: "Biomedical" },
 ];
 
 export function WorkCatalog() {
@@ -198,7 +199,7 @@ export function WorkCatalog() {
             inputMode="search"
             value={search}
             onChange={(e) => updateSearch(e.target.value)}
-            placeholder="Filter stack (Next.js, Docker...)"
+            placeholder="Search stack (Solana, Forge...)"
             aria-label="Filter projects by technology or keyword"
             className="w-full rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] py-2.5 pr-9 pl-9.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition-[border-color,box-shadow] duration-150 focus:border-[var(--accent)] focus:ring-3 focus:ring-[var(--accent-ring)] focus:outline-none"
           />
@@ -250,9 +251,9 @@ export function WorkCatalog() {
             {activeTrack !== "all" ? ` in ${activeTrackLabel}` : ""}.
           </p>
           <p className="mx-auto mt-2 max-w-md text-sm text-[var(--ink-secondary)]">
-            Try another stack keyword such as Next.js, Docker, PostgreSQL,
-            Python, or Gemini, or reset filters to view all {PROJECTS.length}{" "}
-            shipped systems.
+            Try another stack keyword such as Solana, Kotlin, Atlassian Forge,
+            Westgard, Next.js, Docker, or Gemini, or reset filters to view all{" "}
+            {PROJECTS.length} shipped systems.
           </p>
           <button
             type="button"
@@ -273,82 +274,110 @@ export function WorkCatalog() {
           y={8}
           className="grid gap-7 lg:grid-cols-2"
         >
-          {filtered.map((project, idx) => (
-            <StaggerItem key={project.slug} index={idx} className="h-full">
-              <article className="surface-elevated card-hover flex h-full flex-col justify-between rounded-[var(--radius-md)] p-6 sm:p-7">
-                <div>
-                  {/* Single-Line Non-Wrapping Header */}
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex min-w-0 items-center gap-2 font-mono text-[11px] tabular-nums text-[var(--ink-muted)]">
-                      <span className="shrink-0 font-semibold text-[var(--ink-secondary)]">
-                        {project.indexCode}
-                      </span>
+          {filtered.map((project, idx) => {
+            const shotCount = project.screenshots?.length ?? 0;
+            const vidCount = project.videos?.length ?? 0;
+            const hasPortraitShort = project.videos?.some(
+              (v) => v.aspect === "portrait"
+            );
+            const mediaParts: string[] = [];
+            if (shotCount > 0) {
+              mediaParts.push(
+                `${shotCount} ${shotCount === 1 ? "Screen" : "Screens"}`
+              );
+            }
+            if (vidCount > 0) {
+              mediaParts.push(
+                hasPortraitShort && vidCount === 1
+                  ? "Short"
+                  : `${vidCount} ${vidCount === 1 ? "Video" : "Videos"}`
+              );
+            }
+            const mediaLabel = mediaParts.join(" · ");
+
+            return (
+              <StaggerItem key={project.slug} index={idx} className="h-full">
+                <article className="surface-elevated card-hover flex h-full flex-col justify-between rounded-[var(--radius-md)] p-6 sm:p-7">
+                  <div>
+                    {/* Single-Line Non-Wrapping Header */}
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex min-w-0 items-center gap-2 font-mono text-[11px] tabular-nums text-[var(--ink-muted)]">
+                        <span className="shrink-0 font-semibold text-[var(--ink-secondary)]">
+                          {project.indexCode}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="text-[var(--border-strong)]"
+                        >
+                          ·
+                        </span>
+                        <span className="truncate">{project.year}</span>
+                      </div>
+
                       <span
-                        aria-hidden="true"
-                        className="text-[var(--border-strong)]"
+                        className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-xs)] px-2.5 py-0.5 font-mono text-[11px] font-medium ${
+                          project.isNda
+                            ? "bg-[var(--bg-subtle)] text-[var(--ink-secondary)]"
+                            : "bg-[var(--accent-soft)] text-[var(--accent-deep)]"
+                        }`}
                       >
-                        ·
+                        {project.isNda && (
+                          <LockSimple
+                            size={11}
+                            weight="bold"
+                            aria-hidden="true"
+                          />
+                        )}
+                        {project.statusBadge}
                       </span>
-                      <span className="truncate">{project.year}</span>
                     </div>
 
-                    <span
-                      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-xs)] px-2.5 py-0.5 font-mono text-[11px] font-medium ${
-                        project.isNda
-                          ? "bg-[var(--bg-subtle)] text-[var(--ink-secondary)]"
-                          : "bg-[var(--accent-soft)] text-[var(--accent-deep)]"
-                      }`}
-                    >
-                      {project.isNda && (
-                        <LockSimple
-                          size={11}
-                          weight="bold"
-                          aria-hidden="true"
-                        />
-                      )}
-                      {project.statusBadge}
-                    </span>
-                  </div>
-
-                  <h2 className="mt-3.5 text-xl font-semibold leading-[1.25] tracking-[-0.02em] text-[var(--ink-primary)]">
-                    <Link
-                      href={`/work/${project.slug}`}
-                      className="transition-colors duration-150 hover:text-[var(--accent-deep)]"
-                    >
-                      {project.title}
-                    </Link>
-                  </h2>
-
-                  <p className="mt-1 truncate text-xs font-medium text-[var(--ink-muted)]">
-                    {project.clientDomain}
-                  </p>
-
-                  <p className="mt-3.5 text-[15px] leading-[1.6] text-[var(--ink-secondary)]">
-                    {project.summary}
-                  </p>
-
-                  {/* Inner wrapper holds overflow-hidden so .card-hover::after shadow is never clipped */}
-                  <div className="mt-5 overflow-hidden rounded-[var(--radius-sm)]">
-                    <ProjectSchematic type={project.schematicType} compact />
-                  </div>
-
-                  {/* Max 5 Stack Tags */}
-                  <div className="mt-5 flex flex-wrap items-center gap-1.5">
-                    {project.stack.slice(0, 5).map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-[var(--radius-xs)] bg-[var(--bg-subtle)] px-2.5 py-1 font-mono text-[11px] text-[var(--ink-secondary)]"
+                    <h2 className="mt-3.5 text-xl font-semibold leading-[1.25] tracking-[-0.02em] text-[var(--ink-primary)]">
+                      <Link
+                        href={`/work/${project.slug}`}
+                        className="transition-colors duration-150 hover:text-[var(--accent-deep)]"
                       >
-                        {tech}
-                      </span>
-                    ))}
-                    {project.stack.length > 5 && (
-                      <span className="px-1 font-mono text-[11px] tabular-nums text-[var(--ink-muted)]">
-                        +{project.stack.length - 5}
-                      </span>
-                    )}
+                        {project.title}
+                      </Link>
+                    </h2>
+
+                    <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                      <p className="truncate text-xs font-medium text-[var(--ink-muted)]">
+                        {project.clientDomain}
+                      </p>
+                      {mediaLabel && (
+                        <span className="inline-flex items-center rounded-[var(--radius-xs)] border border-[var(--accent-border)] bg-[var(--accent-soft)]/70 px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--accent-deep)]">
+                          {mediaLabel}
+                        </span>
+                      )}
+                    </div>
+
+                    <p className="mt-3.5 text-[15px] leading-[1.6] text-[var(--ink-secondary)]">
+                      {project.summary}
+                    </p>
+
+                    {/* Inner wrapper holds overflow-hidden so .card-hover::after shadow is never clipped */}
+                    <div className="mt-5 overflow-hidden rounded-[var(--radius-sm)]">
+                      <ProjectSchematic type={project.schematicType} compact />
+                    </div>
+
+                    {/* Max 5 Stack Tags */}
+                    <div className="mt-5 flex flex-wrap items-center gap-1.5">
+                      {project.stack.slice(0, 5).map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-[var(--radius-xs)] bg-[var(--bg-subtle)] px-2.5 py-1 font-mono text-[11px] text-[var(--ink-secondary)]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                      {project.stack.length > 5 && (
+                        <span className="px-1 font-mono text-[11px] tabular-nums text-[var(--ink-muted)]">
+                          +{project.stack.length - 5}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                </div>
 
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-4">
                   <div className="flex flex-wrap items-center gap-3.5">
@@ -382,11 +411,12 @@ export function WorkCatalog() {
                       className="hover-nudge-x shrink-0"
                       aria-hidden="true"
                     />
-                  </Link>
-                </div>
-              </article>
-            </StaggerItem>
-          ))}
+                    </Link>
+                  </div>
+                </article>
+              </StaggerItem>
+            );
+          })}
         </StaggerGroup>
       )}
     </div>

@@ -5,7 +5,7 @@ import { buildPageMetadata } from "@/lib/site";
 export const metadata: Metadata = buildPageMetadata({
   title: "Selected Work & Architectural Case Studies",
   description:
-    "Seven shipped engineering case studies by Akaolisa Enwedo (OXAKALABS): G-Gravitator, Koridor Engine OS, Fortress Fleet AI, Institutional Crypto & Wealth Platform, Stitch Retail Operations OS, Quant Forex/Crypto/HFT Suites, and Production E-Commerce Builds.",
+    "Ten shipped engineering case studies by Akaolisa Enwedo (OXAKALABS): LabVigil, ProbOption V3.1, SolVelt, G-Gravitator, Koridor Engine OS, Fortress Fleet AI, Institutional Crypto & Wealth Platform, Stitch Retail Operations OS, Quant Forex/Crypto/HFT Suites, and Production E-Commerce Builds.",
   path: "/work",
 });
 
@@ -17,10 +17,11 @@ export default function WorkPage() {
           Selected Systems &amp; Technical Dossiers
         </h1>
         <p className="mt-4 max-w-[62ch] text-[16.5px] leading-[1.62] text-[var(--ink-secondary)]">
-          Production SaaS platforms, DevOps &amp; cloud infrastructure
-          deployments, multi-agent governance tooling, FinTech ledgers, and
-          algorithmic trading engines. Open any dossier to inspect its
-          interactive architecture schematic and operational outcomes.
+          Clinical laboratory QMS software, Solana derivatives &amp; native
+          Android mobile apps, multi-agent governance tooling, full-stack SaaS
+          platforms, and algorithmic trading engines. Open any dossier to
+          inspect interactive schematics, captured screenshots, and video
+          walkthroughs.
         </p>
       </header>
 

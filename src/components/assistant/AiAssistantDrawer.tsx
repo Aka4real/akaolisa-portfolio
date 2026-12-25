@@ -78,7 +78,7 @@ const WELCOME_MESSAGE: ChatMessage = {
   id: "welcome",
   role: "assistant",
   content:
-    "Ask anything about Akaolisa Enwedo's full-stack architecture, DevOps & cloud experience, OXAKALABS & G-Gravitator case studies, or B.MLS background. I can also check his live Schedule Book, arrange an interview slot, or relay a private message straight to him.",
+    "Ask anything about Akaolisa Enwedo's ten shipped systems — including LabVigil (clinical lab QMS), ProbOption V3.1 (Solana options & event perps), SolVelt (native Android Solana Mobile POS), OXAKALABS, DevOps stack, or B.MLS background. I can also check his live Schedule Book or relay a private message.",
   links: [
     { label: "Book a Call / Interview", href: "/contact?mode=book" },
     { label: "View Selected Work", href: "/work" },
@@ -86,10 +86,10 @@ const WELCOME_MESSAGE: ChatMessage = {
 };
 
 const QUICK_PROMPTS = [
+  "Walk me through LabVigil, ProbOption V3.1, and SolVelt",
+  "How does LabVigil handle Westgard rules and Zero-PHI on Atlassian Forge?",
   "Is Akaolisa available for an interview this week?",
-  "Relay a private project or hiring request to Akaolisa",
-  "What is Akaolisa's DevOps & cloud infrastructure stack?",
-  "Walk me through G-Gravitator, Fortress Fleet AI, and Koridor Engine OS",
+  "What is Akaolisa's DevOps, Cloudflare & cloud infrastructure stack?",
 ];
 
 const useIsomorphicLayoutEffect =

@@ -155,7 +155,7 @@ export function buildGroundedSystemPrompt(
     `- Public Primary WhatsApp: ${PROFILE.whatsappDisplay} (${PROFILE.whatsappHref})`,
     `- GitHub: ${PROFILE.githubUrl}`,
     `- Resume PDF: Available to preview/download directly on the site (${PROFILE.resumePdfPath})`,
-    `- Portfolio Routes: Home (/), Selected Work (/work), Case Studies (/work/[slug]), Experience & Clinical Credentials (/experience), Contact & Booking Workbench (/contact and /contact?mode=book). Note: /work/quant-forex-crypto-hft includes an interactive Monte Carlo drawdown risk simulator, and every case study page includes an interactive architecture schematic.`,
+    `- Portfolio Routes: Home (/), Selected Work (/work), Case Studies (/work/[slug]), Experience & Clinical Credentials (/experience), Contact & Booking Workbench (/contact and /contact?mode=book). Every case study page includes an interactive architecture schematic, and LabVigil (/work/labvigil), ProbOption V3.1 (/work/proboption), and SolVelt (/work/solvelt) also include captured product screenshots with a zoom lightbox and privacy-enhanced YouTube demo walkthroughs.`,
     ``,
     `VERIFIED METRICS:`,
     metricsText,
@@ -205,6 +205,39 @@ export function suggestLinksForConversation(
     }
   };
 
+  if (
+    combined.includes("labvigil") ||
+    combined.includes("westgard") ||
+    combined.includes("ep26") ||
+    combined.includes("clia") ||
+    combined.includes("codegeist") ||
+    combined.includes("rovo") ||
+    combined.includes("forge") ||
+    combined.includes("capa")
+  ) {
+    pushLink("Inspect LabVigil Dossier", "/work/labvigil");
+  }
+  if (
+    combined.includes("proboption") ||
+    combined.includes("predict") ||
+    combined.includes("perps") ||
+    combined.includes("bvn") ||
+    combined.includes("market rooms") ||
+    combined.includes("siws")
+  ) {
+    pushLink("Inspect ProbOption V3.1", "/work/proboption");
+  }
+  if (
+    combined.includes("solvelt") ||
+    combined.includes("tapsettle") ||
+    combined.includes("lensrug") ||
+    combined.includes("seeker") ||
+    combined.includes("solana mobile") ||
+    combined.includes("glance") ||
+    combined.includes("rwa")
+  ) {
+    pushLink("Inspect SolVelt Dossier", "/work/solvelt");
+  }
   if (
     combined.includes("gravitator") ||
     combined.includes("orbital wire") ||
@@ -279,6 +312,82 @@ export function answerFromGroundedIndex(rawQuery: string): ChatResponsePayload {
   const q = rawQuery.toLowerCase().trim();
 
   // 1. Specific project lookups
+  if (
+    (q.includes("labvigil") && q.includes("proboption")) ||
+    (q.includes("labvigil") && q.includes("solvelt")) ||
+    (q.includes("proboption") && q.includes("solvelt"))
+  ) {
+    return {
+      mode: "grounded-index",
+      answer:
+        "Akaolisa's three newest shipped systems are LabVigil (an Atlassian Forge clinical lab QMS with 51 TiDB tables, 14 Westgard multi-rules, 5-point Jira CAPA gates, Zero-PHI guards, and 12 Rovo/MCP tools), ProbOption V3.1 (zero-copy Anchor Solana options and resolution-aware event perps on Spark $PREDICT with BVN math verified to 1.197e-13 vs. SciPy plus SIWS Market Rooms), and SolVelt (a 100% native Kotlin Jetpack Compose & Glance Android super-app pairing TapSettle verified USDC POS, LensRug 57-RWA token forensics, and a zero-key Cloudflare Worker proxy).",
+      links: [
+        { label: "Inspect LabVigil", href: "/work/labvigil" },
+        { label: "Inspect ProbOption V3.1", href: "/work/proboption" },
+        { label: "Inspect SolVelt", href: "/work/solvelt" },
+      ],
+    };
+  }
+
+  if (
+    q.includes("labvigil") ||
+    q.includes("westgard") ||
+    q.includes("ep26") ||
+    q.includes("clia") ||
+    q.includes("codegeist") ||
+    q.includes("rovo") ||
+    q.includes("capa")
+  ) {
+    const p = PROJECTS.find((item) => item.slug === "labvigil")!;
+    return {
+      mode: "grounded-index",
+      answer: `${p.title} (${p.clientDomain}) is a Zero-PHI clinical laboratory quality management system built natively on Atlassian Forge (zero external egress, zero external CDNs). It combines a pure TypeScript clinical engine (>95% coverage, 14 Westgard rules, CLSI EP26 drift, 17-signal Root-Cause Investigator), 51 TiDB tables with 9-role RBAC, a 5-point Jira CAPA release gate, Confluence Evidence Packs, SHA-256 audit chaining, and 12 Rovo/MCP actions. Note: it is designed to support ISO 15189-style recordkeeping and CLIA 2025 readiness and does not claim formal regulatory certification.`,
+      links: [
+        { label: "Inspect LabVigil Dossier", href: `/work/${p.slug}` },
+        { label: "HealthTech Inquiry", href: "/contact?track=healthtech-biomedical" },
+      ],
+    };
+  }
+
+  if (
+    q.includes("proboption") ||
+    q.includes("predict") ||
+    q.includes("event perp") ||
+    q.includes("bvn") ||
+    q.includes("market room") ||
+    q.includes("siws")
+  ) {
+    const p = PROJECTS.find((item) => item.slug === "proboption")!;
+    return {
+      mode: "grounded-index",
+      answer: `${p.title} is a unified Solana Options (9-instruction zero-copy prob_option), Resolution-Aware Event Perpetuals (10-instruction prob_perps), and Market Rooms platform built natively on Spark's $PREDICT pm-AMM. It prices binary options in closed form via Bivariate Normal (BVN) math (1.197e-13 error vs. SciPy), caps Mainnet Beta trades at $25.00 USDC, and runs live on Vercel with 21 verified on-chain $PREDICT pools and 24 indicative Kalshi contracts.`,
+      links: [
+        { label: "Inspect ProbOption V3.1", href: `/work/${p.slug}` },
+        { label: "Quant & FinTech Track", href: "/contact?track=quant-fintech" },
+      ],
+    };
+  }
+
+  if (
+    q.includes("solvelt") ||
+    q.includes("tapsettle") ||
+    q.includes("lensrug") ||
+    q.includes("seeker") ||
+    q.includes("solana mobile") ||
+    q.includes("glance") ||
+    q.includes("rwa")
+  ) {
+    const p = PROJECTS.find((item) => item.slug === "solvelt")!;
+    return {
+      mode: "grounded-index",
+      answer: `${p.title} (com.solvelt.app v1.0.0, build 8) is a 100% native Kotlin Jetpack Compose & Glance 1.2.0 Android super-app for Solana Mobile Track 5 paired with a zero-key Cloudflare Worker proxy (Hono, KV, D1). It combines TapSettle fiat-to-USDC merchant POS (strict balance-delta receipt verification + offline TTS Counter Soundbox), LensRug zero-false-positive RWA forensics (57-token CoinGecko whitelist), and a 4x2 Pulse portfolio home-screen widget.`,
+      links: [
+        { label: "Inspect SolVelt Dossier", href: `/work/${p.slug}` },
+        { label: "DevOps & Edge Proxy Track", href: "/contact?track=devops-cloud" },
+      ],
+    };
+  }
+
   if (
     q.includes("gravitator") ||
     q.includes("orbital wire") ||
@@ -389,6 +498,7 @@ export function answerFromGroundedIndex(rawQuery: string): ChatResponsePayload {
     q.includes("cicd") ||
     q.includes("github actions") ||
     q.includes("cloudflare") ||
+    q.includes("worker") ||
     q.includes("cloud run") ||
     q.includes("infrastructure") ||
     q.includes("sre") ||
@@ -397,10 +507,10 @@ export function answerFromGroundedIndex(rawQuery: string): ChatResponsePayload {
   ) {
     return {
       mode: "grounded-index",
-      answer: `Akaolisa is a hands-on DevOps and cloud infrastructure engineer shipping containerized Docker services, self-hosted Ubuntu Linux VPS and Coolify clusters, Google Cloud Run deployments, automated GitHub Actions CI/CD release gates, Cloudflare DNS/WAF and SSL/TLS edge hardening, and PostgreSQL/Resend SMTP (SPF/DKIM) operational reliability across G-Gravitator, Fortress Fleet AI, Koridor Engine OS, and client SaaS platforms.`,
+      answer: `Akaolisa is a hands-on DevOps and cloud infrastructure engineer shipping zero-key Cloudflare Workers (Hono, KV, D1 — powering SolVelt), containerized Docker services, self-hosted Ubuntu Linux VPS and Coolify clusters, Google Cloud Run deployments, zero-egress Atlassian Forge runtimes (LabVigil), automated GitHub Actions CI/CD release gates, Cloudflare DNS/WAF and SSL/TLS edge hardening, and dual-RPC failover (OrbitFlare & Helius on ProbOption).`,
       links: [
         { label: "Start a DevOps Project", href: "/contact?track=devops-cloud" },
-        { label: "Inspect Fortress Fleet AI", href: "/work/fortress-fleet-ai" },
+        { label: "Inspect SolVelt Proxy", href: "/work/solvelt" },
         { label: "Browse Shipped Systems", href: "/work" },
       ],
     };
@@ -410,9 +520,9 @@ export function answerFromGroundedIndex(rawQuery: string): ChatResponsePayload {
   if (q.includes("ai") || q.includes("llm") || q.includes("agent") || q.includes("gemini") || q.includes("mcp") || q.includes("rag") || q.includes("rlhf") || q.includes("outlier")) {
     return {
       mode: "grounded-index",
-      answer: `Akaolisa's AI stack covers multi-agent orchestration, Google Gemini API (3.8 Flash / 4 Argon), Gemma 2/4, Qwen, RAG with Supabase pgvector, Model Context Protocol (MCP), local LLM runtimes (Ollama, LM Studio), and QLoRA/Unsloth fine-tuning. Beyond shipping G-Gravitator, Fortress Fleet AI, and Koridor Engine OS, he benchmarks frontier LLM code, quantitative math, and clinical reasoning for Outlier.ai and OneForma (2026-Present).`,
+      answer: `Akaolisa's AI stack covers multi-agent orchestration, Google Gemini API (3.8 Flash / 4 Argon), Gemma 2/4, Qwen, RAG with Supabase pgvector, Model Context Protocol (MCP) and Atlassian Rovo agents (12 MCP tools + 2 skills inside LabVigil), local LLM runtimes (Ollama, LM Studio), and QLoRA/Unsloth fine-tuning. Beyond shipping LabVigil, G-Gravitator, Fortress Fleet AI, and Koridor Engine OS, he benchmarks frontier LLM code, quantitative math, and clinical reasoning for Outlier.ai and OneForma (2026-Present).`,
       links: [
-        { label: "Inspect G-Gravitator", href: "/work/g-gravitator" },
+        { label: "Inspect LabVigil", href: "/work/labvigil" },
         { label: "Inspect Fortress Fleet AI", href: "/work/fortress-fleet-ai" },
         { label: "Experience & RLHF Track", href: "/experience" },
       ],
@@ -435,8 +545,9 @@ export function answerFromGroundedIndex(rawQuery: string): ChatResponsePayload {
   ) {
     return {
       mode: "grounded-index",
-      answer: `Akaolisa holds a B.MLS (Clinical Chemistry Specialization) from Nnamdi Azikiwe University, Awka (2024 thesis on Plasma/Serum ATP & AMP levels; Gaucher's Disease seminar). At Federal Medical Centre (FMC) Umuahia (Feb 2026-Present), he serves as Medical Lab Scientist Intern & Lead Intern Coordinator, directing bench schedules and onboarding for 100+ MLS interns and supervising 150+ university students (250+ trainees total) alongside IQC/EQA calibration and seminars on PSA Screening & Clinical Toxicology. For software teams, this translates into rigorous validation, calm operational leadership, and deep HealthTech/LIS domain fluency.`,
+      answer: `Akaolisa holds a B.MLS (Clinical Chemistry Specialization) from Nnamdi Azikiwe University, Awka (2024 thesis on Plasma/Serum ATP & AMP levels; Gaucher's Disease seminar). At Federal Medical Centre (FMC) Umuahia (Feb 2026-Present), he serves as Medical Lab Scientist Intern & Lead Intern Coordinator, directing bench schedules and onboarding for 100+ MLS interns and supervising 150+ university students (250+ trainees total) alongside IQC/EQA calibration. He translated that bench expertise directly into LabVigil, a Zero-PHI clinical laboratory QMS built on Atlassian Forge.`,
       links: [
+        { label: "Inspect LabVigil Dossier", href: "/work/labvigil" },
         { label: "Explore Clinical & Lab Experience", href: "/experience" },
         { label: "HealthTech Inquiry", href: "/contact?track=healthtech-biomedical" },
       ],
@@ -447,7 +558,7 @@ export function answerFromGroundedIndex(rawQuery: string): ChatResponsePayload {
   if (q.includes("oxaka") || q.includes("studio") || q.includes("agency") || q.includes("founder")) {
     return {
       mode: "grounded-index",
-      answer: `OXAKALABS (${PROFILE.studio.primaryDisplay} · ${PROFILE.studio.mirrorDisplay}) is Akaolisa's independent product engineering studio (2022-Present), now also operating within the G-Gravitator software and AI creativity lab (ggravitator.xyz). He leads end-to-end architecture, DevOps & cloud deployment, UI/UX engineering, and PostgreSQL modeling across SaaS, AI automation, FinTech, and retail clients.`,
+      answer: `OXAKALABS (${PROFILE.studio.primaryDisplay} · ${PROFILE.studio.mirrorDisplay}) is Akaolisa's independent product engineering studio (2022-Present), now also operating within the G-Gravitator software and AI creativity lab (ggravitator.xyz). He leads end-to-end architecture, DevOps & cloud deployment, Solana/Android builds, clinical QMS engineering, UI/UX systems, and PostgreSQL modeling across SaaS, AI automation, FinTech, and retail clients.`,
       links: [
         { label: "Inspect G-Gravitator", href: "/work/g-gravitator" },
         { label: "Browse Shipped Systems", href: "/work" },
@@ -457,13 +568,14 @@ export function answerFromGroundedIndex(rawQuery: string): ChatResponsePayload {
   }
 
   // 6. Hackathons / Languages
-  if (q.includes("hackathon") || q.includes("meta") || q.includes("devpost") || q.includes("dora") || q.includes("cerebral")) {
+  if (q.includes("hackathon") || q.includes("meta") || q.includes("devpost") || q.includes("dora") || q.includes("cerebral") || q.includes("solana")) {
     return {
       mode: "grounded-index",
-      answer: `In 2026, Akaolisa participated in the Google Cloud & Devpost All Things Agentic Hackathon (shipping Fortress Fleet AI), Google Stitch Loop Early Access (Stitch Retail Operations OS), Meta VR Start Developer Competition, Devpost Build With AI & Agentic Cinema, and Cerebral Valley & DoraHacks.`,
+      answer: `In 2026, Akaolisa shipped across Atlassian Codegeist 2026 (LabVigil), Solana Mobile Track 5 & CoinGecko Hackathon (SolVelt v1.0.0 Android APK), Solana Foundation Perps & Prediction Markets Hackathon (ProbOption V3.1), Google Cloud & Devpost All Things Agentic Hackathon (Fortress Fleet AI), Google Stitch Loop Early Access (Stitch Retail Operations OS), Meta VR Start Developer Competition, Devpost Build With AI & Agentic Cinema, and Cerebral Valley & DoraHacks.`,
       links: [
         { label: "View Hackathons & Credentials", href: "/experience" },
-        { label: "Inspect Fortress Fleet AI", href: "/work/fortress-fleet-ai" },
+        { label: "Inspect LabVigil", href: "/work/labvigil" },
+        { label: "Inspect ProbOption V3.1", href: "/work/proboption" },
       ],
     };
   }
@@ -500,10 +612,10 @@ export function answerFromGroundedIndex(rawQuery: string): ChatResponsePayload {
     };
   }
 
-  if (q.includes("stack") || q.includes("next") || q.includes("supabase") || q.includes("tech")) {
+  if (q.includes("stack") || q.includes("next") || q.includes("supabase") || q.includes("tech") || q.includes("kotlin") || q.includes("rust")) {
     return {
       mode: "grounded-index",
-      answer: `Core full-stack & DevOps tooling: Next.js (App Router), React, TypeScript, Node.js, Tailwind CSS, Framer Motion, Supabase (PostgreSQL, RLS, Auth), REST & WebSockets, Docker, Coolify, Ubuntu Linux VPS, Google Cloud Run, GitHub Actions CI/CD, Vercel, Cloudflare DNS, and Resend SMTP. This is complemented by Gemini/Gemma/MCP AI pipelines and Python/R quantitative engines.`,
+      answer: `Core full-stack, mobile, Web3 & DevOps tooling: Next.js (App Router), React, TypeScript, Node.js, Kotlin/Jetpack Compose & Glance, Rust/Anchor (Solana), Atlassian Forge (TiDB SQL & Rovo/MCP), Supabase (PostgreSQL, RLS, Auth), Cloudflare Workers/KV/D1, Docker, Coolify, Ubuntu Linux VPS, Google Cloud Run, GitHub Actions CI/CD, and Python/R quantitative engines.`,
       links: [
         { label: `Inspect All ${PROJECTS.length} Shipped Systems`, href: "/work" },
         { label: "Start a DevOps Project", href: "/contact?track=devops-cloud" },
@@ -514,7 +626,7 @@ export function answerFromGroundedIndex(rawQuery: string): ChatResponsePayload {
   // Default executive overview
   return {
     mode: "grounded-index",
-    answer: `${PROFILE.displayName} is the Founder & Principal Engineer at OXAKALABS and G-Gravitator (ggravitator.xyz), shipping Full-Stack Next.js SaaS systems, hardened DevOps & cloud infrastructure (Docker, Coolify, Linux VPS, Cloud Run, CI/CD), autonomous multi-agent AI platforms, and Quantitative Forex/Crypto/HFT suites. He combines software and infrastructure reliability with empirical discipline as a licensed Medical Laboratory Scientist (B.MLS) directing 250+ clinical trainees.`,
+    answer: `${PROFILE.displayName} is the Founder & Principal Engineer at OXAKALABS and G-Gravitator (ggravitator.xyz), shipping ten production systems spanning clinical lab QMS (LabVigil on Atlassian Forge), bounded Solana derivatives (ProbOption V3.1), native Kotlin Solana Mobile apps (SolVelt), Full-Stack Next.js SaaS, hardened DevOps & Cloudflare edge infrastructure, autonomous multi-agent AI platforms, and Quantitative Forex/Crypto/HFT suites.`,
     links: [
       { label: "Explore Selected Work", href: "/work" },
       { label: "Experience & Clinical Lab", href: "/experience" },
